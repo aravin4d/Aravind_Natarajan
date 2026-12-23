@@ -105,7 +105,6 @@
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true;
     var gl2 = renderer.capabilities.isWebGL2;
-    if (/[?&]cold\b/.test(location.search)){ var gl0 = renderer.getContext(), ss0 = gl0.shaderSource, rnd = 5 + Math.random(); gl0.shaderSource = function(h, src){ ss0.call(gl0, h, src.replace(/void main\s*\(\s*\)\s*\{/, 'uniform float zq; void main(){ if (zq > ' + rnd + ') return; ')); }; }
     var scene = new THREE.Scene();
     var cam = new THREE.PerspectiveCamera(52, window.innerWidth / window.innerHeight, 2, 14000);
     var fog = new THREE.Fog(0xffffff, 60, 1800); scene.fog = fog;
