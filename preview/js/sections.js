@@ -220,29 +220,6 @@
     S.onScroll(check); setTimeout(check, 400); document.addEventListener('timechange', function(){ if (made) text(); });
   });
 
-  /* ---------- off the clock: a run that goes a little further every time ---------- */
-  safe(function(){
-    var card = $$('.oc-card').filter(function(c){ var h = $('h3', c); return h && /slow, hard goals/i.test(h.textContent); })[0]; if (!card) return;
-    var box = document.createElement('div'); box.className = 'run';
-    box.innerHTML = '<div class="run-track" aria-hidden="true"><i class="run-fill"></i><i class="run-best"></i><span class="run-m" style="--p:.1667">5</span><span class="run-m" style="--p:.3333">10</span><span class="run-m" style="--p:.7033">21.1</span><span class="run-m end" style="--p:1">30 km</span>' +
-      '<span class="run-guy"><svg viewBox="0 0 28 30"><circle cx="17" cy="4.5" r="2.6" fill="currentColor" stroke="none"/><path d="M16 8.5l-2.5 8M14.8 11l4.6 2.6 2.6-2.2M14.8 11l-4.2 2.4-2.8-1.2"/><g class="f1"><path d="M13.5 16.5l3.6 4.2-1.2 6M13.5 16.5l-3.2 4.4-4.6 1.2"/></g><g class="f2"><path d="M13.5 16.5l-.6 5.2 3.6 4.8M13.5 16.5l1.8 5-3.4 4.6"/></g></svg></span></div>' +
-      '<div class="run-row"><button class="btn run-btn" type="button">Hold to run</button><span class="run-read">0.0 km</span><span class="run-say" aria-live="polite">A little further each time.</span></div>';
-    card.appendChild(box);
-    var btn = $('.run-btn', box), read = $('.run-read', box), say = $('.run-say', box), tries = 0, best = 0, km = 0, lim = 0, holding = false, raf = 0, last = 0;
-    function show(){ box.style.setProperty('--p', (km / 30).toFixed(4)); read.textContent = km.toFixed(1) + ' km'; }
-    function frame(now){ raf = 0; var dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
-      if (holding && km < lim){ var tired = 1 - Math.pow(km / lim, 3) * 0.75; km = Math.min(lim, km + dt * 7.5 * tired); show(); if (km >= lim) finish(); else raf = requestAnimationFrame(frame); }
-      else if (holding) finish(); }
-    function start(e){ if (e) e.preventDefault(); if (holding) return; holding = true; tries++; km = 0; lim = Math.min(29.6, 9.5 + tries * 4.4); box.classList.add('go'); S.sfx && S.sfx('run', { on: true }); say.textContent = tries === 1 ? 'Keep holding.' : 'Further than last time. Keep going.'; last = 0; raf = requestAnimationFrame(frame); }
-    function stop(){ if (!holding) return; holding = false; box.classList.remove('go'); S.sfx && S.sfx('run', { on: false }); if (raf){ cancelAnimationFrame(raf); raf = 0; }
-      if (km < lim - 0.05) say.textContent = 'Rest day. ' + km.toFixed(1) + ' km still counts.'; best = Math.max(best, km); box.style.setProperty('--b', (best / 30).toFixed(4)); }
-    function finish(){ holding = false; box.classList.remove('go'); S.sfx && S.sfx('run', { on: false }); best = Math.max(best, km); box.style.setProperty('--b', (best / 30).toFixed(4));
-      say.textContent = km >= 29.5 ? km.toFixed(1) + ' km. Not there yet. I just keep showing up.' : km.toFixed(1) + ' km today. A little further next time.'; S.track('run', { km: Math.round(km) }); }
-    btn.addEventListener('pointerdown', start); btn.addEventListener('pointerup', stop); btn.addEventListener('pointerleave', stop); btn.addEventListener('pointercancel', stop);
-    btn.addEventListener('keydown', function(e){ if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) start(e); }); btn.addEventListener('keyup', function(e){ if (e.key === ' ' || e.key === 'Enter') stop(); });
-    btn.addEventListener('contextmenu', function(e){ e.preventDefault(); });
-  });
-
   /* ---------- off the clock: the gopuram's lamps light tier by tier, and a tap rings the bell ---------- */
   safe(function(){
     var g = $('.gopuram'); if (!g) return; var tiers = [[30, 130, 100], [38, 122, 84], [46, 114, 70], [54, 106, 58], [62, 98, 48], [70, 90, 40]], h = '';
