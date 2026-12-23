@@ -383,8 +383,12 @@
         P4.push(bx - px7, 0, bz - pz7, bx + px7, 0, bz + pz7, bx + Math.cos(a7) * ln, h7, bz + Math.sin(a7) * ln); for (var n8 = 0; n8 < 3; n8++) N4.push(0, 1, 0); C4.push(cL.r, cL.g, cL.b, cL.r, cL.g, cL.b, cH.r, cH.g, cH.b); }
       return rawGeo(P4, N4, C4); }
     function stoneGeo(seed){ var g8 = new THREE.IcosahedronGeometry(1, 2), a8 = g8.attributes.position, v8 = new THREE.Vector3(); for (var n9 = 0; n9 < a8.count; n9++){ v8.fromBufferAttribute(a8, n9); var k8 = 1 + noise(v8.x * 1.7 + seed, v8.y * 1.7 + v8.z * 1.3) * 0.42 + noise(v8.z * 4.1 - seed, v8.x * 4.1 + v8.y * 3) * 0.12; k8 *= 1 - 0.06 * sstep(0.4, 0.6, Math.abs((v8.y * 3.2) % 1)); v8.multiplyScalar(k8); a8.setXYZ(n9, v8.x, v8.y * 0.74 + 0.35, v8.z); } return g8; }
+    /* plants are laid out in strips along the route, so strips behind you, or too far to make out, are simply not drawn */
+    function strips(out, geomF, mat, list, maxD, noShadow){ var SZ = 420, by = {}; list.forEach(function(it){ var k9 = Math.floor(it.z / SZ); (by[k9] = by[k9] || []).push(it); });
+      for (var k9 in by){ var F9 = field(geomF, mat, by[k9]); F9.zr = [k9 * SZ, (+k9 + 1) * SZ, maxD]; if (noShadow) F9.mesh.castShadow = false; out.push(F9); } }
+    function cull(zc){ for (var nm in TH){ var D9 = TH[nm]; if (!D9.group.visible) continue; D9.fields.forEach(function(F){ if (F.zr) F.mesh.visible = F.zr[0] < zc + (F.zr[2] < 900 ? 40 : 200) && F.zr[1] > zc - Math.min(F.zr[2], fog.far); }); } }
     /* split a list into what passes close by and the rest */
-    function near(list, clr, d9, cap){ var A9 = [], B9 = []; list.forEach(function(it){ (A9.length < cap && clr(it.x, it.z) < d9 ? A9 : B9).push(it); }); return [A9, B9]; }
+    function near(list, clr, d9, cap){ var A9 = [], B9 = []; list.forEach(function(it){ it.cl = clr(it.x, it.z); (it.cl < d9 ? A9 : B9).push(it); }); A9.sort(function(a, b){ return a.cl - b.cl; }); return [A9.slice(0, cap), B9.concat(A9.slice(cap))]; }
 
     /* an instanced field of things that grow in and out when the world changes */
     function field(geomF, mat, list){
@@ -479,11 +483,11 @@
           (R() < 0.18 ? L2 : L1).push(it); }
         if (small) fields.push(field(tree, decoMat, L1), field(tall, decoMat, L2));
         else { /* v7 flora */
-          var nT = near(L1, clearance, 230, 2600), nF = near(L2, clearance, 260, 900), crown = crownGeo([[0, 12, 0, 6.2, 5], [3.6, 15, 1.4, 4, 3.6], [-3.4, 14.2, -1.6, 3.8, 3.4]], 26, 2.3, 0x1A3524, 0x4C7648, 5);
+          var nT = near(L1, clearance, 230, 3000), nF = near(L2, clearance, 260, 900), crown = crownGeo([[0, 12, 0, 6.2, 5], [3.6, 15, 1.4, 4, 3.6], [-3.4, 14.2, -1.6, 3.8, 3.4]], 26, 2.3, 0x1A3524, 0x4C7648, 5);
           var trunk = merge([part(new THREE.CylinderGeometry(0.45, 0.95, 11, 6), 0x3A2A1E, M(0, 5.5, 0, 1, 1, 1)), part(new THREE.IcosahedronGeometry(1, 1), 0x16301F, M(0, 12, 0, 4.4, 3.7, 4.4))]);
-          var fc = field(crown, leafMat, nT[0]); fc.mesh.castShadow = false; fields.push(fc, field(trunk, decoMat, nT[0]), field(tree, decoMat, nT[1]), field(firGeo(7, 11, 0x14301F, 0x2F5A3C, 0x4E7A5C, 9), needleMat, nF[0]), field(tall, decoMat, nF[1]));
+          strips(fields, crown, leafMat, nT[0], 9000, true); strips(fields, trunk, decoMat, nT[0], 9000); strips(fields, tree, decoMat, nT[1], 9000); strips(fields, firGeo(7, 11, 0x14301F, 0x2F5A3C, 0x4E7A5C, 9), needleMat, nF[0], 9000); strips(fields, tall, decoMat, nF[1], 9000);
           var LG = [], tg0 = 0; while (LG.length < 24000 && tg0++ < 90000){ var zg = lerp(700, -4000, R()), xg = pathXAt(zg) + (R() + R() - 1) * 210, yg = fn(xg, zg); if (slope(xg, zg) > 1 || seatNear(xg, zg)) continue; var sg0 = 0.75 + R() * 0.5; LG.push({ x: xg, y: yg - 0.3, z: zg, ry: R() * 6.28, s: 0.7 + R() * 1.1, t: [sg0, sg0, sg0 * 0.9] }); }
-          var fg0 = field(tuftGeo(0x3A4D33, 0x7E9A66, 3), grassMat, LG); fg0.mesh.castShadow = false; fields.push(fg0); }
+          strips(fields, tuftGeo(0x3A4D33, 0x7E9A66, 3), grassMat, LG, 620, true); }
         /* fireflies drifting low over the valley */
         var FN = small ? 700 : 1400, fp = new Float32Array(FN * 3), fs = new Float32Array(FN);
         for (var n = 0; n < FN; n++){ var zz = lerp(700, -3900, R()), xx = pathXAt(zz) + (R() - 0.5) * 520; fp[n * 3] = xx; fp[n * 3 + 1] = fn(xx, zz) + 6 + R() * 40; fp[n * 3 + 2] = zz; fs[n] = R(); }
@@ -517,9 +521,9 @@
           var sh2 = 0.85 + R() * 0.3; LP.push({ x: px, y: py - 1, z: pz, ry: R() * 6.28, s: (1 + R() * 1.4) * nearScale(px, pz), t: [sh2 * 0.95, sh2, sh2] }); }
         if (small) fields.push(field(pine, decoMat, LP));
         else { /* v7 flora */
-          var nP = near(LP, clearance, 330, 2600); fields.push(field(firGeo(9, 13, 0x1C3A28, 0x3E6E4B, 0xC9D8D6, 21), needleMat, nP[0]), field(pine, decoMat, nP[1]));
+          var nP = near(LP, clearance, 300, 2600); strips(fields, firGeo(8, 11, 0x1C3A28, 0x3E6E4B, 0xC9D8D6, 21), needleMat, nP[0], 9000); strips(fields, pine, decoMat, nP[1], 9000);
           var LG2 = [], tg2 = 0; while (LG2.length < 24000 && tg2++ < 110000){ var zg2 = lerp(700, -4000, R()), xg2 = pathXAt(zg2) + (R() + R() - 1) * 210, yg2 = fn(xg2, zg2); if (yg2 > 118 || slope(xg2, zg2) > 0.9 || seatNear(xg2, zg2)) continue; var sg2 = 0.8 + R() * 0.45, fl2 = R(); LG2.push({ x: xg2, y: yg2 - 0.3, z: zg2, ry: R() * 6.28, s: 0.6 + R() * 1, t: fl2 < 0.05 ? [2.4, 2.1, 0.9] : fl2 < 0.09 ? [2.3, 1.6, 2.7] : [sg2, sg2, sg2 * 0.9] }); }
-          var fg2 = field(tuftGeo(0x55753F, 0xA9C57A, 3), grassMat, LG2); fg2.mesh.castShadow = false; fields.push(fg2); }
+          strips(fields, tuftGeo(0x55753F, 0xA9C57A, 3), grassMat, LG2, 620, true); }
         var eagleTex = sheet(8, 128, 64, drawEagle);
         for (var e2 = 0; e2 < 2; e2++){ var eg = animal(eagleTex, 26, 13, 0, ZP, { kind: 'eagle', r: 170 + e2 * 90, sp: 0.16 - e2 * 0.05, a0: e2 * 2.4, hy: 70 + e2 * 60 }); eg.material.depthWrite = false; eg.center.set(0.5, 0.5); group.add(eg); anim.push(eg); }
         var ibexTex = sheet(1, 96, 80, drawIbex);
@@ -539,9 +543,9 @@
         if (small) fields.push(field(rock, decoMat, LR));
         else { /* v7 flora: weathered stones near the trail, and dry desert grass */
           var nR = near(LR, clearance, 260, 900), hA = nR[0].filter(function(it, n){ return n % 2; }), hB = nR[0].filter(function(it, n){ return !(n % 2); });
-          fields.push(field(merge([part(stoneGeo(2), 0x8A4028)]), decoMat, hA), field(merge([part(stoneGeo(9), 0x93492F)]), decoMat, hB), field(rock, decoMat, nR[1]));
+          strips(fields, merge([part(stoneGeo(2), 0x8A4028)]), decoMat, hA, 9000); strips(fields, merge([part(stoneGeo(9), 0x93492F)]), decoMat, hB, 9000); strips(fields, rock, decoMat, nR[1], 9000);
           var LG3 = [], tg3 = 0; while (LG3.length < 5200 && tg3++ < 40000){ var zg3 = lerp(700, -4000, R()), xg3 = pathXAt(zg3) + (R() + R() - 1) * 240; if (fbm(xg3 * 0.012, zg3 * 0.012, 2) < 0.02 || slope(xg3, zg3) > 0.7 || seatNear(xg3, zg3) || Math.hypot(xg3 - CAMP.x, zg3 - CAMP.z) < 78) continue; var yg3 = fn(xg3, zg3); if (yg3 > 90) continue; var sg3 = 0.8 + R() * 0.4; LG3.push({ x: xg3, y: yg3 - 0.3, z: zg3, ry: R() * 6.28, s: 0.6 + R() * 1.1, t: [sg3, sg3 * 0.95, sg3 * 0.8] }); }
-          var fg3 = field(tuftGeo(0xA8743F, 0xE0B878, 3), grassMat, LG3); fg3.mesh.castShadow = false; fields.push(fg3); }
+          strips(fields, tuftGeo(0xA8743F, 0xE0B878, 3), grassMat, LG3, 620, true); }
         var palm = [part(new THREE.CylinderGeometry(0.6, 1.1, 20, 6), 0x6B4A2C, M(0, 10, 0, 1, 1, 1, 0, 0, 0.08))];
         for (var fr = 0; fr < 8; fr++){ palm.push(part(new THREE.PlaneGeometry(12, 2.6, 2, 1), fr % 2 ? 0x2F5A2A : 0x3A6A30, M(Math.cos(fr / 8 * 6.28) * 5.2, 18.8, Math.sin(fr / 8 * 6.28) * 5.2, 1, 1, 1, 0.55, -fr / 8 * 6.28, 0))); }
         var palmG = merge(palm), LPm = [];
@@ -873,7 +877,7 @@
       SIGNS.forEach(function(s){ s.position.set(s.userData.x, groundAt(s.userData.x, s.userData.z) - 0.5, s.userData.z); s.material.color.copy(pal.cSign); });
       stepFlag(dt, pk, from, tm);
 
-      renderer.setRenderTarget(rt); renderer.render(scene, cam); cinema(from, tm);
+      cull(cam.position.z); renderer.setRenderTarget(rt); renderer.render(scene, cam); cinema(from, tm);
     }
 
     /* ---------- snapshots: the view from any point of the climb, for the altimeter previews ----------
@@ -901,7 +905,7 @@
       var CL = CLOUDS[cur]; layers.forEach(function(L, n){ var a = CL[n]; L.mesh.position.set(snapCam.position.x, a[0] * pk.h, snapCam.position.z); L.u.uCover.value = a[1]; L.u.uOpacity.value = a[2]; L.u.uScale.value = a[3];
         L.u.uTop.value.copy(pal.cCl); L.u.uShade.value.copy(pal.cSh); L.u.uFog.value.copy(pal.cFog); L.u.uCam.value.copy(snapCam.position); L.u.uFar.value = pal.far * 1.1; });
       var wo = weaU.uOpacity.value; weaU.uOpacity.value = 0;
-      renderer.setRenderTarget(snapRT); renderer.render(scene, snapCam); renderer.readRenderTargetPixels(snapRT, 0, 0, w, h, snapBuf); renderer.setRenderTarget(null); weaU.uOpacity.value = wo;
+      cull(snapCam.position.z); renderer.setRenderTarget(snapRT); renderer.render(scene, snapCam); renderer.readRenderTargetPixels(snapRT, 0, 0, w, h, snapBuf); renderer.setRenderTarget(null); weaU.uOpacity.value = wo;
       var cv = document.createElement('canvas'); cv.width = w; cv.height = h; var g2 = cv.getContext('2d'), img = g2.createImageData(w, h);
       for (var r = 0; r < h; r++) img.data.set(snapBuf.subarray((h - 1 - r) * w * 4, (h - r) * w * 4), r * w * 4);
       g2.putImageData(img, 0, 0); snapCache[key] = cv; return cv;
