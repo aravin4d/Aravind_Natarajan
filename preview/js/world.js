@@ -519,7 +519,7 @@
           (R() < 0.18 ? L2 : L1).push(it); }
         if (small){ cards(fields, 2, 21, 10.5 * 1.25, L1, 9000); half(L2).forEach(function(l, n){ cards(fields, n, 27, 13.5, l, 9000); }); shades(fields, tree, L1); shades(fields, tall, L2); strips(fields, tuftGeo(0x3A4D33, 0x7E9A66, 3), grassMat, meadow(7000, 150), 520, true); }
         else { /* v7 flora */
-          var nT = near(L1, clearance, 230, 3000), nF = near(L2, clearance, 260, 900), crown = crownGeo([[0, 12, 0, 6.2, 5], [3.6, 15, 1.4, 4, 3.6], [-3.4, 14.2, -1.6, 3.8, 3.4]], 30, 2.35, 0x1B3222, 0x44623E, 5);
+          var nT = near(L1, clearance, 175, 1300), nF = near(L2, clearance, 260, 900), crown = crownGeo([[0, 12, 0, 6.2, 5], [3.6, 15, 1.4, 4, 3.6], [-3.4, 14.2, -1.6, 3.8, 3.4]], 30, 2.35, 0x1B3222, 0x44623E, 5);
           var trunk = merge([part(new THREE.CylinderGeometry(0.45, 0.95, 11, 6), 0x3A2A1E, M(0, 5.5, 0, 1, 1, 1)), part(new THREE.IcosahedronGeometry(1, 1), 0x16301F, M(0, 12, 0, 4.4, 3.7, 4.4))]);
           strips(fields, crown, leafMat, nT[0], 9000, true); strips(fields, trunk, decoMat, nT[0], 9000); cards(fields, 2, 21, 10.5 * 1.25, nT[1], 9000); half(nF[0].concat(nF[1])).forEach(function(l, n){ cards(fields, n, 27, 13.5, l, 9000); }); shades(fields, tall, nF[0]);
           var LG = [], tg0 = 0; while (LG.length < 24000 && tg0++ < 90000){ var zg = lerp(700, -4000, R()), xg = pathXAt(zg) + (R() + R() - 1) * 210, yg = fn(xg, zg); if (slope(xg, zg) > 1 || seatNear(xg, zg)) continue; var sg0 = 0.75 + R() * 0.5; LG.push({ x: xg, y: yg - 0.3, z: zg, ry: R() * 6.28, s: 0.7 + R() * 1.1, t: [sg0, sg0, sg0 * 0.9] }); }
@@ -598,7 +598,7 @@
         for (n10 = 0; n10 < 420 * few; n10++){ gz = lerp(-1950, -4300, R()); sow(LBu, pathXAt(gz) + (R() < 0.5 ? -1 : 1) * (22 + R() * 700), gz, 0.55 + Math.pow(R(), 2) * 1.2, 0.6, 16, [1.05, 0.95, 0.72]); }
         for (n10 = 0; n10 < 150 * few; n10++){ a10 = R() * 6.28; r10 = 80 + R() * 40; sow(LBu, SPR[0] + Math.cos(a10) * r10, SPR[1] + Math.sin(a10) * r10 * 0.8, 0.5 + R() * 0.7, 0.8, 12); }
         for (n10 = 0; n10 < 5200 * few; n10++){ if (n10 % 3){ a10 = R() * 6.28; r10 = 78 + Math.pow(R(), 1.5) * 150; sow(LGr, SPR[0] + Math.cos(a10) * r10, SPR[1] + Math.sin(a10) * r10 * 0.8, 0.9 + R() * 1.5, 0.8, 4); } else { gz = lerp(620, -1250, R()); sow(LGr, pathXAt(gz) + (R() + R() - 1) * 190, gz, 0.8 + R() * 1.2, 0.6, 4); } }
-        cards(fields, 3, 27, 15.5, LPm, 9000); cards(fields, 4, 15, 21, LAc, 9000); cards(fields, 5, 5, 6.6, LBu, 2600);
+        cards(fields, 3, 27, 15.5, LPm, 9000); cards(fields, 4, 15, 21, LAc, 9000); cards(fields, 5, 5, 6.6, LBu, 1500);
         strips(fields, tuftGeo(0x54622A, 0xA9A650, 5), grassMat, LGr, 700, true);
         if (!small){ shades(fields, palmS, LPm); shades(fields, acacS, LAc); }
         var camelTex = sheet(8, 160, 120, function(g, ph){ drawCamel(g, ph, false); }), riderTex = sheet(8, 160, 120, function(g, ph){ drawCamel(g, ph, true); });
