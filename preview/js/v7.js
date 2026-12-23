@@ -18,7 +18,7 @@
     if (reduce){ btn.hidden = true; return; }
     /* t: seconds. world: which mountain. k: the big line. s: the line under it. m: small line above. */
     var SHOTS = [
-      { t: 0,    world: 'night',   m: 'Nearly a decade, in one climb', k: 'Aravind Natarajan', s: 'QA Manager. Press Esc to leave at any time.', name: 1 },
+      { t: 0,    world: 'night',   m: 'Nearly a decade, in one climb', k: 'Aravind Natarajan', s: S.fine ? 'QA Manager. Press Esc to leave at any time.' : 'QA Manager, quality and delivery leader.', name: 1 },
       { t: 5.6,  m: 'Amazon, 2017', k: 'It started with a testing job.', s: 'By 2021 I was leading a team of more than ten.' },
       { t: 11.6, m: 'Amazon, Alexa Identity', k: '{18} locales', s: 'Launched with zero launch-blocking defects, on 20+ devices.' },
       { t: 17.4, m: 'Amazon, 2020', k: '1,100 test cases became {180}', from: 1100, s: 'A full regression cycle down to one day.' },

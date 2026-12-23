@@ -76,7 +76,7 @@ html.film-on body > *:not(#world):not(.film):not(.env-paint):not(script):not(sty
 /* the résumé button lost its label on hover (accent text on the light pill) */
 .btn-cv, .btn-cv:hover, .btn-cv:focus-visible, .btn-cv span, .btn-cv:hover span{ color:var(--bg); }
 /* the header already offers the 2-minute version */
-.brief-hero{ display:none !important; }
+@media (min-width:701px){ .brief-hero{ display:none !important; } }
 /* margin notes: the small altitude sat on top of the headings */
 .an small{ display:none; }
 /* a scrim behind the hero's facts and the summit lines where the land is bright and busy */
@@ -94,3 +94,5 @@ html[data-time="morning"] .h-stats span, html[data-time="morning"] .h-proof{ col
 /* the workbook's headline numbers had shrunk to label size: the rolling digits were picking up the label's style */
 .cc-stats b span{ font:inherit; letter-spacing:inherit; color:inherit; text-shadow:none; }
 .film-btn[hidden], [data-film][hidden]{ display:none; }
+/* phones: the floating pills covered the first screen's own buttons, so they wait until you leave it */
+@media (max-width:700px){ .brief-fab, .trail-btn{ transition:opacity .3s ease, visibility 0s; } html:not(.past-hero) :is(.brief-fab, .trail-btn){ opacity:0; visibility:hidden; pointer-events:none; } }
