@@ -122,3 +122,7 @@ div:has(> .s-h), .rec-more{ position:relative; isolation:isolate; }
 div:has(> .s-h)::before{ content:''; position:absolute; inset:-40px -60px -36px -70px; z-index:-1; pointer-events:none; background:radial-gradient(58% 62% at 34% 52%, rgba(var(--veil),.78), rgba(var(--veil),.56) 52%, rgba(var(--veil),0) 100%); }
 #summit div:has(> .s-h)::before{ display:none; }
 .rec-more a{ display:inline-block; padding:7px 14px; margin-left:-14px; border-radius:999px; background:rgba(var(--veil),.82); }
+/* v8: the eight stories are the achievements, so they sit on a solid sheet rather than on the mountain */
+.cs-rows{ position:relative; border-top:0; border-radius:20px; padding:4px 18px; background:rgba(var(--veil),.86); box-shadow:0 0 0 1px var(--line); }
+.cs-row:last-child a{ border-bottom:0; }
+@media (max-width:760px){ .cs-rows{ padding:2px 14px; margin-left:-6px; margin-right:-6px; } }
