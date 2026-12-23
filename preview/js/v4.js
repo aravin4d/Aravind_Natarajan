@@ -14,6 +14,7 @@
     var T = [
       { id: 'mk', l: 'Results markers', hint: 'point at a marker', at: '#proof .mk', on: '#proof .mk', hover: true },
       { id: 'cc', l: 'Command Center views', hint: 'switch a view', at: '#command-center [role="tablist"]', on: '#command-center button, #command-center [role="tab"]' },
+      { id: 'gates', l: 'The release gates', hint: 'turn one on', at: '#gates .gt-stage', on: '.gt-sw, .gt-all' },
       { id: 'rc', l: 'Release Check', hint: 'change an answer', at: '.rc', on: '.rc' },
       { id: 'case', l: 'A case study', hint: 'open one', at: '#cases .cs-rows', on: '[data-open^="case-"]' },
       { id: 'route', l: 'The route', hint: 'pick a camp', at: '#route', on: '.rt-camp' },
@@ -44,7 +45,7 @@
     document.addEventListener('click', function(e){ if (!box.contains(e.target)) hit(e, false); }, true);
     document.addEventListener('change', function(e){ hit(e, false); }, true);
     if (fine) document.addEventListener('mouseover', function(e){ hit(e, true); }, { passive: true });
-    document.addEventListener('timechange', function(){ var t = T.filter(function(x){ return x.id === 'tod'; })[0]; if (t && root.classList.contains('intro-done')) mark(t); });
+    document.addEventListener('timechange', function(){ var t = T.filter(function(x){ return x.id === 'tod'; })[0]; if (t && root.classList.contains('intro-done') && !root.classList.contains('film-on')) mark(t); });
 
     function open(v){ pop.hidden = !v; btn.setAttribute('aria-expanded', v ? 'true' : 'false'); box.classList.toggle('open', v); }
     btn.addEventListener('click', function(){ open(pop.hidden); });
