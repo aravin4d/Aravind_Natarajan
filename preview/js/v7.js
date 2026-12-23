@@ -24,11 +24,11 @@
     var SHOTS = [
       { t: 0, w: 'dusk', ch: 0, m: 'A grocery delivery startup, 2025', k: 'Three in four bugs were reaching customers.', s: 'No QA team. Hotfixes every day.', hook: 1 },
       { t: 4.6, w: 'dusk', ch: 0, m: 'One year later', k: 'Under {20%}.', from: 75, s: 'I’m Aravind Natarajan. I built the QA team that did it.', go: '#proof', gl: 'See the results', big: 1 },
-      { t: 9.4, w: 'dusk', ch: 0, m: 'Buncha, 2025 to 2026', k: '{150}+ releases. My call on every one.', from: 0, s: 'From daily hotfixes to releases the company could plan around.', cut: 1, go: 'case-governance', gl: 'How I run a release' },
+      { t: 9.4, w: 'dusk', ch: 0, m: 'Buncha, 2025 to 2026', k: '{150}+ releases. | My call on every one.', from: 0, s: 'From daily hotfixes to releases the company could plan around.', cut: 1, go: 'case-governance', gl: 'How I run a release' },
       { t: 14.2, w: 'dusk', ch: 0, m: 'What changed for everyone else', k: 'App crashes down {85%}.', from: 0, s: 'After-hours emergencies down about 80%.', go: 'case-sos', gl: 'How I ended the late-night calls' },
       { t: 18.6, w: 'morning', ch: 1, m: 'Brightcove, 2021 to 2025', k: 'Spotify. BBC. AT&amp;T. Cisco.', s: 'The only QA owner in Asia-Pacific, for ten enterprise accounts.', go: '#work', gl: 'See all four roles' },
-      { t: 23.4, w: 'morning', ch: 1, m: 'For those clients', k: 'Ten hours of testing, done in {4}.', from: 10, s: 'And production rollbacks fell by more than half.', go: '#proof', gl: 'See the results' },
-      { t: 28.0, w: 'night', ch: 2, m: 'Amazon Alexa, 2017 to 2021', k: '{18} locales. Zero launch blockers.', from: 0, s: 'Founding member of Alexa Identity QA. Then I led 10 to 12 people.', go: '#work', gl: 'See all four roles' },
+      { t: 23.4, w: 'morning', ch: 1, m: 'For those clients', k: 'Ten hours of testing, | done in {4}.', from: 10, s: 'And production rollbacks fell by more than half.', go: '#proof', gl: 'See the results' },
+      { t: 28.0, w: 'night', ch: 2, m: 'Amazon Alexa, 2017 to 2021', k: '{18} locales. | Zero launch blockers.', from: 0, s: 'Founding member of Alexa Identity QA. Then I led 10 to 12 people.', go: '#work', gl: 'See all four roles' },
       { t: 33.0, w: 'night', ch: 2, m: 'Same product, less work', k: '1,100 test cases became {180}.', from: 1100, s: 'A full regression cycle in one day.', go: '#proof', gl: 'See the results' },
       { t: 37.6, w: 'night', ch: 3, m: 'And when a tool is missing', k: 'I build it, with AI.', s: 'My tools give one team back 1,300+ hours a year.', cut: 1, go: 'case-tools', gl: 'See what I built' }
     ], END = 42.4, TAIL = 5, PRE = 0.9, CH = ['Buncha', 'Brightcove', 'Amazon', 'AI tools'];
@@ -46,7 +46,7 @@
     /* the page's look changes with the world, but the reader's own choice is put back afterwards and never overwritten */
     function world(n){ if (root.getAttribute('data-time') === n) return; root.setAttribute('data-time', n); document.dispatchEvent(new CustomEvent('timechange', { detail: n }));
       $$('.tod button').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-time') === n ? 'true' : 'false'); }); }
-    function words(txt){ return txt.split(' ').map(function(w, i){ return '<span class="fw"><span style="--w:' + i + '">' + w.replace(/\{([\d,]+)(%?)\}/, '<b><i data-n="$1">$1</i>$2</b>') + '</span></span>'; }).join(' '); }
+    function words(txt){ return txt.split(' ').map(function(w, i){ return w === '|' ? '<br>' : '<span class="fw"><span style="--w:' + i + '">' + w.replace(/\{([\d,]+)(%?)\}/, '<b><i data-n="$1">$1</i>$2</b>') + '</span></span>'; }).join(' '); }
 
     function build(){
       ui = el('div', 'film'); ui.setAttribute('role', 'dialog'); ui.setAttribute('aria-modal', 'true'); ui.setAttribute('aria-label', 'The climb: a 45-second film about Aravind’s work'); ui.tabIndex = -1;
@@ -57,7 +57,7 @@
         '<div class="f-end" hidden><p class="f-who">Aravind Natarajan, QA Manager. Available now.</p><h2>I’ll make your releases something you can plan around.</h2><blockquote>\u201cHe quickly built structure around our QA process.\u201d<cite>Andrew Jacobson, Head of Product at Buncha, my manager</cite></blockquote><div class="f-row"><button type="button" class="btn primary" data-f="go">See how I did it<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><a class="btn" data-f="cv" target="_blank" rel="noopener" href="assets/Aravind_Natarajan_Resume.pdf?v=20261206">View résumé</a><a class="btn" data-f="mail" href="mailto:Aravin4d@gmail.com">Email me</a><button type="button" class="btn f-ghost" data-f="again">Watch again</button></div></div>';
       document.body.appendChild(ui);
       var bar = $('.f-bar', ui); CH.forEach(function(name, c){ var g = el('div', 'f-ch'), b = el('button', 'f-cn', name), r = el('div', 'f-segs'); b.type = 'button'; g.appendChild(b); g.appendChild(r); bar.appendChild(g); var tot = 0, first = -1;
-        SHOTS.forEach(function(s, i){ if (s.ch !== c) return; if (first < 0) first = i; var len = (SHOTS[i + 1] ? SHOTS[i + 1].t : END) - s.t; tot += len; var seg = el('button', 'f-seg', '<i><u></u></i>'); seg.type = 'button'; seg.tabIndex = -1; seg.style.flexGrow = len.toFixed(2); seg.title = s.k.replace(/[{}]/g, ''); seg.setAttribute('aria-label', seg.title); seg.addEventListener('click', function(){ jump(i); }); r.appendChild(seg); s.bar = $('u', seg); });
+        SHOTS.forEach(function(s, i){ if (s.ch !== c) return; if (first < 0) first = i; var len = (SHOTS[i + 1] ? SHOTS[i + 1].t : END) - s.t; tot += len; var seg = el('button', 'f-seg', '<i><u></u></i>'); seg.type = 'button'; seg.tabIndex = -1; seg.style.flexGrow = len.toFixed(2); seg.title = s.k.replace(/[{}]|\| /g, ''); seg.setAttribute('aria-label', seg.title); seg.addEventListener('click', function(){ jump(i); }); r.appendChild(seg); s.bar = $('u', seg); });
         g.style.flexGrow = tot.toFixed(2); b.addEventListener('click', function(){ jump(first); }); g.dataset.c = c; });
       $('.f-play', ui).addEventListener('click', function(){ pause(!paused); }); $('.f-x', ui).addEventListener('click', function(){ stop('portfolio'); });
       ui.addEventListener('click', function(e){ var b = e.target.closest('[data-f], .f-go'); if (!b) return; if (b.classList.contains('f-go')){ stop('story', b.getAttribute('data-go')); return; } var k = b.getAttribute('data-f'); S.track('film_end', { pick: k }); if (k === 'go') stop('portfolio'); if (k === 'again') again(); });
@@ -73,7 +73,7 @@
     function clearLine(){ var old = $('.f-line:not(.out)', ui); if (old){ old.classList.add('out'); setTimeout(function(){ if (old.parentNode) old.parentNode.removeChild(old); }, 700); } }
     function show(i){ var s = SHOTS[i], late = fresh ? 700 : i ? 200 : 250; fresh = false; shot = i; clearLine(); D.mood = s.mood || 'clear'; D.wind = s.wind || 0; if (S.sfx) S.sfx('tap');
       $$('.f-ch', ui).forEach(function(g){ g.classList.toggle('now', +g.dataset.c === s.ch); });
-      var ln = el('div', 'f-line' + (s.hook ? ' f-hook' : '') + (s.big ? ' f-big' : ''), '<p class="f-m">' + s.m + '</p><p class="f-k" aria-label="' + s.k.replace(/[{}]/g, '') + '">' + words(s.k) + '</p><p class="f-s">' + s.s + '</p>' + (s.go ? '<button type="button" class="f-go" data-go="' + s.go + '">' + s.gl + ' <span aria-hidden="true">\u2192</span></button>' : ''));
+      var ln = el('div', 'f-line' + (s.hook ? ' f-hook' : '') + (s.big ? ' f-big' : ''), '<p class="f-m">' + s.m + '</p><p class="f-k" aria-label="' + s.k.replace(/[{}]|\| /g, '') + '">' + words(s.k) + '</p><p class="f-s">' + s.s + '</p>' + (s.go ? '<button type="button" class="f-go" data-go="' + s.go + '">' + s.gl + ' <span aria-hidden="true">\u2192</span></button>' : ''));
       setTimeout(function(){ if (!on || shot !== i) return; $('.f-say', ui).appendChild(ln); void ln.offsetWidth; ln.classList.add('in'); var b = $('i[data-n]', ln); if (b) count(b, s.from); }, late); }
     /* go to a shot: always through cloud, so it never looks like a skip */
     function jump(i){ if (busy || leaving || !on) return; busy = true; pause(false); if (S.sfx) S.sfx('whoosh'); S.track('film_jump', { shot: i }); clearLine(); hideEnd();
@@ -117,7 +117,7 @@
     document.addEventListener('keydown', function(e){ if (!on) return; var k = e.key; if (k === 'Escape'){ e.preventDefault(); e.stopPropagation(); stop('esc'); } else if (k === ' ' && !/^(A|BUTTON)$/.test((document.activeElement || {}).tagName)){ e.preventDefault(); pause(!paused); } else if (k === 'ArrowRight'){ e.preventDefault(); if (shot < SHOTS.length - 1) jump(shot + 1); } else if (k === 'ArrowLeft'){ e.preventDefault(); jump(Math.max(0, camp ? SHOTS.length - 1 : shot - 1)); } else if (/^(PageDown|PageUp|Home|End|ArrowUp|ArrowDown)$/.test(k)) e.preventDefault(); else if (/^[a-z?]$/i.test(k) && !e.metaKey && !e.ctrlKey) e.stopPropagation(); }, true);
     $$('.film-btn, [data-film]').forEach(function(b){ b.addEventListener('click', function(){ start(b.getAttribute('data-film') || 'hero'); }); });
     function avail(){ if (root.classList.contains('no-3d')) $$('.film-btn, [data-film]').forEach(function(b){ b.hidden = true; }); }
-    var tries = 0, wt = setInterval(function(){ var ok = root.classList.contains('has-3d'); if (ok || root.classList.contains('no-3d') || tries++ > 60){ clearInterval(wt); avail(); if (ok && /[?&]film(=|&|$)/.test(location.search)) setTimeout(function(){ start('link'); }, 900); } }, 250);
+    var tries = 0, wt = setInterval(function(){ var ok = root.classList.contains('has-3d'); if (ok || root.classList.contains('no-3d') || tries++ > 60){ clearInterval(wt); avail(); if (ok && /[?&]film(=|&|$)/.test(location.search)) setTimeout(function(){ start('link'); }, 60); } }, 250);
     window.__film = { start: start, stop: stop, jump: jump, cam: function(x){ var a = camp; camp = false; camAt(x); camp = a; return { u: D.u, lift: D.lift, side: D.side }; }, shots: SHOTS, state: function(){ return { on: on, t: +t.toFixed(2), shot: shot, camp: camp, busy: busy, t2: +t2.toFixed(2) }; }, seek: function(x){ t = x; } };
   });
 

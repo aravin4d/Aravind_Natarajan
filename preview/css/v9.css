@@ -53,3 +53,5 @@ blockquote{ font-weight:400; }
 @media (prefers-reduced-motion: reduce){ .gm-panel{ animation:none; } }
 .film .f-line{ text-shadow:none; } .film .f-m, .film .f-s{ text-shadow:0 1px 16px rgba(8,6,14,.6); }
 .oc-card:has(.gm), .oc-card.rg{ rotate:0deg !important; } .oc-card:has(.gm):hover, .oc-card.rg:hover{ transform:none; }
+.film .f-s{ text-wrap:balance; }
+.f-ctl .f-cn{ white-space:nowrap; }
