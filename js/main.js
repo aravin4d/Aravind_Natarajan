@@ -110,7 +110,7 @@
         setTimeout(function(){ emit('intro:landed'); }, reduce ? 0 : (lastD + 0.42) * 1000);
         setTimeout(function(){ root.classList.add('intro-done'); }, reduce ? 0 : (lastD + 1.15) * 1000);
       }); }); }
-    if (document.fonts && document.fonts.load){ document.fonts.load('500 100px Newsreader').then(start, start); setTimeout(start, 900);
+    if (document.fonts && document.fonts.load){ document.fonts.load('600 100px "Zilla Slab"').then(start, start); setTimeout(start, 900);
       document.fonts.addEventListener && document.fonts.addEventListener('loadingdone', function(){ setTimeout(fix, 30); }); } else start();
     var rz = 0; window.addEventListener('resize', function(){ clearTimeout(rz); rz = setTimeout(fix, 150); });
     /* the letters lean in and get bolder near the cursor */

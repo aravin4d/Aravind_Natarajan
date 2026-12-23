@@ -220,38 +220,31 @@
     S.onScroll(check); setTimeout(check, 400); document.addEventListener('timechange', function(){ if (made) text(); });
   });
 
-  /* ---------- off the clock: a run that goes a little further every time ---------- */
+  /* ---------- off the clock: the gopuram. His own drawing, traced to curves. It is drawn storey by storey from the ground up, a warm light rising with the pen,
+     then a lamp comes on in every doorway, bottom to top. A tap rings the bell. v11: the parts are listed beside it and each one lights up in the drawing. ---------- */
   safe(function(){
-    var card = $$('.oc-card').filter(function(c){ var h = $('h3', c); return h && /slow, hard goals/i.test(h.textContent); })[0]; if (!card) return;
-    var box = document.createElement('div'); box.className = 'run';
-    box.innerHTML = '<div class="run-track" aria-hidden="true"><i class="run-fill"></i><i class="run-best"></i><span class="run-m" style="--p:.1667">5</span><span class="run-m" style="--p:.3333">10</span><span class="run-m" style="--p:.7033">21.1</span><span class="run-m end" style="--p:1">30 km</span>' +
-      '<span class="run-guy"><svg viewBox="0 0 28 30"><circle cx="17" cy="4.5" r="2.6" fill="currentColor" stroke="none"/><path d="M16 8.5l-2.5 8M14.8 11l4.6 2.6 2.6-2.2M14.8 11l-4.2 2.4-2.8-1.2"/><g class="f1"><path d="M13.5 16.5l3.6 4.2-1.2 6M13.5 16.5l-3.2 4.4-4.6 1.2"/></g><g class="f2"><path d="M13.5 16.5l-.6 5.2 3.6 4.8M13.5 16.5l1.8 5-3.4 4.6"/></g></svg></span></div>' +
-      '<div class="run-row"><button class="btn run-btn" type="button">Hold to run</button><span class="run-read">0.0 km</span><span class="run-say" aria-live="polite">A little further each time.</span></div>';
-    card.appendChild(box);
-    var btn = $('.run-btn', box), read = $('.run-read', box), say = $('.run-say', box), tries = 0, best = 0, km = 0, lim = 0, holding = false, raf = 0, last = 0;
-    function show(){ box.style.setProperty('--p', (km / 30).toFixed(4)); read.textContent = km.toFixed(1) + ' km'; }
-    function frame(now){ raf = 0; var dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
-      if (holding && km < lim){ var tired = 1 - Math.pow(km / lim, 3) * 0.75; km = Math.min(lim, km + dt * 7.5 * tired); show(); if (km >= lim) finish(); else raf = requestAnimationFrame(frame); }
-      else if (holding) finish(); }
-    function start(e){ if (e) e.preventDefault(); if (holding) return; holding = true; tries++; km = 0; lim = Math.min(29.6, 9.5 + tries * 4.4); box.classList.add('go'); S.sfx && S.sfx('run', { on: true }); say.textContent = tries === 1 ? 'Keep holding.' : 'Further than last time. Keep going.'; last = 0; raf = requestAnimationFrame(frame); }
-    function stop(){ if (!holding) return; holding = false; box.classList.remove('go'); S.sfx && S.sfx('run', { on: false }); if (raf){ cancelAnimationFrame(raf); raf = 0; }
-      if (km < lim - 0.05) say.textContent = 'Rest day. ' + km.toFixed(1) + ' km still counts.'; best = Math.max(best, km); box.style.setProperty('--b', (best / 30).toFixed(4)); }
-    function finish(){ holding = false; box.classList.remove('go'); S.sfx && S.sfx('run', { on: false }); best = Math.max(best, km); box.style.setProperty('--b', (best / 30).toFixed(4));
-      say.textContent = km >= 29.5 ? km.toFixed(1) + ' km. Not there yet. I just keep showing up.' : km.toFixed(1) + ' km today. A little further next time.'; S.track('run', { km: Math.round(km) }); }
-    btn.addEventListener('pointerdown', start); btn.addEventListener('pointerup', stop); btn.addEventListener('pointerleave', stop); btn.addEventListener('pointercancel', stop);
-    btn.addEventListener('keydown', function(e){ if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) start(e); }); btn.addEventListener('keyup', function(e){ if (e.key === ' ' || e.key === 'Enter') stop(); });
-    btn.addEventListener('contextmenu', function(e){ e.preventDefault(); });
-  });
-
-  /* ---------- off the clock: the gopuram's lamps light tier by tier, and a tap rings the bell ---------- */
-  safe(function(){
-    var g = $('.gopuram'); if (!g) return; var tiers = [[30, 130, 100], [38, 122, 84], [46, 114, 70], [54, 106, 58], [62, 98, 48], [70, 90, 40]], h = '';
-    tiers.forEach(function(t, i){ var d = (i * 0.12).toFixed(2) + 's'; h += '<circle class="lamp" cx="' + (t[0] + 3.5) + '" cy="' + (t[2] - 3) + '" r="1.9" style="--ld:' + d + '"/><circle class="lamp" cx="' + (t[1] - 3.5) + '" cy="' + (t[2] - 3) + '" r="1.9" style="--ld:' + d + '"/>'; });
-    h += '<circle class="bell" cx="80" cy="18" r="10"/>';
-    g.insertAdjacentHTML('beforeend', h); var bell = $('.bell', g), card = g.closest('.oc-card') || g;
-    card.addEventListener('pointerenter', function(){ g.classList.add('lit'); }); card.addEventListener('pointerleave', function(){ g.classList.remove('lit'); });
-    g.addEventListener('click', function(){ g.classList.add('lit'); bell.classList.remove('ring'); void bell.getBoundingClientRect(); bell.classList.add('ring'); S.sfx && S.sfx('bell'); S.track('temple_bell'); });
-    if (!fine) S.onView(g, function(){ setTimeout(function(){ g.classList.add('lit'); }, 1800); }, 0.6);
+    var g = $('.gopuram'); if (!g || !window.fetch) return; var made = false, run = 0, D = '', MIR = ' transform="translate(2563.75 0) scale(-1 1)"', box = $('.gp-parts'), again = $('.gp-again'), pick = -1;
+    var DOORS = [[1281, 821, 75], [1281, 1031, 77], [1281, 1251, 85], [1281, 1489, 85], [1282, 1729, 92], [1282, 1977, 94], [1281, 2233, 102], [1282, 2502, 98], [1283, 2772, 102]], TOP = 230, END = 3680, DUR = 6400;
+    function r(x, y, w, h){ return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '"/>'; }
+    var BAND = { kalasam: r(840, 230, 884, 182), sala: r(560, 412, 1440, 270), kudu: r(1130, 455, 304, 270) + DOORS.map(function(q){ return r(q[0] - 122, q[1] - 122, 244, 118); }).join(''), tala: r(0, 700, 2564, 2300), vasal: DOORS.map(function(q){ return r(q[0] - 66, q[1] - 16, 132, q[2] + 30); }).join(''), gate: r(0, 3000, 2564, 700) };
+    function build(){ var subs = D.match(/M[^M]+/g), T = [], i; for (i = 0; i < 12; i++) T.push([]);
+      subs.forEach(function(q, n){ if (!n) return; var y = +/^M\S+ (\S+?)(?=[a-zA-Z])/.exec(q)[1]; T[Math.max(0, Math.min(11, Math.floor((y - 280) / 282)))].push(q); });
+      g.innerHTML = '<defs><path id="gp-h" fill-rule="evenodd" d="' + D + '"/><radialGradient id="gp-g"><stop offset="0" stop-color="#FFD98A" stop-opacity=".85"/><stop offset=".45" stop-color="#FFB45A" stop-opacity=".28"/><stop offset="1" stop-color="#FFB45A" stop-opacity="0"/></radialGradient><clipPath id="gp-c"><rect class="gp-cr" x="-100" y="' + END + '" width="2800" height="3600"/></clipPath><clipPath id="gp-b"></clipPath></defs>' +
+        '<ellipse class="gp-sun" cx="1282" cy="' + END + '" rx="1300" ry="420" fill="url(#gp-g)" opacity="0"/><g class="gp-l">' + ['', MIR].map(function(m){ return '<g' + m + '>' + T.map(function(t, n){ return '<path fill="none" style="--t:' + ((11 - n) * 0.42).toFixed(2) + 's" d="' + t.join('') + '"/>'; }).join('') + '</g>'; }).join('') + '</g><g class="gp-f" clip-path="url(#gp-c)"><use href="#gp-h"/><use href="#gp-h"' + MIR + '/></g>' +
+        DOORS.map(function(q, n){ return '<g class="lamp" style="--ld:' + ((8 - n) * 0.13).toFixed(2) + 's"><ellipse cx="' + q[0] + '" cy="' + (q[1] + q[2] / 2) + '" rx="190" ry="170" fill="url(#gp-g)"/><rect x="' + (q[0] - 40) + '" y="' + q[1] + '" width="80" height="' + q[2] + '" rx="6"/></g>'; }).join('') +
+        '<g class="lamp lamp-k" style="--ld:1.3s">' + [925, 1044, 1162, 1282, 1401, 1520, 1639].map(function(x){ return '<circle cx="' + x + '" cy="300" r="13"/>'; }).join('') + '</g><g class="gp-hi" clip-path="url(#gp-b)"><use href="#gp-h"/><use href="#gp-h"' + MIR + '/></g><circle class="bell" cx="1282" cy="700" r="420"/>'; }
+    function done(me){ if (me !== run) return; $('.gp-cr', g).setAttribute('y', TOP - 100); $('.gp-sun', g).setAttribute('opacity', 0); g.classList.add('lit'); var l = $('.gp-l', g); if (l) setTimeout(function(){ if (me === run) l.remove(); }, 900); if (again) again.hidden = false; }
+    /* the pen goes up; what it has finished fills in behind it */
+    function draw(){ var me = ++run; choose(-1); g.classList.remove('drawn', 'lit'); build(); void g.getBoundingClientRect(); if (S.reduce){ g.classList.add('drawn'); done(me); return; } g.classList.add('drawn'); var t0 = 0, cr = $('.gp-cr', g), sun = $('.gp-sun', g), q = -1;
+      function f(n){ if (me !== run) return; if (!t0) t0 = n; var k = (n - t0) / DUR; if (k >= 1){ done(me); return; } var z = Math.floor(k * 60); if (z !== q){ q = z; var kk = Math.max(0, (k - 0.17) / 0.83); cr.setAttribute('y', Math.round(END - (END - TOP + 100) * kk)); sun.setAttribute('cy', Math.round(END - 150 - (END - TOP - 100) * k)); sun.setAttribute('opacity', (Math.min(1, k * 8, (1 - k) * 5) * 0.55).toFixed(2)); } requestAnimationFrame(f); } requestAnimationFrame(f); }
+    function go(){ if (made) return; made = true; fetch('assets/gopuram.svg?v=1').then(function(x){ return x.text(); }).then(function(t){ D = / d="([^"]+)"/.exec(t)[1]; draw(); }).catch(function(){ made = false; }); }
+    S.onView(g, go, 0.3);
+    function ring(){ var bell = $('.bell', g); if (!bell || !g.classList.contains('lit')) return; g.classList.remove('lit'); void g.getBoundingClientRect(); g.classList.add('lit'); bell.classList.remove('ring'); void bell.getBoundingClientRect(); bell.classList.add('ring'); S.sfx && S.sfx('bell'); S.track('temple_bell'); }
+    g.addEventListener('click', ring);
+    var B = box ? $$('button[data-p]', box) : [];
+    function choose(i, hover){ if (!hover) pick = i; var show = hover ? i : pick; B.forEach(function(b, n){ b.classList.toggle('on', n === show); b.setAttribute('aria-pressed', n === pick ? 'true' : 'false'); }); var c = $('#gp-b', g); if (!c || !g.classList.contains('lit')) return; g.classList.toggle('pick', show > -1); if (show > -1) c.innerHTML = BAND[B[show].getAttribute('data-p')]; }
+    B.forEach(function(b, i){ b.addEventListener('click', function(){ if (pick === i){ choose(-1); return; } choose(i); S.sfx && S.sfx('tick'); S.track('temple_part'); }); if (S.fine !== false && window.matchMedia('(hover:hover)').matches){ b.addEventListener('pointerenter', function(){ choose(i, true); }); b.addEventListener('pointerleave', function(){ choose(pick, true); }); } });
+    if (again) again.addEventListener('click', function(){ if (!D) return; again.hidden = true; draw(); S.track('temple_again'); });
   });
 
   /* ---------- the work: one tap narrows it to one side of the job (quality, delivery, people, tools) ----------

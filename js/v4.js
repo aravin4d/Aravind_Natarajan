@@ -44,7 +44,7 @@
     document.addEventListener('click', function(e){ if (!box.contains(e.target)) hit(e, false); }, true);
     document.addEventListener('change', function(e){ hit(e, false); }, true);
     if (fine) document.addEventListener('mouseover', function(e){ hit(e, true); }, { passive: true });
-    document.addEventListener('timechange', function(){ var t = T.filter(function(x){ return x.id === 'tod'; })[0]; if (t && root.classList.contains('intro-done')) mark(t); });
+    document.addEventListener('timechange', function(){ var t = T.filter(function(x){ return x.id === 'tod'; })[0]; if (t && root.classList.contains('intro-done') && !root.classList.contains('film-on')) mark(t); });
 
     function open(v){ pop.hidden = !v; btn.setAttribute('aria-expanded', v ? 'true' : 'false'); box.classList.toggle('open', v); }
     btn.addEventListener('click', function(){ open(pop.hidden); });
