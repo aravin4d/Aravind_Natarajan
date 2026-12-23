@@ -13,7 +13,7 @@
     cv = $('canvas', bar); g = cv.getContext('2d'); hud = $('.bw-h', bar); out = $('span', hud); $('.bw-x', bar).addEventListener('click', stop); $('.bw-r', bar).addEventListener('click', function(e){ e.currentTarget.setAttribute('data-open', 'release-dlg'); }, true);
     window.addEventListener('resize', size); size(); }
   function size(){ if (!cv) return; dpr = Math.min(2, window.devicePixelRatio || 1); W = bar.clientWidth; H = bar.clientHeight; cv.width = W * dpr; cv.height = H * dpr; gates.forEach(place); }
-  function place(q, i){ q.x = W * (0.82 - (typeof i === 'number' ? i : q.i) * 0.16); }
+  function place(q, i){ q.x = W * (0.55 - (typeof i === 'number' ? i : q.i) * 0.13); }
   function score(){ var r = rate(); out.innerHTML = '<b>' + got + '</b> caught, <b>' + r + '%</b> got through'; hud.classList.toggle('good', got + thru > 3 && r < 20); }
   function spawn(){ var r = 9.5 + Math.random() * 3, b = { x: -24, r: r, v: (34 + Math.random() * 26 + Math.min(26, (got + thru) * 0.7)) * (W < 700 ? 0.72 : 1), w: Math.random() * 6, p: 0, hue: Math.random() < 0.8 ? '#E5484D' : '#F2A93B', st: 0 }, e = document.createElement('button'); e.type = 'button'; e.className = 'bw-b'; e.tabIndex = -1; e.setAttribute('aria-label', 'A bug. Catch it'); b.e = e; e.addEventListener('pointerdown', function(ev){ ev.preventDefault(); hit(b); }); e.addEventListener('click', function(){ hit(b); }); bar.insertBefore(e, hud); bugs.push(b); }
   function puff(x, y, n, c){ for (var i = 0; i < (reduce ? 4 : n); i++){ var a = Math.random() * 6.283, v = 40 + Math.random() * 110; fx.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 50, r: 1.4 + Math.random() * 2.4, c: c[i % c.length], t: 0, d: 0.5 + Math.random() * 0.4 }); } }
