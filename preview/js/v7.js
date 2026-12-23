@@ -73,7 +73,8 @@
       var cut = was < END && t >= END - 0.0; for (var i = SHOTS.length - 1; i > shot; i--) if (t >= SHOTS[i].t){ show(i); break; }
       camAt(t); D.cut = cut; if (window.__world) window.__world.drive(D);
       /* a dip to black hides the jump from the summit to the last camp */
-      var c = t < END ? smooth((t - (END - 0.55)) / 0.5) : 1 - smooth((t - END - 0.15) / 1.1), o0 = t < 1.4 && shot === 0 ? 1 - smooth(t / 1.4) : 0; $('.f-cut', ui).style.opacity = Math.max(c, o0).toFixed(3);
+      if (shot === 0 && t < 0.5 && window.__world.morphing()) window.__world.morphAt(0.999);   /* the first world is set while the screen is still black */
+      var c = t < END ? smooth((t - (END - 0.55)) / 0.5) : 1 - smooth((t - END - 0.15) / 1.1), o0 = t < 2 && shot === 0 ? 1 - smooth((t - 0.6) / 1.4) : 0; $('.f-cut', ui).style.opacity = Math.max(c, o0).toFixed(3);
       SHOTS.forEach(function(s, k){ if (s.bar) s.bar.style.transform = 'scaleX(' + clamp((t - s.t) / (SHOTS[k + 1].t - s.t), 0, 1).toFixed(3) + ')'; });
       if ((n / 90 | 0) !== ((n - dt * 1000) / 90 | 0)) hud();
       if (t > END + 1.3 && $('.f-end', ui).hidden){ var e2 = $('.f-end', ui); e2.hidden = false; void e2.offsetWidth; e2.classList.add('in'); $('.btn.primary', e2).focus({ preventScroll: true }); $('.f-x', ui).textContent = 'Close'; S.track('film_done'); }

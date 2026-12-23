@@ -91,3 +91,5 @@ html[data-time="morning"] .h-stats span, html[data-time="morning"] .h-proof{ col
 .cov-t{ display:inline-block; max-width:260px; overflow:hidden; white-space:nowrap; transition:max-width .45s cubic-bezier(.2,.8,.2,1), opacity .3s ease, margin .45s cubic-bezier(.2,.8,.2,1); }
 .cov:not(.open):not(.say):not(.bump) .cov-b:not(:hover):not(:focus-visible){ padding-right:9px; } .cov:not(.open):not(.say):not(.bump) .cov-b:not(:hover):not(:focus-visible) .cov-t{ max-width:0; opacity:0; margin-left:-9px; }
 .s-sub, .gt-top p, .h-proof{ text-wrap:pretty; }
+/* the workbook's headline numbers had shrunk to label size: the rolling digits were picking up the label's style */
+.cc-stats b span{ font:inherit; letter-spacing:inherit; color:inherit; text-shadow:none; }

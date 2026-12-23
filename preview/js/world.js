@@ -658,7 +658,7 @@
     /* v7 cinema: light that blooms, shafts that fall from the sun through the ridges, and a colour grade per world.
        Bloom and shafts are worked out at a quarter of the screen size and only then added, so they are cheap.
        FX.tier: 2 all of it, 1 no shafts, 0 grade only (phones, and any machine the governor finds slow). */
-    var FX = { tier: small || !gl2 ? 0 : 2, max: small || !gl2 ? 0 : 2 };
+    var FX = { tier: small || !gl2 ? 0 : 2, max: small || !gl2 ? 0 : 2, try: null, hold: false, base: 0 };
     var QUAD = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }';
     var postScene = new THREE.Scene(), postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), fsq = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), null); fsq.frustumCulled = false; postScene.add(fsq);
     function passMat(U5, fs){ return new THREE.ShaderMaterial({ uniforms: U5, depthTest: false, depthWrite: false, vertexShader: QUAD, fragmentShader: fs }); }
@@ -767,7 +767,12 @@
       if (performance.now() - GOV.t0 < 4000 || morph || document.hidden) return;
       /* v4 smooth: this used to act only below 41 fps. Now anything under about 54 fps for three seconds steps the resolution down. */
       if (avg > 18.4){ GOV.slow++; GOV.fast = 0; } else if (avg < 12.5){ GOV.fast++; GOV.slow = 0; } else { GOV.slow = 0; GOV.fast = 0; }
-      var to = GOV.pr; if (!/fxlock/.test(location.search) && GOV.slow >= 2 && GOV.pr <= 1 && FX.tier > 0){ FX.tier--; GOV.slow = 0; }   /* v7: give up shafts, then bloom, before going below 1x */
+      /* v7: some screens simply run at 30 frames (battery saver, a busy tab). If giving something up buys no speed, it comes straight back and stays. */
+      if (FX.try){ var tr = FX.try; FX.try = null; if (avg > tr.avg * 0.88){ FX.tier = tr.tier; if (tr.pr !== GOV.pr){ GOV.pr = tr.pr; renderer.setPixelRatio(tr.pr); resize(); } FX.hold = true; GOV.slow = GOV.fast = 0; return; } }
+      if (FX.hold){ if (avg > FX.base * 1.35) FX.hold = false; else return; }
+      var to = GOV.pr; if (GOV.slow >= 2){ FX.base = avg; FX.try = { avg: avg, tier: FX.tier, pr: GOV.pr }; }
+      if (GOV.fast >= 6 && FX.tier < FX.max){ FX.tier++; GOV.fast = 0; }
+      if (!/fxlock/.test(location.search) && GOV.slow >= 2 && GOV.pr <= 1 && FX.tier > 0){ FX.tier--; GOV.slow = 0; }   /* give up shafts, then bloom, before going below 1x */
       else if (GOV.slow >= 2 && GOV.pr > 0.75) to = Math.max(0.75, GOV.pr - 0.25); else if (GOV.fast >= 6 && GOV.pr < GOV.max) to = Math.min(GOV.max, GOV.pr + 0.25);
       if (to !== GOV.pr){ GOV.pr = to; GOV.slow = GOV.fast = 0; renderer.setPixelRatio(to); resize(); } }
     var paused = false, SH = { k: '', n: 0 }, DR = null;   /* v7 film: while set, the film and not the page decides where the camera is */
@@ -922,7 +927,7 @@
     function idle(fn){ if (window.requestIdleCallback) window.requestIdleCallback(fn, { timeout: 2500 }); else setTimeout(fn, 60); }
     setTimeout(function(){ idle(function(){ ensure(rest[0]); idle(function(){ ensure(rest[1]); }); }); }, 1800);
     window.__climb = { summit: function(){ return pS; }, u: function(){ return u; } };
-    window.__world = { mood: function(){ return { name: moodName, fog: MD.fog, light: MD.light, wx: MD.wx, zones: MZ.length }; }, jump: function(){ uT = targetU(); u = uT; camYs = null; }, morphAt: function(t){ if (morph){ morph.t = Math.min(0.999, t); stepMorph(0); } }, groundAt: groundAt, theme: function(){ return cur; }, peak: function(){ return T[cur].peak; }, snapshot: snapshot, orb: function(){ return orbS; }, wink: function(){ if (WK.t < WK.d) return false; WK.t = 0; return true; }, debug: debugView, gust: function(k){ wind = Math.max(wind, k == null ? 1 : k); }, quality: function(){ return { pr: GOV.pr, max: GOV.max, fps: GOV.fps }; }, pause: function(v){ paused = !!v; }, paused: function(){ return paused; }, drive: function(o){ var was = !!DR; DR = o || null; if (o && o.cut) camYs = null; if (was && !DR){ uT = targetU(); u = uT; camYs = null; lastP = SY() / maxS; } }, ready: function(n){ return !!(T[n] && TH[n]); }, ensure: ensure, morphing: function(){ return !!morph; }, fx: function(t){ if (t != null) FX.tier = Math.min(FX.max, t); return FX.tier; }, flag: function(){ return { on: FLAG.on, t: FLAG.t, pos: flag.position.toArray() }; }, flagAt: function(t){ if (FLAG.on) FLAG.t = t; }, flagCfg: FL };
+    window.__world = { mood: function(){ return { name: moodName, fog: MD.fog, light: MD.light, wx: MD.wx, zones: MZ.length }; }, jump: function(){ uT = targetU(); u = uT; camYs = null; }, morphAt: function(t){ if (morph){ morph.t = Math.min(0.999, t); stepMorph(0); } }, groundAt: groundAt, theme: function(){ return cur; }, peak: function(){ return T[cur].peak; }, snapshot: snapshot, orb: function(){ return orbS; }, wink: function(){ if (WK.t < WK.d) return false; WK.t = 0; return true; }, debug: debugView, gust: function(k){ wind = Math.max(wind, k == null ? 1 : k); }, quality: function(){ return { pr: GOV.pr, max: GOV.max, fps: GOV.fps }; }, pause: function(v){ paused = !!v; }, paused: function(){ return paused; }, drive: function(o){ var was = !!DR; DR = o || null; if (o && o.cut) camYs = null; if (was && !DR){ uT = targetU(); u = uT; camYs = null; lastP = SY() / maxS; } }, ready: function(n){ return !!(T[n] && TH[n]); }, ensure: ensure, morphing: function(){ return !!morph; }, bench: function(n){ var gl = renderer.getContext(), px = new Uint8Array(4), t0 = performance.now(); for (var q9 = 0; q9 < n; q9++){ renderer.setRenderTarget(rt); renderer.render(scene, cam); cinema(cur, 1); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); } return (performance.now() - t0) / n; }, held: function(){ return FX.hold; }, fx: function(t){ if (t != null) FX.tier = Math.min(FX.max, t); return FX.tier; }, flag: function(){ return { on: FLAG.on, t: FLAG.t, pos: flag.position.toArray() }; }, flagAt: function(t){ if (FLAG.on) FLAG.t = t; }, flagCfg: FL };
   }
   try { init(); } catch (err){
     root.classList.remove('has-3d'); root.classList.add('no-3d');
