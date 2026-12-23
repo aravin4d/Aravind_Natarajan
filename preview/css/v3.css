@@ -245,10 +245,9 @@ html.js:not(.fonts-ok) .hero > .wrap{ opacity:0; }
 html.js .hero > .wrap{ transition:opacity .45s ease; }
 
 /* ============ the big pass · 11 Nov ============ */
-/* display face: Fraunces for the name and every heading; Newsreader stays as the fallback */
-:root{ --serif:'Fraunces', 'Newsreader', Georgia, 'Times New Roman', serif; }
-.h-name{ font-weight:400; font-size:clamp(56px,10.4vw,160px); letter-spacing:-.045em; font-variation-settings:'opsz' 144; }
-.s-h{ font-variation-settings:'opsz' 120; }
+/* display face: see css/v9.css */
+.h-name{ font-weight:400; font-size:clamp(56px,10.4vw,160px); letter-spacing:-.045em; }
+.s-h{ }
 
 /* the résumé sheet: one career, so no forked paths drawn */
 .rp-svg{ display:none; } .rp-card::before{ display:none; }

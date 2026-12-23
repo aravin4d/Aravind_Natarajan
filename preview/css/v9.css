@@ -1,0 +1,13 @@
+/* v9 (23 Dec 2026): type. A slab serif, the letterform of carved trail signs, for everything that speaks;
+   a plain, sturdy sans for everything that explains. No monospace: figures line up without it. */
+:root{ font-synthesis:none; }
+body{ font-feature-settings:'kern','liga'; }
+.h-name{ font-weight:600; font-size:clamp(54px,9.3vw,146px); letter-spacing:-.042em; line-height:.88; }
+.h-role{ font-weight:400; letter-spacing:-.012em; }
+.s-h, .dlg h2, .cs-title, .contact .s-h{ font-weight:600; letter-spacing:-.026em; line-height:1.02; }
+h3, h4, .cs-t{ font-weight:600; letter-spacing:-.014em; }
+.brand{ font-weight:600; letter-spacing:-.005em; }
+.s-k{ font:600 14px var(--sans); letter-spacing:0; }
+.h-stats b, .mk-n, .ba-v b, .cc-stats b, .rc b{ font-weight:600; letter-spacing:-.025em; }
+.ba-v b, .h-stats b, .mk-n, .alt-read, .cc-stats b, td, time{ font-variant-numeric:tabular-nums lining-nums; }
+blockquote{ font-weight:400; }
