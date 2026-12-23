@@ -28,17 +28,17 @@
       { t: 30.4, w: 'morning', ch: 1, m: 'Brightcove, 2022', k: '10 hours became {4}', from: 10, s: 'The regression cycle, 60% faster.', go: '#proof', gl: 'See every result' },
       { t: 36.8, w: 'dusk', ch: 2, mood: 'cases', wind: 0.4, m: 'Buncha, 2025', k: 'Hotfixes went out daily.', s: 'No written process. Often several times a day.', go: 'case-governance', gl: 'Read how I fixed it' },
       { t: 43.4, w: 'dusk', ch: 2, mood: 'leadership', m: 'So I built one', k: 'Three signed gates. One release day.', s: 'And a go/no-go call that I owned.', go: 'case-governance', gl: 'Read how I built it' },
-      { t: 49.8, w: 'dusk', ch: 2, m: 'The result', k: '{150}+ planned releases', from: 0, s: 'Defect leakage from 75%+ to under 20%.', high: 1, go: '#proof', gl: 'See every result' }
+      { t: 49.8, w: 'dusk', ch: 2, m: 'The result', k: '{150}+ planned releases', from: 0, s: 'Defect leakage from 75%+ to under 20%.', high: 1, cut: 1, go: '#proof', gl: 'See every result' }
     ], END = 57.2, TAIL = 6, PRE = 1.0, CH = ['Amazon', 'Brightcove', 'Buncha'];
-    /* where the camera is: [second, how far along the climb, height above the trail, sideways] */
-    var CAM = [[0, 0.0, 86, -14], [5.6, 0.035, 16, 0], [11.6, 0.105, 6, 12], [17.4, 0.17, 20, -10], [23.8, 0.225, 36, 0], [30.4, 0.3, 14, 12], [36.8, 0.345, 10, -8], [43.4, 0.41, 18, 0], [49.8, 0.488, 18, 0], [57.2, 0.512, 40, 0]];
+    /* where the camera is: [second, how far along the climb, height above the trail, sideways, 1 = a new place reached through cloud] */
+    var CAM = [[0, 0.0, 86, -14], [5.6, 0.035, 16, 0], [11.6, 0.105, 6, 12], [17.4, 0.17, 20, -10], [23.8, 0.225, 36, 0], [30.4, 0.3, 14, 12], [36.8, 0.335, 10, -8], [43.4, 0.365, 26, 0], [49.79, 0.4, 60, 0], [49.8, 0.489, 18, 0, 1], [57.2, 0.512, 40, 0]];
     var ui = null, on = false, leaving = false, paused = false, t = 0, last = 0, raf = 0, shot = -1, home = '', keepY = 0, D = {}, back = null, crossed = 0, busy = false, fresh = false, camp = false, t2 = 0, done = false, lk = { x: 0, y: 0, tx: 0, ty: 0, on: false, px: 0, py: 0, seen: false };
     function W(){ return window.__world; }
 
     function camAt(tt){
       if (camp){ var g = 1 - Math.pow(1 - clamp(t2 / TAIL, 0, 1), 2.4); D.u = lerp(0.945, 1, g); D.lift = lerp(26, 2, g); D.side = 0; return; }
       tt = Math.min(tt, END - 0.001); var K = CAM, i = 0; while (i < K.length - 2 && tt >= K[i + 1][0]) i++;
-      var a = K[i], b = K[i + 1], p0 = K[Math.max(0, i - 1)], p3 = K[Math.min(K.length - 1, i + 2)], f = clamp((tt - a[0]) / (b[0] - a[0]), 0, 1), f2 = f * f, f3 = f2 * f;
+      var a = K[i], b = K[i + 1], p0 = a[4] ? a : K[Math.max(0, i - 1)], p3 = (K[i + 2] || b)[4] ? b : K[Math.min(K.length - 1, i + 2)], f = clamp((tt - a[0]) / (b[0] - a[0]), 0, 1), f2 = f * f, f3 = f2 * f;
       function cr(n){ return 0.5 * ((2 * a[n]) + (-p0[n] + b[n]) * f + (2 * p0[n] - 5 * a[n] + 4 * b[n] - p3[n]) * f2 + (-p0[n] + 3 * a[n] - 3 * b[n] + p3[n]) * f3); }
       D.u = clamp(cr(1), 0, 0.52); D.lift = Math.max(0, cr(2)); D.side = cr(3); }
     /* the page's look changes with the world, but the reader's own choice is put back afterwards and never overwritten */
@@ -87,7 +87,7 @@
       if (!camp && !busy){
         var nx = SHOTS[shot + 1], at = shot < 0 ? crossed : shot;
         /* a second before a new world, or before the walk down to camp, fly into cloud */
-        if (nx && SHOTS[at].w !== nx.w && t >= nx.t - PRE && crossed <= at){ busy = true; clearLine(); if (S.sfx) S.sfx('whoosh'); (function(i){ W().cross(SHOTS[i].w, function(){ world(SHOTS[i].w); crossed = i; t = SHOTS[i].t; fresh = true; D.cut = true; busy = false; }, PRE); })(shot + 1); }
+        if (nx && (SHOTS[at].w !== nx.w || nx.cut) && t >= nx.t - PRE && crossed <= at){ busy = true; clearLine(); if (S.sfx) S.sfx('whoosh'); (function(i){ W().cross(SHOTS[i].w, function(){ world(SHOTS[i].w); crossed = i; t = SHOTS[i].t; fresh = true; D.cut = true; busy = false; }, PRE); })(shot + 1); }
         else if (!nx && t >= END - PRE){ busy = true; clearLine(); W().cross(SHOTS[shot].w, function(){ camp = true; t2 = 0; D.cut = true; D.mood = 'clear'; D.wind = 0; busy = false; ui.classList.add('ending'); lk.tx = lk.ty = 0; }, PRE); } }
       if (busy && shot >= 0 && SHOTS[shot + 1]) t = Math.min(t, SHOTS[shot + 1].t - 0.01);   /* wait in the cloud if the next world is still arriving */
       if (!camp) for (var i = SHOTS.length - 1; i > shot; i--) if (t >= SHOTS[i].t && !busy){ show(i); break; }
