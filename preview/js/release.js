@@ -73,7 +73,8 @@
   /* keyboard: space catches whichever bug is closest to the tents */
   cv.addEventListener('keydown', function(e){ if (!on || (e.key !== ' ' && e.key !== 'Enter')) return; e.preventDefault(); e.stopPropagation(); var b = bugs.slice().sort(function(a, c){ return c.x - a.x; })[0]; if (b) tap(b.x, ground(b.x, b.l) - b.r); });
   if ('ResizeObserver' in window) new ResizeObserver(size).observe(cv); else size();
-  document.addEventListener('timechange', function(){ setTimeout(function(){ if (W){ colors(); scene(); if (!raf) draw(); } }, 80); });
-  new IntersectionObserver(function(es){ vis = es[es.length - 1].isIntersecting; if (vis && reduce && !on){ draw(); vis = false; return; } wake(); }, { threshold: 0.15 }).observe(cv);
+  function recolor(){ stale = false; if (W){ colors(); scene(); if (!raf) draw(); } }
+  var stale = false; document.addEventListener('timechange', function(){ stale = true; if (vis) setTimeout(recolor, 80); });   /* off screen it waits, so changing the theme stays light */
+  new IntersectionObserver(function(es){ vis = es[es.length - 1].isIntersecting; if (vis && stale) recolor(); if (vis && reduce && !on){ draw(); vis = false; return; } wake(); }, { threshold: 0.15 }).observe(cv);
   window.__release = { play: play, state: function(){ return { on: on, got: got, leak: leak, left: left, gates: gates.length, bugs: bugs.length }; }, step: step, auto: function(){ var b = bugs[0]; if (b) tap(b.x, ground(b.x, b.l) - b.r); } };
 })();

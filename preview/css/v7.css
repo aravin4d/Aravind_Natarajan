@@ -110,3 +110,7 @@ html[data-time="morning"] .h-stats span, html[data-time="morning"] .h-proof{ col
 .cc-clips li::after{ content:""; position:absolute; left:14px; right:14px; bottom:0; height:2px; border-radius:2px; background:var(--accent); transform:scaleX(var(--p,0)); transform-origin:0 50%; opacity:0; transition:opacity .3s, transform .26s linear; }
 .cc-clips li.clip-on{ border-color:color-mix(in srgb, var(--accent) 55%, transparent); }
 .cc-clips li.clip-on::after{ opacity:1; }
+
+/* v8: the four hero numbers sit over the brightest part of the land, so they get their own soft shade */
+.h-stats{ position:relative; isolation:isolate; } .h-stats::before{ content:''; position:absolute; inset:-34px -56px -34px -48px; z-index:-1; pointer-events:none; background:radial-gradient(50% 50% at 50% 50%, rgba(var(--veil),.74), rgba(var(--veil),.5) 55%, rgba(var(--veil),0) 100%); }
+.h-stats span, html[data-time="night"] .h-stats span, html[data-time="dusk"] .h-stats span{ color:var(--ink); }
