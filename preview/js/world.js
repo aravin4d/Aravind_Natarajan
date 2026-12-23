@@ -598,7 +598,7 @@
         for (n10 = 0; n10 < 62 * few; n10++){ a10 = R() * 6.28; r10 = 72 + R() * 85; var pmx = CAMP.x + Math.cos(a10) * r10, pmz = CAMP.z + Math.sin(a10) * r10; if (pmz > CAMP.z + 24 && Math.abs(pmx - CAMP.x) < 130) continue; sow(LPm, pmx, pmz, 0.75 + R() * 0.7, 0.6, 0); }
         for (n10 = 0; n10 < 620 * few; n10++){ gz = lerp(640, -1640, R()); sow(LAc, pathXAt(gz) + (R() < 0.5 ? -1 : 1) * (52 + Math.pow(R(), 1.35) * 760), gz, 0.75 + R() * 0.95, 0.42, 40, null, 0.35); }
         for (n10 = 0; n10 < 260 * few; n10++){ gz = lerp(-2050, -4300, R()); sow(LAc, pathXAt(gz) + (R() < 0.5 ? -1 : 1) * (70 + R() * 900), gz, 0.7 + R() * 0.9, 0.42, 48, null, 0.35); }
-        for (n10 = 0; n10 < 3000 * few; n10++){ gz = lerp(700, -1700, R()); sow(LBu, pathXAt(gz) + (R() < 0.5 ? -1 : 1) * (16 + Math.pow(R(), 1.7) * 640), gz, 0.45 + Math.pow(R(), 2) * 1.6, 0.8, 13, [1.0, 0.98, 0.8], 0.8); }
+        for (n10 = 0; n10 < 2300 * few; n10++){ gz = lerp(700, -1700, R()); sow(LBu, pathXAt(gz) + (R() < 0.5 ? -1 : 1) * (16 + Math.pow(R(), 1.7) * 640), gz, 0.45 + Math.pow(R(), 2) * 1.6, 0.8, 13, [1.0, 0.98, 0.8], 0.8); }
         for (n10 = 0; n10 < 900 * few; n10++){ gz = lerp(-1950, -4300, R()); sow(LBu, pathXAt(gz) + (R() < 0.5 ? -1 : 1) * (22 + R() * 700), gz, 0.45 + Math.pow(R(), 2) * 1.3, 0.8, 16, [1.05, 0.95, 0.72], 0.8); }
         for (n10 = 0; n10 < 150 * few; n10++){ a10 = R() * 6.28; r10 = 80 + R() * 40; sow(LBu, SPR[0] + Math.cos(a10) * r10, SPR[1] + Math.sin(a10) * r10 * 0.8, 0.5 + R() * 0.7, 0.8, 12); }
         for (n10 = 0; n10 < 5200 * few; n10++){ if (n10 % 3){ a10 = R() * 6.28; r10 = 78 + Math.pow(R(), 1.5) * 150; sow(LGr, SPR[0] + Math.cos(a10) * r10, SPR[1] + Math.sin(a10) * r10 * 0.8, 0.9 + R() * 1.5, 0.8, 4); } else { gz = lerp(620, -1680, R()); sow(LGr, pathXAt(gz) + (R() + R() - 1) * 260, gz, 0.8 + R() * 1.2, 0.9, 4, null, 1); } }
@@ -606,8 +606,8 @@
         for (n10 = 0; n10 < 170 * few; n10++){ gz = lerp(560, -1420, R()); sow(LDm, pathXAt(gz) + (R() < 0.5 ? -1 : 1) * (54 + Math.pow(R(), 1.4) * 420), gz, 0.8 + R() * 0.7, 0.45, 50, null, 0.3); }
         for (n10 = 0; n10 < 60 * few; n10++){ gz = lerp(-2700, -4200, R()); sow(LDm, pathXAt(gz) + (R() < 0.5 ? -1 : 1) * (70 + R() * 420), gz, 0.8 + R() * 0.7, 0.45, 48, null, 0.3); }
         /* desert grass goes highest: over the flats, up the fallen rock and onto the first ledges */
-        for (n10 = 0; n10 < 5200 * few; n10++){ gz = R() < 0.72 ? lerp(700, -1740, R()) : lerp(-1900, -4300, R()); sow(LTs, pathXAt(gz) + (R() < 0.5 ? -1 : 1) * (9 + Math.pow(R(), 1.9) * 620), gz, 0.5 + Math.pow(R(), 1.6) * 1.1, 1.15, 7, null, 1); }
-        cards(fields, 3, 27, 15.5, LPm, 9000); cards(fields, 4, 15, 21, LAc, 9000); cards(fields, 5, 5, 6.6, LBu, 1700); cards(fields, 6, 4.2, 4.6, LTs, 1100); cards(fields, 7, 21, 19, LDm, 9000);
+        for (n10 = 0; n10 < 3700 * few; n10++){ gz = R() < 0.72 ? lerp(700, -1740, R()) : lerp(-1900, -4300, R()); sow(LTs, pathXAt(gz) + (R() < 0.5 ? -1 : 1) * (9 + Math.pow(R(), 1.9) * 620), gz, 0.5 + Math.pow(R(), 1.6) * 1.1, 1.15, 7, null, 1); }
+        cards(fields, 3, 27, 15.5, LPm, 9000); cards(fields, 4, 15, 21, LAc, 9000); cards(fields, 5, 5, 6.6, LBu, 1400); cards(fields, 6, 4.2, 4.6, LTs, 800); cards(fields, 7, 21, 19, LDm, 9000);
         strips(fields, tuftGeo(0x54622A, 0xA9A650, 5), grassMat, LGr, 700, true);
         if (!small){ shades(fields, palmS, LPm); shades(fields, acacS, LAc); shades(fields, acacS, LDm); }
         /* v11: a roped party goes up the great wall as you scroll, and two pairs climb the spires on their own time.
