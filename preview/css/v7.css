@@ -114,3 +114,5 @@ html[data-time="morning"] .h-stats span, html[data-time="morning"] .h-proof{ col
 /* v8: the four hero numbers sit over the brightest part of the land, so they get their own soft shade */
 .h-stats{ position:relative; isolation:isolate; } .h-stats::before{ content:''; position:absolute; inset:-34px -56px -34px -48px; z-index:-1; pointer-events:none; background:radial-gradient(50% 50% at 50% 50%, rgba(var(--veil),.74), rgba(var(--veil),.5) 55%, rgba(var(--veil),0) 100%); }
 .h-stats span, html[data-time="night"] .h-stats span, html[data-time="dusk"] .h-stats span{ color:var(--ink); }
+/* v8: lines that sit straight on the landscape get a soft shade, now that the land behind them has real detail */
+.pf-q{ position:relative; isolation:isolate; } .pf-q::before{ content:''; position:absolute; inset:-22px -30px; z-index:-1; pointer-events:none; border-radius:22px; background:linear-gradient(90deg, rgba(var(--veil),.8), rgba(var(--veil),.62) 60%, rgba(var(--veil),0)); }
