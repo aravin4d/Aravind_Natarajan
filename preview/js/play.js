@@ -33,5 +33,4 @@
         show(v); requestAnimationFrame(tick); })(t0);
     });
   });
-  safe(function(){ var g = $('.gopuram'); if (g) onceVisible(g, function(){ g.classList.add('drawn'); }, 0.5); });
 })();

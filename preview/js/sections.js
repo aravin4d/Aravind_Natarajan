@@ -220,15 +220,21 @@
     S.onScroll(check); setTimeout(check, 400); document.addEventListener('timechange', function(){ if (made) text(); });
   });
 
-  /* ---------- off the clock: the gopuram's lamps light tier by tier, and a tap rings the bell ---------- */
+  /* ---------- off the clock: the gopuram. His own drawing, traced to curves: it is drawn tier by tier from the ground up,
+     then a lamp comes on in every doorway, bottom to top. A tap rings the bell. ---------- */
   safe(function(){
-    var g = $('.gopuram'); if (!g) return; var tiers = [[30, 130, 100], [38, 122, 84], [46, 114, 70], [54, 106, 58], [62, 98, 48], [70, 90, 40]], h = '';
-    tiers.forEach(function(t, i){ var d = (i * 0.12).toFixed(2) + 's'; h += '<circle class="lamp" cx="' + (t[0] + 3.5) + '" cy="' + (t[2] - 3) + '" r="1.9" style="--ld:' + d + '"/><circle class="lamp" cx="' + (t[1] - 3.5) + '" cy="' + (t[2] - 3) + '" r="1.9" style="--ld:' + d + '"/>'; });
-    h += '<circle class="bell" cx="80" cy="18" r="10"/>';
-    g.insertAdjacentHTML('beforeend', h); var bell = $('.bell', g), card = g.closest('.oc-card') || g;
-    card.addEventListener('pointerenter', function(){ g.classList.add('lit'); }); card.addEventListener('pointerleave', function(){ g.classList.remove('lit'); });
-    g.addEventListener('click', function(){ g.classList.add('lit'); bell.classList.remove('ring'); void bell.getBoundingClientRect(); bell.classList.add('ring'); S.sfx && S.sfx('bell'); S.track('temple_bell'); });
-    if (!fine) S.onView(g, function(){ setTimeout(function(){ g.classList.add('lit'); }, 1800); }, 0.6);
+    var g = $('.gopuram'); if (!g || !window.fetch) return; var made = false, card = g.closest('.oc-card') || g, MIR = ' transform="translate(2563.75 0) scale(-1 1)"';
+    var DOORS = [[1281, 821, 75], [1281, 1031, 77], [1281, 1251, 85], [1281, 1489, 85], [1282, 1729, 92], [1282, 1977, 94], [1281, 2233, 102], [1282, 2502, 98], [1283, 2772, 102]];
+    function build(d){ var subs = d.match(/M[^M]+/g), T = [], i; for (i = 0; i < 12; i++) T.push([]);
+      subs.forEach(function(q, n){ if (!n) return; var y = +/^M\S+ (\S+?)(?=[a-zA-Z])/.exec(q)[1]; T[Math.max(0, Math.min(11, Math.floor((y - 280) / 282)))].push(q); });
+      g.innerHTML = '<defs><path id="gp-h" fill-rule="evenodd" d="' + d + '"/><radialGradient id="gp-g"><stop offset="0" stop-color="#FFD98A" stop-opacity=".85"/><stop offset=".45" stop-color="#FFB45A" stop-opacity=".28"/><stop offset="1" stop-color="#FFB45A" stop-opacity="0"/></radialGradient></defs>' +
+        '<g class="gp-l"><g id="gp-t">' + T.map(function(t, n){ return '<path style="--t:' + ((11 - n) * 0.15).toFixed(2) + 's" d="' + t.join('') + '"/>'; }).join('') + '</g><use href="#gp-t"' + MIR + '/></g><g class="gp-f"><use href="#gp-h"/><use href="#gp-h"' + MIR + '/></g>' +
+        DOORS.map(function(q, n){ return '<g class="lamp" style="--ld:' + ((8 - n) * 0.13).toFixed(2) + 's"><ellipse cx="' + q[0] + '" cy="' + (q[1] + q[2] / 2) + '" rx="190" ry="170" fill="url(#gp-g)"/><rect x="' + (q[0] - 40) + '" y="' + q[1] + '" width="80" height="' + q[2] + '" rx="6"/></g>'; }).join('') +
+        '<g class="lamp lamp-k" style="--ld:1.3s">' + [925, 1044, 1162, 1282, 1401, 1520, 1639].map(function(x){ return '<circle cx="' + x + '" cy="300" r="13"/>'; }).join('') + '</g><circle class="bell" cx="1282" cy="700" r="420"/>'; }
+    function go(){ if (made) return; made = true; fetch('assets/gopuram.svg?v=1').then(function(r){ return r.text(); }).then(function(t){ build(/ d="([^"]+)"/.exec(t)[1]); void g.getBoundingClientRect(); g.classList.add('drawn'); setTimeout(function(){ g.classList.add('lit'); }, S.reduce ? 0 : 3600); setTimeout(function(){ var l = $('.gp-l', g); if (l) l.remove(); }, 6000); }).catch(function(){ made = false; }); }
+    S.onView(g, go, 0.3);
+    function ring(){ var bell = $('.bell', g); if (!bell) return; g.classList.remove('lit'); void g.getBoundingClientRect(); g.classList.add('lit'); bell.classList.remove('ring'); void bell.getBoundingClientRect(); bell.classList.add('ring'); S.sfx && S.sfx('bell'); S.track('temple_bell'); }
+    g.addEventListener('click', ring);
   });
 
   /* ---------- the work: one tap narrows it to one side of the job (quality, delivery, people, tools) ----------
