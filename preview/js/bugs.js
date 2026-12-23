@@ -21,7 +21,8 @@
     if (got % 7 === 0 && gates.length < 4){ var q = { i: gates.length, f: 1 }; place(q); gates.push(q); fx.push({ s: STEPS[q.i], x: q.x, y: 16, t: 0, d: 2.2, big: 1 }); if (S.sfx) S.sfx('bell'); }
     score(); }
   function floor(x){ return H - 9 - Math.sin(x / 130) * 2.2; }
-  function busy(){ return root.classList.contains('dlg-open') || root.classList.contains('film-on') || document.hidden || !!document.querySelector('.gm.playing'); }
+  function playing(){ var G = window.__games || {}; for (var k in G) if (G[k] && G[k].on && G[k].vis) return true; return false; }
+  function busy(){ return root.classList.contains('dlg-open') || root.classList.contains('film-on') || document.hidden || playing(); }
   function frame(n){ raf = 0; if (!on && !fx.length) return; raf = requestAnimationFrame(frame); var dt = Math.min(0.05, Math.max(0, (n - last) / 1000)); last = n; if (busy()) return; t += dt; shake *= Math.pow(0.01, dt);
     /* nobody reading, nobody walking: they wait if the page has been left alone */
     next -= dt; if (on && next < 0 && bugs.length < (W < 700 ? 3 : 5) && n - moved < 25000){ spawn(); next = Math.max(1.5, 4.2 - (got + thru) * 0.05) * (0.7 + Math.random() * 0.8); }
