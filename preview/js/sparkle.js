@@ -371,7 +371,7 @@
     function build(){ if (built) return; built = true;
       var L = $('#letter .dlg-in'), band = $('#letter-sec .wrap'); if (L && band) band.appendChild(copy(L, 'print-only print-letter'));
       var cw = $('#cases .wrap'); if (cw) $$('dialog.dlg:not(.dlg-letter) .dlg-in').forEach(function(inn){ cw.appendChild(copy(inn, 'print-only print-case')); });
-      var ct = $('#contact .wrap'); if (ct){ var f = document.createElement('p'); f.className = 'print-only pr-foot'; f.textContent = 'Printed from https://aravin4d.github.io/Aravind_Natarajan/ · Résumé (PDF): https://aravin4d.github.io/Aravind_Natarajan/assets/Aravind_Natarajan_Resume.pdf'; ct.appendChild(f); } }
+      var ct = $('#contact .wrap'); if (ct){ var f = document.createElement('p'); f.className = 'print-only pr-foot'; f.textContent = 'Printed from https://aravin4d.github.io/portfolio/ · Résumé (PDF): https://aravin4d.github.io/portfolio/assets/Aravind_Natarajan_Resume.pdf'; ct.appendChild(f); } }
     function prep(){
       build(); root.classList.add('printing');
       $$('.js [data-reveal]').forEach(function(el){ el.classList.add('in'); });
