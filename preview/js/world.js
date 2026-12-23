@@ -25,6 +25,28 @@
   try { renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: false, alpha: false, powerPreference: 'high-performance' }); }
   catch (e){ root.classList.add('no-3d'); return; }
 
+  /* v8: build every shader in the background, so the page never freezes while the graphics card compiles them.
+     three.js asks for a program's uniforms the moment it is linked, which makes the browser stop and wait. Here it is told
+     "none yet", all programs link side by side, and the real lists are filled in once the driver says they are done. */
+  function precompile(sc, cam0, target, extra){ return new Promise(function(done){
+    var gl = renderer.getContext(), PR = renderer.properties, ext = gl.getExtension('KHR_parallel_shader_compile');
+    if (!ext || !PR || !renderer.info.programs) return done();
+    var had = renderer.info.programs.slice(), gp = gl.getProgramParameter, mats = [], fresh, t0 = performance.now();
+    renderer.debug.checkShaderErrors = false;
+    gl.getProgramParameter = function(p, e){ return e === 35718 && !had.some(function(h){ return h.program === p; }) ? 0 : gp.call(gl, p, e); };
+    var was = renderer.getRenderTarget();
+    try { renderer.setRenderTarget(target); renderer.compile(sc, cam0); (extra || []).forEach(function(x){ renderer.setRenderTarget(x[2]); renderer.compile(x[0], x[1]); }); }
+    finally { delete gl.getProgramParameter; renderer.setRenderTarget(was); }
+    fresh = renderer.info.programs.filter(function(p){ return had.indexOf(p) < 0; });
+    function each(s0){ s0.traverse(function(o){ [].concat(o.material || []).forEach(function(m){ if (mats.indexOf(m) < 0) mats.push(m); }); }); }
+    each(sc); (extra || []).forEach(function(x){ each(x[0]); });
+    (function poll(){
+      if (performance.now() - t0 < 8000 && !fresh.every(function(p){ return gl.getProgramParameter(p.program, 0x91B1); })) return setTimeout(poll, 12);
+      fresh.forEach(function(p){ var U = p.getUniforms(), N = new U.constructor(gl, p.program); U.seq = N.seq; U.map = N.map; });
+      mats.forEach(function(m){ var mp = PR.get(m), p = mp.currentProgram; if (p && fresh.indexOf(p) >= 0){ var U = p.getUniforms(); mp.uniformsList = U.constructor.seqWithValue(U.seq, mp.uniforms); } });
+      done(); })();
+  }); }
+
   /* ---------- small helpers ---------- */
   function clamp(v, a, b){ return v < a ? a : v > b ? b : v; }
   function lerp(a, b, t){ return a + (b - a) * t; }
@@ -81,6 +103,7 @@
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true;
     var gl2 = renderer.capabilities.isWebGL2;
+    if (/[?&]cold\b/.test(location.search)){ var gl0 = renderer.getContext(), ss0 = gl0.shaderSource, rnd = 5 + Math.random(); gl0.shaderSource = function(h, src){ ss0.call(gl0, h, src.replace(/void main\s*\(\s*\)\s*\{/, 'uniform float zq; void main(){ if (zq > ' + rnd + ') return; ')); }; }
     var scene = new THREE.Scene();
     var cam = new THREE.PerspectiveCamera(52, window.innerWidth / window.innerHeight, 2, 14000);
     var fog = new THREE.Fog(0xffffff, 60, 1800); scene.fog = fog;
@@ -701,8 +724,10 @@
     /* ---------- theme changes: a wave that sweeps out from where you stand ---------- */
     var morph = null, cgx = 0, cgz = 0, INST = false, XR = null, waiting = null;
     bindLand();
-    function ensure(name){ if (T[name] && TH[name]) return Promise.resolve();
-      return load(name).then(function(pk0){ if (!T[name]) buildGround(name, pk0); if (!TH[name]) buildDeco(name); warm(name); }); }
+    var built = {}; built[start] = Promise.resolve();
+    function ensure(name){ if (built[name]) return built[name];
+      return built[name] = load(name).then(function(pk0){ if (!T[name]) buildGround(name, pk0); if (!TH[name]) buildDeco(name); return precompile(scene, cam, rt); }).then(function(){ warm(name); isUp[name] = 1; }).catch(function(e){ built[name] = null; throw e; }); }
+    var isUp = {}; isUp[start] = 1;
     /* v8: show the new world to the graphics card once, off screen, so nothing has to be uploaded in the middle of a change */
     var warmRT = null, warmed = {};
     function warm(name){ if (warmed[name] || name === cur) return; warmed[name] = 1; warmRT = warmRT || new THREE.WebGLRenderTarget(32, 32); var g = TH[name].group, was = g.visible, others = scene.children.filter(function(c){ return c !== g && c.visible && !c.isLight; });
@@ -714,7 +739,7 @@
       if (fr !== to) TH[fr].group.visible = false; TH[to].group.visible = true; [fr, to].forEach(function(nm){ T[nm].gw.w = 0; castAll(nm, true); });
       TH[to].snap.forEach(function(s3){ s3[0].position.y = groundAt(s3[1], s3[2]) + s3[3]; }); renderer.shadowMap.needsUpdate = true; sharpen(to); }
     function startMorph(to){
-      if (THEMES.indexOf(to) < 0) return; if (!(T[to] && TH[to])){ waiting = to; ensure(to).then(function(){ if (waiting === to && root.getAttribute('data-time') === to){ waiting = null; startMorph(to); } }); return; }
+      if (THEMES.indexOf(to) < 0) return; if (!isUp[to]){ waiting = to; ensure(to).then(function(){ if (waiting === to && root.getAttribute('data-time') === to){ waiting = null; startMorph(to); } }); return; }
       waiting = null; if (morph) finishMorph(); if (to === cur) return;
       var from = cur; cur = to; morph = { from: from, to: to, t: 0, dur: 2.6, max: 7600, band: 1100 }; aH1.array.set(T[to].h); aH1.needsUpdate = true; bindLand();
       if (reduce || INST){ finishMorph(); camYs = null; return; }
@@ -898,6 +923,9 @@
 
     measure(); uT = u = targetU(); lastP = window.pageYOffset / maxS;
     var smEl = document.getElementById('summit'); if (smEl && smEl.classList.contains('made')) plant(true);
+    /* the post passes are compiled together with the land; the first frame is drawn once everything is ready */
+    var pq = [brightM, blurM, shaftM].map(function(m){ var sc = new THREE.Scene(); sc.add(new THREE.Mesh(fsq.geometry, m)); return [sc, postCam, BL ? BL.a : rt]; }), pf = new THREE.Scene(); pf.add(new THREE.Mesh(fsq.geometry, finalM)); pq.push([pf, postCam, null]);
+    precompile(scene, cam, rt, pq).then(function(){
     frame(performance.now());
     root.classList.add('has-3d');
     /* build the other two worlds while the page is idle, so switching is instant */
@@ -906,8 +934,9 @@
     /* v8: sharp maps for this world first; the other two arrive while the reader is still, never in the middle of a scroll */
     function calm(fn){ (function w0(){ if (document.hidden || Math.abs(vel) > 30 || morph) return setTimeout(w0, 400); idle(fn); })(); }
     setTimeout(function(){ sharpen(cur).then(function(){ setTimeout(function(){ calm(function(){ ensure(rest[0]).then(function(){ setTimeout(function(){ calm(function(){ ensure(rest[1]); }); }, 1200); }).catch(function(){}); }); }, 2500); }); }, 500);
+    }).catch(fail);
     window.__climb = { summit: function(){ return pS; }, u: function(){ return u; } };
-    window.__world = { mood: function(){ return { name: moodName, fog: MD.fog, light: MD.light, wx: MD.wx, zones: MZ.length }; }, jump: function(){ uT = targetU(); u = uT; camYs = null; }, morphAt: function(t){ if (morph){ morph.t = Math.min(0.999, t); stepMorph(0); } }, groundAt: groundAt, theme: function(){ return cur; }, peak: function(){ return T[cur].peak; }, snapshot: snapshot, orb: function(){ return orbS; }, wink: function(){ if (WK.t < WK.d) return false; WK.t = 0; return true; }, debug: debugView, gust: function(k){ wind = Math.max(wind, k == null ? 1 : k); }, quality: function(){ return { pr: GOV.pr * GOV.s, max: GOV.max, fps: GOV.fps, top: GOV.top }; }, pause: function(v){ paused = !!v; }, paused: function(){ return paused; }, drive: function(o){ var was = !!DR; DR = o || null; if (o && o.cut) camYs = null; if (was && !DR){ uT = targetU(); u = uT; camYs = null; lastP = SY() / maxS; } }, ready: function(n){ return !!(T[n] && TH[n]); }, ensure: ensure, morphing: function(){ return !!morph; }, cross: cross, crossing: function(){ return !!XR; }, sharpen: sharpen, scale: function(){ return [GOV.s, GOV.top]; }, bench: function(n){ var gl = renderer.getContext(), px = new Uint8Array(4), t0 = performance.now(); for (var q9 = 0; q9 < n; q9++){ renderer.setRenderTarget(rt); renderer.render(scene, cam); cinema(cur, 1); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); } return (performance.now() - t0) / n; }, held: function(){ return FX.hold; }, fx: function(t){ if (t != null) FX.tier = Math.min(FX.max, t); return FX.tier; }, flag: function(){ return { on: FLAG.on, t: FLAG.t, pos: flag.position.toArray() }; }, flagAt: function(t){ if (FLAG.on) FLAG.t = t; }, flagCfg: FL };
+    window.__world = { mood: function(){ return { name: moodName, fog: MD.fog, light: MD.light, wx: MD.wx, zones: MZ.length }; }, jump: function(){ uT = targetU(); u = uT; camYs = null; }, morphAt: function(t){ if (morph){ morph.t = Math.min(0.999, t); stepMorph(0); } }, groundAt: groundAt, theme: function(){ return cur; }, peak: function(){ return T[cur].peak; }, snapshot: snapshot, orb: function(){ return orbS; }, wink: function(){ if (WK.t < WK.d) return false; WK.t = 0; return true; }, debug: debugView, gust: function(k){ wind = Math.max(wind, k == null ? 1 : k); }, quality: function(){ return { pr: GOV.pr * GOV.s, max: GOV.max, fps: GOV.fps, top: GOV.top }; }, pause: function(v){ paused = !!v; }, paused: function(){ return paused; }, drive: function(o){ var was = !!DR; DR = o || null; if (o && o.cut) camYs = null; if (was && !DR){ uT = targetU(); u = uT; camYs = null; lastP = SY() / maxS; } }, ready: function(n){ return !!isUp[n]; }, ensure: ensure, morphing: function(){ return !!morph; }, cross: cross, crossing: function(){ return !!XR; }, sharpen: sharpen, scale: function(){ return [GOV.s, GOV.top]; }, bench: function(n){ var gl = renderer.getContext(), px = new Uint8Array(4), t0 = performance.now(); for (var q9 = 0; q9 < n; q9++){ renderer.setRenderTarget(rt); renderer.render(scene, cam); cinema(cur, 1); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); } return (performance.now() - t0) / n; }, held: function(){ return FX.hold; }, fx: function(t){ if (t != null) FX.tier = Math.min(FX.max, t); return FX.tier; }, flag: function(){ return { on: FLAG.on, t: FLAG.t, pos: flag.position.toArray() }; }, flagAt: function(t){ if (FLAG.on) FLAG.t = t; }, flagCfg: FL };
   }
   function fail(err){ root.classList.remove('has-3d'); root.classList.add('no-3d'); if (window.console) console.warn('3D environment disabled:', err); }
   if (!window.createImageBitmap || !window.DecompressionStream || !window.fetch){ fail('this browser is too old for the 3D world'); return; }

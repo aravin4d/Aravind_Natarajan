@@ -104,3 +104,9 @@ html[data-time="morning"] .h-stats span, html[data-time="morning"] .h-proof{ col
 .film-btn[hidden], [data-film][hidden]{ display:none; }
 /* phones: the floating pills covered the first screen's own buttons, so they wait until you leave it */
 @media (max-width:700px){ .brief-fab, .trail-btn{ transition:opacity .3s ease, visibility 0s; } html:not(.past-hero) :is(.brief-fab, .trail-btn){ opacity:0; visibility:hidden; pointer-events:none; } }
+
+/* v8: the workbook recordings play one after another; the thin line shows which one is running */
+.cc-clips li{ position:relative; transition:border-color .3s, transform .3s; }
+.cc-clips li::after{ content:""; position:absolute; left:14px; right:14px; bottom:0; height:2px; border-radius:2px; background:var(--accent); transform:scaleX(var(--p,0)); transform-origin:0 50%; opacity:0; transition:opacity .3s, transform .26s linear; }
+.cc-clips li.clip-on{ border-color:color-mix(in srgb, var(--accent) 55%, transparent); }
+.cc-clips li.clip-on::after{ opacity:1; }

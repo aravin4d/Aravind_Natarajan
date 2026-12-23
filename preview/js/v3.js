@@ -372,12 +372,19 @@
     var vids = $$('.cc-clip'); if (!vids.length) return;
     var lite = !!(window.matchMedia && window.matchMedia('(max-width: 820px), (pointer: coarse)').matches);
     if (reduce || lite || !('IntersectionObserver' in window)){ vids.forEach(function(v){ v.controls = true; }); return; }
+    /* v8: one recording at a time, each handing over to the next. Three 15 fps videos together made the browser draw the whole page at 15 fps */
+    var on = [], cur = -1, held = false;
+    function show(i){ if (cur === i && (i < 0 || !vids[i].paused)) return; cur = i; vids.forEach(function(v, n){ v.parentNode.classList.toggle('clip-on', n === i); if (n !== i) v.pause(); }); var p = i >= 0 && vids[i].play(); if (p && p.catch) p.catch(function(){}); }
+    function next(from){ for (var k = 1; k <= vids.length; k++){ var i = (from + k) % vids.length; if (on[i]) return show(i); } show(-1); }
     var io = new IntersectionObserver(function(es){
-      es.forEach(function(e){ var v = e.target; if (e.isIntersecting && !v.__held){ var p = v.play(); if (p && p.catch) p.catch(function(){ v.controls = true; }); } else v.pause(); });
+      es.forEach(function(e){ on[vids.indexOf(e.target)] = e.isIntersecting; });
+      if (held) return; if (cur >= 0 && on[cur]){ if (vids[cur].paused) show(cur); } else next(cur);
     }, { threshold: 0.6 });
-    vids.forEach(function(v){
-      io.observe(v);
-      v.addEventListener('click', function(){ if (v.controls) return; if (v.paused){ v.__held = false; var p = v.play(); if (p && p.catch) p.catch(function(){}); } else { v.__held = true; v.pause(); } });
+    vids.forEach(function(v, i){
+      v.loop = false; io.observe(v);
+      v.addEventListener('ended', function(){ v.currentTime = 0; if (!held) next(i); });
+      v.addEventListener('timeupdate', function(){ v.parentNode.style.setProperty('--p', v.duration ? (v.currentTime / v.duration).toFixed(3) : 0); });
+      v.addEventListener('click', function(){ if (v.controls) return; if (cur === i && !v.paused){ held = true; v.pause(); v.parentNode.classList.remove('clip-on'); } else { held = false; show(i); } });
     });
   });
 
