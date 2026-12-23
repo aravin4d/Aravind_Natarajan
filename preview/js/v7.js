@@ -32,7 +32,7 @@
     ], END = 57.2, TAIL = 6, PRE = 1.0, CH = ['Amazon', 'Brightcove', 'Buncha'];
     /* where the camera is: [second, how far along the climb, height above the trail, sideways] */
     var CAM = [[0, 0.0, 86, -14], [5.6, 0.035, 16, 0], [11.6, 0.105, 6, 12], [17.4, 0.17, 20, -10], [23.8, 0.225, 36, 0], [30.4, 0.3, 14, 12], [36.8, 0.345, 10, -8], [43.4, 0.41, 18, 0], [49.8, 0.488, 18, 0], [57.2, 0.512, 40, 0]];
-    var ui = null, on = false, leaving = false, paused = false, t = 0, last = 0, raf = 0, shot = -1, home = '', keepY = 0, D = {}, back = null, crossed = 0, busy = false, camp = false, t2 = 0, done = false, lk = { x: 0, y: 0, tx: 0, ty: 0, on: false, px: 0, py: 0, seen: false };
+    var ui = null, on = false, leaving = false, paused = false, t = 0, last = 0, raf = 0, shot = -1, home = '', keepY = 0, D = {}, back = null, crossed = 0, busy = false, fresh = false, camp = false, t2 = 0, done = false, lk = { x: 0, y: 0, tx: 0, ty: 0, on: false, px: 0, py: 0, seen: false };
     function W(){ return window.__world; }
 
     function camAt(tt){
@@ -67,13 +67,13 @@
     function pause(v){ paused = v; ui.classList.toggle('paused', v); $('.f-play', ui).setAttribute('aria-label', v ? 'Play' : 'Pause'); }
     function count(b, from){ var to = +b.textContent.replace(/,/g, ''), t0 = performance.now(), d = 1500; if (from == null) from = 0; (function f(n){ var k = clamp((n - t0) / d, 0, 1), e = 1 - Math.pow(1 - k, 4); b.textContent = Math.round(lerp(from, to, e)).toLocaleString('en-US'); if (k < 1 && on) requestAnimationFrame(f); })(t0); }
     function clearLine(){ var old = $('.f-line:not(.out)', ui); if (old){ old.classList.add('out'); setTimeout(function(){ if (old.parentNode) old.parentNode.removeChild(old); }, 700); } }
-    function show(i){ var s = SHOTS[i]; shot = i; clearLine(); D.mood = s.mood || 'clear'; D.wind = s.wind || 0; if (S.sfx) S.sfx('tap');
+    function show(i){ var s = SHOTS[i], late = fresh ? 950 : i ? 260 : 900; fresh = false; shot = i; clearLine(); D.mood = s.mood || 'clear'; D.wind = s.wind || 0; if (S.sfx) S.sfx('tap');
       $$('.f-ch', ui).forEach(function(g){ g.classList.toggle('now', +g.dataset.c === s.ch); });
       var ln = el('div', 'f-line' + (s.name ? ' f-name' : '') + (s.high ? ' f-high' : ''), '<p class="f-m">' + s.m + '</p><p class="f-k" aria-label="' + s.k.replace(/[{}]/g, '') + '">' + words(s.k) + '</p><p class="f-s">' + s.s + '</p>' + (s.go ? '<button type="button" class="f-go" data-go="' + s.go + '">' + s.gl + '</button>' : ''));
-      setTimeout(function(){ if (!on || shot !== i) return; $('.f-say', ui).appendChild(ln); void ln.offsetWidth; ln.classList.add('in'); var b = $('b[data-n]', ln); if (b) count(b, s.from); }, i ? 260 : 900); }
+      setTimeout(function(){ if (!on || shot !== i) return; $('.f-say', ui).appendChild(ln); void ln.offsetWidth; ln.classList.add('in'); var b = $('b[data-n]', ln); if (b) count(b, s.from); }, late); }
     /* go to a shot: always through cloud, so it never looks like a skip */
     function jump(i){ if (busy || leaving || !on) return; busy = true; pause(false); if (S.sfx) S.sfx('whoosh'); S.track('film_jump', { shot: i }); clearLine(); hideEnd();
-      W().cross(SHOTS[i].w, function(){ world(SHOTS[i].w); camp = false; t2 = 0; t = SHOTS[i].t; crossed = i; shot = -1; D.cut = true; lk.tx = lk.ty = 0; busy = false; }, 0.6); }
+      W().cross(SHOTS[i].w, function(){ world(SHOTS[i].w); camp = false; t2 = 0; t = SHOTS[i].t; crossed = i; shot = i - 1; fresh = true; D.cut = true; lk.tx = lk.ty = 0; busy = false; }, 0.6); }
     function hideEnd(){ ui.classList.remove('ending'); var e3 = $('.f-end', ui); e3.classList.remove('in'); e3.hidden = true; done = false; $('.f-x', ui).textContent = 'Open the portfolio'; }
     function again(){ jump(0); }
     function hud(){ var P = S.peaks && S.peaks[root.getAttribute('data-time')], sp = S.summitP ? S.summitP() : 0.62, u = D.u; if (!P) return; var pr = u <= 0.5 ? u / 0.5 * sp : sp + (u - 0.5) / 0.5 * (1 - sp);
@@ -87,7 +87,7 @@
       if (!camp && !busy){
         var nx = SHOTS[shot + 1], at = shot < 0 ? crossed : shot;
         /* a second before a new world, or before the walk down to camp, fly into cloud */
-        if (nx && SHOTS[at].w !== nx.w && t >= nx.t - PRE && crossed <= at){ busy = true; clearLine(); if (S.sfx) S.sfx('whoosh'); (function(i){ W().cross(SHOTS[i].w, function(){ world(SHOTS[i].w); crossed = i; t = SHOTS[i].t; D.cut = true; busy = false; }, PRE); })(shot + 1); }
+        if (nx && SHOTS[at].w !== nx.w && t >= nx.t - PRE && crossed <= at){ busy = true; clearLine(); if (S.sfx) S.sfx('whoosh'); (function(i){ W().cross(SHOTS[i].w, function(){ world(SHOTS[i].w); crossed = i; t = SHOTS[i].t; fresh = true; D.cut = true; busy = false; }, PRE); })(shot + 1); }
         else if (!nx && t >= END - PRE){ busy = true; clearLine(); W().cross(SHOTS[shot].w, function(){ camp = true; t2 = 0; D.cut = true; D.mood = 'clear'; D.wind = 0; busy = false; ui.classList.add('ending'); lk.tx = lk.ty = 0; }, PRE); } }
       if (busy && shot >= 0 && SHOTS[shot + 1]) t = Math.min(t, SHOTS[shot + 1].t - 0.01);   /* wait in the cloud if the next world is still arriving */
       if (!camp) for (var i = SHOTS.length - 1; i > shot; i--) if (t >= SHOTS[i].t && !busy){ show(i); break; }

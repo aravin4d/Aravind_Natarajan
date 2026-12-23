@@ -275,9 +275,9 @@
         Pl({ cTop: 0x1E0F24, cMid: 0x6B2238, cHor: 0xFF8A4A, cFog: 0x8E3C2C, cHs: 0xFF9A70, cHg: 0x2A1010, hI: 0.55, cSun: 0xFF7A45, sI: 1.7, el: 2.5, az: -8, size: 2400, stars: 0.08, milky: 0, cCl: 0xFF9C6E, cSh: 0x7A2E36, near: 600, far: 7000, glow: 1.2, cSign: 0xE8A884 }),
         Pl({ cTop: 0x120B22, cMid: 0x3A1B3E, cHor: 0xC0583E, cFog: 0x4C2632, cHs: 0xC88AA0, cHg: 0x1A0C10, hI: 0.42, cSun: 0xFF6A40, sI: 0.6, el: -2, az: -6, size: 2200, stars: 0.55, milky: 0.15, cCl: 0xB46A6A, cSh: 0x4A2440, near: 140, far: 3000, glow: 0.9, cSign: 0xB88A8A })],
       night: [
-        Pl({ cTop: 0x040814, cMid: 0x0E1D3E, cHor: 0x2C4B80, cFog: 0x142650, cHs: 0x6F8FC8, cHg: 0x070B18, hI: 0.66, cSun: 0xC8D8FF, sI: 1.0, el: 15, az: 30, size: 1100, stars: 0.75, milky: 0.35, cCl: 0x9FB2D8, cSh: 0x2E3E66, near: 60, far: 1900, glow: 0.55, cSign: 0x8E9CC2 }),
-        Pl({ cTop: 0x02040C, cMid: 0x091532, cHor: 0x1E3766, cFog: 0x0E1B3A, cHs: 0x7C9AD2, cHg: 0x060A16, hI: 0.68, cSun: 0xD2E0FF, sI: 1.15, el: 32, az: 24, size: 900, stars: 1, milky: 1, cCl: 0xB8C8EA, cSh: 0x33466E, near: 500, far: 6500, glow: 0.5, cSign: 0x9AA8CC }),
-        Pl({ cTop: 0x03060F, cMid: 0x0B1631, cHor: 0x243F72, cFog: 0x112150, cHs: 0x6A88C0, cHg: 0x060A16, hI: 0.64, cSun: 0xC8D8FF, sI: 0.95, el: 24, az: -22, size: 1000, stars: 0.9, milky: 0.75, cCl: 0x9FB2D8, cSh: 0x2A3A62, near: 120, far: 2600, glow: 0.5, cSign: 0x8E9CC2 })]
+        Pl({ cTop: 0x060C1E, cMid: 0x14284F, cHor: 0x3D639F, cFog: 0x21396B, cHs: 0x87A6DE, cHg: 0x0B1122, hI: 0.86, cSun: 0xD2E0FF, sI: 1.55, el: 15, az: 30, size: 1100, stars: 0.8, milky: 0.45, cCl: 0xA9BCE2, cSh: 0x33446F, near: 160, far: 4200, glow: 0.6, cSign: 0x9EADD2 }),
+        Pl({ cTop: 0x030612, cMid: 0x0C1B3E, cHor: 0x274579, cFog: 0x152750, cHs: 0x8AA8DE, cHg: 0x080D1C, hI: 0.84, cSun: 0xDAE6FF, sI: 1.6, el: 32, az: 24, size: 900, stars: 1, milky: 1, cCl: 0xB8C8EA, cSh: 0x33466E, near: 600, far: 7200, glow: 0.55, cSign: 0xA6B4D6 }),
+        Pl({ cTop: 0x040816, cMid: 0x0F1D40, cHor: 0x2E4D86, cFog: 0x192D5E, cHs: 0x7A98D0, cHg: 0x090E1E, hI: 0.8, cSun: 0xD0DEFF, sI: 1.35, el: 24, az: -22, size: 1000, stars: 0.9, milky: 0.8, cCl: 0x9FB2D8, cSh: 0x2A3A62, near: 160, far: 3600, glow: 0.55, cSign: 0x9EADD2 })]
     };
     var AZB = { night: [-24, 4, 32], morning: [-106, -35, 36], dusk: [-30, -15, 0] }, FILL = { night: 0.95, morning: 0.3, dusk: 0.8 };
     var CLOUDS = { /* fraction of summit height, cover threshold, opacity, scale */
@@ -663,14 +663,16 @@
     var postU = { tDiffuse: { value: rt.texture }, tB: { value: BLACK }, tC: { value: BLACK }, tS: { value: BLACK }, uBloom: { value: 0 }, uShaft: { value: 0 }, uShaftCol: { value: new THREE.Color(1, 1, 1) }, uTime: { value: 0 }, uShimmer: { value: 0 }, uWhite: { value: 0 }, uWhiteCol: { value: new THREE.Color(1, 1, 1) }, uVig: { value: 0.35 },
       uLow: { value: new THREE.Color(1, 1, 1) }, uHigh: { value: new THREE.Color(1, 1, 1) }, uCon: { value: 0 }, uSat: { value: 1 }, uS: { value: postU0 }, uX: { value: 0 }, uXC: { value: new THREE.Color() }, uXS: { value: new THREE.Color() }, tN: { value: tC }, uAsp: { value: 1.6 } };
     var finalM = passMat(postU, ['uniform sampler2D tDiffuse, tB, tC, tS; uniform float uTime, uShimmer, uWhite, uVig, uBloom, uShaft, uCon, uSat; uniform vec3 uWhiteCol, uShaftCol, uLow, uHigh, uXC, uXS; uniform vec4 uS; uniform float uX, uAsp; uniform sampler2D tN; varying vec2 vUv;',
+        'float puff(vec2 q, float z, float o){ vec2 p = q * mix(0.40, 0.10, z) + o; p += (texture2D(tN, p * 0.6 + 0.3, 1.5).rg - 0.5) * 0.12; return smoothstep(0.18, 0.82, texture2D(tN, p, 1.5).r) * 0.76 + texture2D(tN, p * 2.9 + 0.2).g * 0.24; }',
         'void main(){ vec2 uv = vUv; float band = uShimmer * smoothstep(0.75, 0.25, uv.y);',
         '  uv.x += (sin(uv.y * 160.0 + uTime * 3.2) * 0.0014 + sin(uv.y * 61.0 - uTime * 2.3) * 0.0011) * band; uv.y += cos(uv.x * 130.0 + uTime * 2.6) * 0.0009 * band;',
         '  vec3 c = texture2D(tDiffuse, min(uv * uS.xy, uS.zw)).rgb;',
         '  vec3 g = texture2D(tB, uv).rgb * 0.55 + texture2D(tC, uv).rgb * 0.75; g = g * uBloom + texture2D(tS, uv).rgb * uShaftCol * uShaft; c = c + g * (1.0 - c * 0.72);',
         '  float w = uWhite * (0.82 + 0.18 * sin(uv.x * 9.0 + uv.y * 5.0 + uTime * 0.7)); c = mix(c, uWhiteCol, clamp(w, 0.0, 1.0));',
-        '  if (uX > 0.001){ vec2 q = (vUv - 0.5) * vec2(uAsp, 1.0); float r = length(q), z1 = fract(uTime * 0.42), z2 = fract(uTime * 0.42 + 0.5);',   /* v8: flying through cloud: two sheets rush outward in turn */
-        '    float n1 = texture2D(tN, q * (0.62 - 0.42 * z1) + 0.13).r * 0.6 + texture2D(tN, q * (1.5 - z1) + 0.4).g * 0.4, n2 = texture2D(tN, q * (0.62 - 0.42 * z2) + 0.61).r * 0.6 + texture2D(tN, q * (1.5 - z2) + 0.8).g * 0.4; float n = mix(n1, n2, abs(z1 * 2.0 - 1.0));',
-        '    float k = smoothstep(0.0, 0.55, uX * 1.75 - (1.0 - n) * 0.9 - r * 0.28 * (1.0 - uX)); k = mix(k, 1.0, smoothstep(0.82, 1.0, uX)); c = mix(c, mix(uXS, uXC, clamp(0.3 + n * 1.05 - r * 0.2, 0.0, 1.1)), k); }',
+        '  if (uX > 0.001){ vec2 q = (vUv - 0.5) * vec2(uAsp, 1.0); float r = length(q), z1 = fract(uTime * 0.34), z2 = fract(uTime * 0.34 + 0.5), m = abs(z1 * 2.0 - 1.0);',   /* v8: flying through cloud: two sheets of billows rush outward in turn, lit from above */
+        '    float n = mix(puff(q, z1, 0.13), puff(q, z2, 0.61), m), nl = mix(puff(q + vec2(0.05, 0.11), z1, 0.13), puff(q + vec2(0.05, 0.11), z2, 0.61), m);',
+        '    float k = smoothstep(0.0, 0.8, uX * 2.0 - (1.0 - n) * 0.85 - (0.95 - r) * 0.35 * (1.0 - uX)); k = mix(k, 1.0, smoothstep(0.78, 1.0, uX));',
+        '    float li = clamp(0.5 + (n - nl) * 1.9 + (vUv.y - 0.5) * 0.35 + (n - 0.5) * 0.35, 0.0, 1.0); c = mix(c, mix(uXS, uXC, li), k); }',
         '  c = clamp(c, 0.0, 1.0); float l = dot(c, vec3(0.3, 0.59, 0.11)); c = mix(vec3(l), c, uSat); c *= mix(uLow, uHigh, smoothstep(0.05, 0.75, l)); c = mix(c, c * c * (3.0 - 2.0 * c), uCon);',
         '  vec2 d = vUv - 0.5; c *= 1.0 - uVig * dot(d, d) * 1.5; c += (fract(sin(dot(gl_FragCoord.xy + fract(uTime) * 61.0, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) * 0.016; gl_FragColor = vec4(c, 1.0); }'].join('\n'));
     /* bloom threshold, bloom, shafts, shaft colour, shadows, highlights, contrast, saturation */
