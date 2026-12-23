@@ -55,3 +55,4 @@ blockquote{ font-weight:400; }
 .oc-card:has(.gm), .oc-card.rg{ rotate:0deg !important; } .oc-card:has(.gm):hover, .oc-card.rg:hover{ transform:none; }
 .film .f-s{ text-wrap:balance; }
 .f-ctl .f-cn{ white-space:nowrap; }
+@media (max-width:700px){ .gm-rally canvas{ height:min(56vh,410px); } }
