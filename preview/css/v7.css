@@ -61,21 +61,7 @@ html.film-on body > *:not(#world):not(.film):not(.env-paint):not(script):not(sty
   .ba-i:nth-child(-n+2) .ba-v{ margin:12px 0 20px; gap:6px 18px; } .ba-i:nth-child(-n+2) .ba-v b{ font-size:clamp(46px,5.4vw,78px); letter-spacing:-.04em; } .ba-i:nth-child(-n+2) .ba-v s{ font-size:22px; }
   .ba-i:nth-child(-n+2) .ba-bar{ height:10px; border-radius:5px; } .ba-i:nth-child(-n+2) .ba-c{ font-size:15px; }
 }
-.rg-head{ display:grid; grid-template-columns:minmax(0,1fr) auto; gap:18px 44px; align-items:end; }
-.oc-card .rg-head p{ max-width:58ch; }
-.rg-hud{ display:flex; gap:26px; } .rg-hud div{ min-width:66px; } .rg-hud b{ display:block; font:500 34px/1 var(--serif); letter-spacing:-.02em; font-variant-numeric:tabular-nums; color:var(--ink); } .rg-hud span{ display:block; margin-top:5px; font:400 13.5px var(--sans); color:var(--muted); white-space:nowrap; }
-.rg-leak b{ color:var(--accent); transition:color .4s ease; } .rg.good .rg-leak b{ color:var(--accent2); }
-.rg-stage{ position:relative; margin-top:20px; border-radius:16px; overflow:hidden; isolation:isolate; } .rg-stage canvas{ display:block; width:100%; height:clamp(300px,46vh,420px); touch-action:manipulation; cursor:crosshair; outline-offset:-3px; user-select:none; -webkit-tap-highlight-color:transparent; }
-.rg-panel{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:22px; color:#FFF6E8; background:radial-gradient(70% 90% at 50% 50%, rgba(12,8,8,.78), rgba(12,8,8,.4)); animation:rgIn .5s var(--e); } .rg-panel[hidden]{ display:none; }
 @keyframes rgIn{ from{ opacity:0; transform:scale(1.02); } }
-.rg-title{ font:500 clamp(28px,4vw,46px)/1.05 var(--serif); letter-spacing:-.03em; } .oc-card .rg-panel p{ margin:12px 0 20px; max-width:46ch; color:rgba(255,246,232,.9); }
-.rg-foot{ display:grid; grid-template-columns:auto minmax(120px,1fr); gap:14px 30px; align-items:center; margin-top:18px; }
-.rg-gates{ display:flex; flex-wrap:wrap; gap:8px; margin:0; padding:0; list-style:none; } .rg-gates li{ padding:7px 13px; border-radius:99px; border:1px solid var(--line); font:500 14px var(--sans); color:var(--muted); transition:color .3s ease, border-color .3s ease, background .3s ease, transform .5s var(--spring, ease); } .rg-gates li.on{ color:var(--on); background:var(--accent2); border-color:var(--accent2); transform:translateY(-3px); }
-.rg-meter{ position:relative; height:8px; border-radius:4px; background:var(--line); } .rg-meter i{ display:block; height:100%; border-radius:4px; background:var(--accent); transform:scaleX(0); transform-origin:0 50%; } .rg.good .rg-meter i{ background:var(--accent2); } .rg-meter u{ position:absolute; left:20%; top:-5px; bottom:-5px; width:2px; background:var(--ink); }
-.rg.playing{ rotate:0deg !important; transform:none !important; }
-@media (max-width:700px){ .rg-head, .rg-foot{ grid-template-columns:minmax(0,1fr); } .rg-hud{ gap:20px; } .rg-stage{ margin-inline:-12px; } .rg-stage canvas{ height:340px; } }
-@media (prefers-reduced-motion: reduce){ .rg-panel{ animation:none; } }
-@media print{ .rg, .film, .film-btn{ display:none !important; } }
 
 /* ---------- 3 · legibility ---------- */
 /* text slid under the header and tangled with the name: the header now has a soft solid edge once you leave the first screen */
@@ -126,3 +112,4 @@ div:has(> .s-h)::before{ content:''; position:absolute; inset:-40px -60px -36px 
 .cs-rows{ position:relative; border-top:0; border-radius:20px; padding:4px 18px; background:rgba(var(--veil),.86); box-shadow:0 0 0 1px var(--line); }
 .cs-row:last-child a{ border-bottom:0; }
 @media (max-width:760px){ .cs-rows{ padding:2px 14px; margin-left:-6px; margin-right:-6px; } }
+@media print{ .film, .film-btn{ display:none !important; } }

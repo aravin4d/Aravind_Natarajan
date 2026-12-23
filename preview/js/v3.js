@@ -13,7 +13,7 @@
   var LENSES = ['quality', 'delivery', 'program'];
   var NAME = { quality: 'Quality', delivery: 'Delivery & Release', program: 'Program' };
   var CV = {
-    quality: { href: 'assets/Aravind_Natarajan_Resume.pdf', file: 'Aravind_Natarajan_QA_Manager_Resume.pdf' },
+    quality: { href: 'assets/Aravind_Natarajan_QA_Manager.pdf', file: 'Aravind_Natarajan_QA_Manager.pdf' },
     delivery: { href: 'assets/Aravind_Natarajan_Delivery_Ops_Resume.pdf', file: 'Aravind_Natarajan_Delivery_Ops_Resume.pdf' },
     program: { href: 'assets/Aravind_Natarajan_Program_Delivery_Manager_Resume.pdf', file: 'Aravind_Natarajan_Program_Delivery_Manager_Resume.pdf' }
   };

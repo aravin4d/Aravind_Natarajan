@@ -175,7 +175,7 @@
     function end(){
       var now = performance.now();
       if (tw || now - lastUser > 1000 || now - lastKey < 1200 || now < quietUntil) return;
-      if (dlgOpen() || !root.classList.contains('intro-done') || root.classList.contains('riding')) return;
+      if (dlgOpen() || root.classList.contains('gm-on') || !root.classList.contains('intro-done') || root.classList.contains('riding')) return;
       var sel = window.getSelection && String(window.getSelection()); if (sel) return;
       var ae = document.activeElement; if (ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) return;
       var y = window.pageYOffset, max = document.documentElement.scrollHeight - window.innerHeight; if (y > max - 40 || y < 2) return;
@@ -371,7 +371,7 @@
     function build(){ if (built) return; built = true;
       var L = $('#letter .dlg-in'), band = $('#letter-sec .wrap'); if (L && band) band.appendChild(copy(L, 'print-only print-letter'));
       var cw = $('#cases .wrap'); if (cw) $$('dialog.dlg:not(.dlg-letter) .dlg-in').forEach(function(inn){ cw.appendChild(copy(inn, 'print-only print-case')); });
-      var ct = $('#contact .wrap'); if (ct){ var f = document.createElement('p'); f.className = 'print-only pr-foot'; f.textContent = 'Printed from https://aravin4d.github.io/portfolio/ · Résumé (PDF): https://aravin4d.github.io/portfolio/assets/Aravind_Natarajan_Resume.pdf'; ct.appendChild(f); } }
+      var ct = $('#contact .wrap'); if (ct){ var f = document.createElement('p'); f.className = 'print-only pr-foot'; f.textContent = 'Printed from https://aravin4d.github.io/portfolio/ · Résumé (PDF): https://aravin4d.github.io/portfolio/assets/Aravind_Natarajan_QA_Manager.pdf'; ct.appendChild(f); } }
     function prep(){
       build(); root.classList.add('printing');
       $$('.js [data-reveal]').forEach(function(el){ el.classList.add('in'); });
