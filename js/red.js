@@ -61,7 +61,7 @@
   var SIG = ['M4 25c8-18 13-20 11-7s-3 13 3 5 7-10 8-3 4 6 8 0 6-6 8 0 6 4 11-2 9-5 14-3', 'M5 12c10-6 17-3 11 7S7 28 13 24s14-16 18-13-6 12-1 12 8-9 12-9 0 8 5 7 8-8 20-9', 'M6 27C10 10 14 5 17 8s-5 17-8 18 14-13 19-11-5 10 1 9 8-10 12-9-1 9 5 8 9-5 19-8'];
   function el(tag, cls, html){ var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
   function build(){
-    var W = root.clientWidth, H = window.innerHeight, b = btn.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2, rr = rng(9 + done), st = { W: W, H: H, x: x, y: y, small: W < 700, P: [], n: 0, T: 0, go: 0, y0: window.pageYOffset, ev: {}, word: -1 };
+    var W = root.clientWidth, H = window.innerHeight, b = btn.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2, rr = rng(9 + done), st = { W: W, H: H, x: x, y: y, small: W < 1000, P: [], n: 0, T: 0, go: 0, y0: window.pageYOffset, ev: {}, word: -1 };
     var box = st.box = el('div', 'rs' + (st.small ? ' sm' : '') + (reduce ? ' calm' : '')); box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'The site breaks, and gets fixed');
     st.pane = el('div', 'rs-pane'); st.pane.setAttribute('aria-hidden', 'true'); box.appendChild(st.pane);
     if (!reduce){ var U = collect(W, H), polys = fracture(x, y, W, H, rr);
