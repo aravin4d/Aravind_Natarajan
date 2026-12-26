@@ -11,7 +11,8 @@
 @media print{ .js .rb{ display:none; } }
 
 /* ---------- the show ---------- */
-.rs-off *{ visibility:hidden !important; }
+.rs-off *{ visibility:hidden !important; } html.rs-void main{ visibility:hidden; }
+html.rs-now main, html.rs-now main *{ transition:none !important; animation-duration:0s !important; animation-delay:0s !important; }
 html.rs-on main > section::before, html.rs-on main > section::after, html.rs-on main > section > .wrap::before, html.rs-on main > section > .wrap > *::before{ transition:opacity .9s ease !important; } html.rs-gone main > section::before, html.rs-gone main > section::after, html.rs-gone main > section > .wrap::before, html.rs-gone main > section > .wrap > *::before{ opacity:0 !important; }
 html.rs-on .pgl, html.rs-on .cvt, html.rs-on .grain, html.rs-on .snd-tip, html.rs-on .egg-note, html.rs-on .steps, html.rs-on .cur-fx, html.rs-on .alt-pv{ opacity:0 !important; transition:opacity .5s ease; }
 .rs{ position:fixed; inset:0; z-index:150; overflow:hidden; touch-action:none; color:var(--ik); } .rs::before{ content:''; position:absolute; inset:0; background:var(--pp); opacity:var(--v,0); } .rs > *{ transition:opacity .35s ease; } .rs.bye{ pointer-events:none; } .rs.bye > *{ opacity:0 !important; }
