@@ -129,7 +129,7 @@
     if (T < 0.12 || T > TT.live + 0.6){ W.breakup(null); return; }
     var c = T < 2.4 ? T * 1.75 : T + 1.8;
     if (T < TT.call + 1.2) W.breakup({ mode: 1, t: c, z0: s.z0, v: s.v, far: 2300, ink: s.look.ink, pap: s.look.pap, sk: ss(3.4, 7.6, T), sp: ss(7.8, 11.4, T), gl: 0.85 * Math.exp(-Math.abs(T - 0.3) * 6) + 0.35 * Math.exp(-Math.abs(T - 3.1) * 9) + 0.4 * Math.exp(-Math.abs(T - 6.7) * 8) + 0.5 * Math.exp(-Math.abs(T - 10.4) * 7), live: T < 1.6 });
-    else W.breakup({ mode: 2, t: T - TT.build + 0.2, z0: s.z0, v: s.vb, far: 3400, ink: s.look.ink, pap: s.look.pap, sk: 1 - ss(TT.back + 6.2, TT.back + 9.4, T), sp: 1 - ss(TT.back + 4.6, TT.back + 8.0, T), live: T > TT.page + 1.6 }); }
+    else W.breakup({ mode: 2, t: T - TT.build + 0.2, z0: s.z0, v: s.vb, far: 3400, ink: s.look.ink, pap: s.look.pap, sk: 1 - ss(TT.back + 4.6, TT.back + 8.4, T), sp: 1 - ss(TT.back + 2.4, TT.back + 6.2, T), live: T > TT.page + 1.6 }); }
 
   /* ---------- running it ---------- */
   function keys(e){ if (!show) return; if (e.key === 'Escape'){ e.preventDefault(); end(true); } else if (e.key === 'Tab'){ e.preventDefault(); show.sk.focus(); } else if (!((e.key === 'Enter' || e.key === ' ') && document.activeElement === show.sk)) e.preventDefault(); e.stopImmediatePropagation(); }
