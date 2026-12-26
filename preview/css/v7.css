@@ -1,0 +1,115 @@
+/* v7 (23 Dec 2026): the film, the gates simulation, and legibility repairs. Loaded last. */
+
+/* ---------- 1 · the film ---------- */
+.film-btn svg{ width:15px; height:15px; }
+.film-btn small{ font:500 13px var(--sans); color:var(--muted); }
+html.film-on{ overflow:hidden; }
+html.film-on body > *:not(#world):not(.film):not(.env-paint):not(script):not(style){ opacity:0 !important; visibility:hidden !important; pointer-events:none !important; transition:opacity .7s ease, visibility 0s linear .7s !important; }
+.film{ position:fixed; inset:0; z-index:190; color:#FBF6EC; opacity:0; visibility:hidden; transition:opacity .6s ease, visibility 0s linear .6s; outline:none; --f-ink:#FBF6EC; }
+.film.live{ opacity:1; visibility:visible; transition:opacity .6s ease; }
+.fb{ position:absolute; left:0; right:0; height:max(9vh,64px); background:#050406; transition:transform 1.1s cubic-bezier(.7,0,.2,1); }
+.fb-t{ top:0; transform:translateY(-101%); } .fb-b{ bottom:0; transform:translateY(101%); }
+.film.live .fb{ transform:none; }
+.f-cut{ position:absolute; inset:0; background:#050406; opacity:1; pointer-events:none; }
+.f-say{ position:absolute; left:clamp(22px,7vw,120px); right:clamp(22px,7vw,120px); bottom:calc(max(9vh,64px) + clamp(26px,6vh,72px)); display:grid; }
+.film::before{ content:''; position:absolute; inset:0; pointer-events:none; background:radial-gradient(78% 72% at 10% 92%, rgba(8,6,14,.78) 0%, rgba(8,6,14,.5) 45%, rgba(8,6,14,0) 100%); transition:opacity .8s ease; }
+.film.ending::before{ opacity:.35; }
+.f-line{ grid-area:1/1; align-self:end; text-shadow:0 2px 30px rgba(8,6,14,.45); }
+.f-m{ margin:0; font:500 clamp(14px,1.25vw,18px)/1.3 var(--sans); color:rgba(251,246,236,.86); opacity:0; transition:opacity .6s ease; }
+.f-k{ margin:.22em 0 0; max-width:17ch; font:400 clamp(44px,8.2vw,132px)/.98 var(--serif); letter-spacing:-.04em; text-wrap:balance; }
+.f-name .f-k{ max-width:none; font-size:clamp(50px,10vw,170px); }
+.f-k b{ font-weight:400; font-variant-numeric:tabular-nums; }
+.fw{ display:inline-block; overflow:hidden; vertical-align:bottom; padding:.06em .05em .2em; margin:-.06em -.05em -.2em; }
+.fw > span{ display:inline-block; transform:translateY(118%) rotate(5deg); transform-origin:0 100%; transition:transform 1s cubic-bezier(.16,1,.3,1) calc(var(--w) * 70ms); }
+.f-s{ margin:.9em 0 0; max-width:44ch; font:400 clamp(17px,1.7vw,24px)/1.4 var(--sans); opacity:0; transform:translateY(10px); transition:opacity .7s ease .5s, transform .9s cubic-bezier(.16,1,.3,1) .5s; }
+.f-line.in .f-m, .f-line.in .f-s{ opacity:1; transform:none; } .f-line.in .fw > span{ transform:none; }
+.f-line.out .fw > span{ transform:translateY(-118%); transition:transform .5s cubic-bezier(.6,0,.9,.3) calc(var(--w) * 22ms); }
+.f-line.out .f-m, .f-line.out .f-s{ opacity:0; transition:opacity .3s ease; }
+.f-hud{ position:absolute; right:clamp(22px,4vw,64px); top:calc(9vh + 26px); text-align:right; transition:opacity .5s ease; text-shadow:0 1px 14px rgba(0,0,0,.5); }
+.f-hud b{ display:block; font:500 clamp(20px,2vw,30px)/1 var(--serif); font-variant-numeric:tabular-nums; } .f-hud span{ display:block; margin-top:6px; font:400 14px var(--sans); opacity:.85; }
+.ending .f-hud{ opacity:0; }
+.f-ctl{ position:absolute; left:clamp(16px,4vw,64px); right:clamp(16px,4vw,64px); bottom:0; height:max(9vh,64px); display:flex; align-items:center; gap:18px; opacity:0; transition:opacity .5s ease 1s; }
+.film.live .f-ctl{ opacity:1; }
+.f-ctl button{ min-height:40px; border:0; background:none; color:#FBF6EC; font:500 14px var(--sans); cursor:pointer; border-radius:8px; padding:0 8px; }
+.f-ctl button:hover{ text-decoration:underline; text-underline-offset:4px; }
+.f-play{ width:40px; } .f-play svg{ width:20px; height:20px; fill:currentColor; display:block; margin:0 auto; } .f-play .p2{ display:none; } .paused .f-play .p1{ display:none; } .paused .f-play .p2{ display:block; }
+.ending .f-play{ visibility:hidden; }
+/* chapters: three named stretches, each split into its shots. All of it can be clicked. */
+.f-bar{ flex:1; display:flex; gap:16px; align-self:stretch; } .f-ch{ display:flex; flex-direction:column; justify-content:center; flex:1 1 0; min-width:0; } .f-ctl .f-cn{ min-height:0; padding:3px 2px 1px; text-align:left; font:500 14px/1.2 var(--sans); color:rgba(251,246,236,.62); transition:color .3s ease; } .f-ch.now .f-cn, .f-cn:hover{ color:#FBF6EC; }
+.f-segs{ display:flex; gap:4px; } .f-ctl .f-seg{ flex:1 1 0; min-width:0; min-height:0; height:18px; padding:0; } .f-seg i{ display:block; height:3px; background:rgba(251,246,236,.24); overflow:hidden; border-radius:2px; transition:height .2s ease; } .f-seg:hover i{ height:7px; } .f-bar u{ display:block; height:100%; background:#FBF6EC; transform:scaleX(0); transform-origin:0 50%; }
+.f-ctl .f-x{ padding:0 16px; border:1px solid rgba(251,246,236,.4); border-radius:99px; white-space:nowrap; } .f-ctl .f-x:hover{ background:#FBF6EC; color:#17110F; text-decoration:none; }
+.film{ cursor:grab; touch-action:none; } .film.look{ cursor:grabbing; } .film button, .film a{ cursor:pointer; }
+.f-go{ position:relative; margin-top:20px; min-height:44px; padding:0 18px; border:1px solid rgba(251,246,236,.42); border-radius:99px; background:rgba(12,9,14,.34); color:#FBF6EC; font:500 15px var(--sans); text-shadow:none; opacity:0; transform:translateY(10px); transition:opacity .6s ease .95s, transform .8s cubic-bezier(.16,1,.3,1) .95s, background .2s ease, color .2s ease; }
+.f-line.in .f-go{ opacity:1; transform:none; } .f-line.out .f-go{ opacity:0; pointer-events:none; transition:opacity .25s ease; } .f-go:hover{ background:#FBF6EC; color:#17110F; }
+.film :focus-visible{ outline:2px solid #FBF6EC; outline-offset:3px; }
+.f-end{ position:absolute; left:clamp(22px,7vw,120px); right:clamp(22px,7vw,120px); top:calc(9vh + clamp(28px,9vh,110px)); opacity:0; transform:translateY(16px); transition:opacity .9s ease, transform 1.1s cubic-bezier(.16,1,.3,1); }
+.f-end::before{ content:''; position:absolute; inset:-20vh -20vw -14vh; z-index:-1; background:radial-gradient(56% 60% at 34% 46%, rgba(8,6,12,.62), transparent 78%); }
+.f-end.in{ opacity:1; transform:none; } .f-end[hidden]{ display:none; }
+.f-end h2{ margin:0; max-width:19ch; font:400 clamp(34px,5.2vw,78px)/1.03 var(--serif); letter-spacing:-.035em; text-wrap:balance; }
+.f-end p{ margin:18px 0 0; font:400 clamp(16px,1.4vw,20px)/1.45 var(--sans); }
+.f-row{ display:flex; flex-wrap:wrap; gap:10px; margin-top:26px; }
+.f-end .btn{ background:rgba(12,9,14,.8); color:#FBF6EC; border-color:rgba(251,246,236,.28); } .f-end .btn.primary{ background:#FBF6EC; color:#17110F; }
+@media (max-width:700px){ .fb-t{ height:7vh; } .f-ctl{ gap:10px; } .f-ctl .f-x{ padding:0 12px; } .f-cn{ font-size:13px !important; overflow:hidden; text-overflow:ellipsis; } .f-bar{ gap:9px; } .f-say{ bottom:calc(max(9vh,64px) + 30px); } .f-hud{ top:calc(7vh + 18px); } }
+@media (max-height:520px){ .f-k{ font-size:clamp(34px,11vh,60px); } .f-s{ margin-top:.4em; font-size:15px; } .f-end h2{ font-size:clamp(26px,9vh,44px); } .f-row{ margin-top:14px; } }
+
+/* ---------- 2 · results first, and the game further down ---------- */
+.ba-c a{ color:var(--ink); text-underline-offset:3px; }
+@media (min-width:901px){
+  .ba-list{ grid-template-columns:repeat(4, minmax(0,1fr)); gap:14px; }
+  .ba-i:nth-child(-n+2){ grid-column:span 2; padding:28px 30px 24px; }
+  .ba-i:nth-child(-n+2) .ba-t{ font:500 18px/1.3 var(--sans); color:var(--ink); }
+  .ba-i:nth-child(-n+2) .ba-v{ margin:12px 0 20px; gap:6px 18px; } .ba-i:nth-child(-n+2) .ba-v b{ font-size:clamp(46px,5.4vw,78px); letter-spacing:-.04em; } .ba-i:nth-child(-n+2) .ba-v s{ font-size:22px; }
+  .ba-i:nth-child(-n+2) .ba-bar{ height:10px; border-radius:5px; } .ba-i:nth-child(-n+2) .ba-c{ font-size:15px; }
+}
+@keyframes rgIn{ from{ opacity:0; transform:scale(1.02); } }
+
+/* ---------- 3 · legibility ---------- */
+/* text slid under the header and tangled with the name: the header now has a soft solid edge once you leave the first screen */
+.hdr::before{ content:''; position:absolute; inset:0 0 -22px; z-index:-1; pointer-events:none; opacity:0; background:linear-gradient(180deg, rgb(var(--veil)) 0%, rgba(var(--veil),.95) 58%, rgba(var(--veil),0) 100%); transition:opacity .4s ease; }
+.hdr.hdr-solid::before{ opacity:1; }
+/* the résumé button lost its label on hover (accent text on the light pill) */
+.btn-cv, .btn-cv:hover, .btn-cv:focus-visible, .btn-cv span, .btn-cv:hover span{ color:var(--bg); }
+/* the header already offers the 2-minute version */
+@media (min-width:701px){ .brief-hero{ display:none !important; } }
+/* margin notes: the small altitude sat on top of the headings */
+.an small{ display:none; }
+/* a scrim behind the hero's facts and the summit lines where the land is bright and busy */
+.h-body{ position:relative; } .h-body::before{ content:''; position:absolute; inset:-46px -70px -110px -90px; z-index:-1; pointer-events:none; background:radial-gradient(62% 62% at 46% 52%, rgba(var(--veil),.62), rgba(var(--veil),.34) 55%, transparent 80%); }
+html[data-time="morning"] .h-body::before{ background:radial-gradient(64% 64% at 48% 52%, rgba(var(--veil),.86), rgba(var(--veil),.6) 52%, transparent 82%); }
+html[data-time="morning"] .h-stats span, html[data-time="morning"] .h-proof{ color:var(--ink); }
+#summit .wrap{ position:relative; } #summit .wrap::before{ content:''; position:absolute; left:50%; top:50%; width:min(980px,96vw); height:130%; transform:translate(-50%,-50%); z-index:-1; pointer-events:none; background:radial-gradient(50% 50% at 50% 50%, rgba(var(--veil),.62), rgba(var(--veil),.3) 55%, transparent 100%); }
+.climb-years span{ color:var(--ink); text-shadow:0 1px 10px rgba(var(--veil),.95), 0 0 3px rgba(var(--veil),.9); }
+/* the altitude lines in the open views collided with the trail's label */
+@media (min-width:901px){ .vs-c{ right:120px; } }
+/* the explored chip sat on top of cards: at rest it is just its ring, and opens when it has something to say or you point at it */
+.cov-t{ display:inline-block; max-width:260px; overflow:hidden; white-space:nowrap; transition:max-width .45s cubic-bezier(.2,.8,.2,1), opacity .3s ease, margin .45s cubic-bezier(.2,.8,.2,1); }
+.cov:not(.open):not(.say):not(.bump) .cov-b:not(:hover):not(:focus-visible){ padding-right:9px; } .cov:not(.open):not(.say):not(.bump) .cov-b:not(:hover):not(:focus-visible) .cov-t{ max-width:0; opacity:0; margin-left:-9px; }
+.s-sub, .gt-top p, .h-proof{ text-wrap:pretty; }
+/* the workbook's headline numbers had shrunk to label size: the rolling digits were picking up the label's style */
+.cc-stats b span{ font:inherit; letter-spacing:inherit; color:inherit; text-shadow:none; }
+.film-btn[hidden], [data-film][hidden]{ display:none; }
+/* phones: the floating pills covered the first screen's own buttons, so they wait until you leave it */
+@media (max-width:700px){ .brief-fab, .trail-btn{ transition:opacity .3s ease, visibility 0s; } html:not(.past-hero) :is(.brief-fab, .trail-btn){ opacity:0; visibility:hidden; pointer-events:none; } }
+
+/* v8: the workbook recordings play one after another; the thin line shows which one is running */
+.cc-clips li{ position:relative; transition:border-color .3s, transform .3s; }
+.cc-clips li::after{ content:""; position:absolute; left:14px; right:14px; bottom:0; height:2px; border-radius:2px; background:var(--accent); transform:scaleX(var(--p,0)); transform-origin:0 50%; opacity:0; transition:opacity .3s, transform .26s linear; }
+.cc-clips li.clip-on{ border-color:color-mix(in srgb, var(--accent) 55%, transparent); }
+.cc-clips li.clip-on::after{ opacity:1; }
+
+/* v8: the four hero numbers sit over the brightest part of the land, so they get their own soft shade */
+.h-stats{ position:relative; isolation:isolate; } .h-stats::before{ content:''; position:absolute; inset:-34px -56px -34px -48px; z-index:-1; pointer-events:none; background:radial-gradient(50% 50% at 50% 50%, rgba(var(--veil),.74), rgba(var(--veil),.5) 55%, rgba(var(--veil),0) 100%); }
+.h-stats span, html[data-time="night"] .h-stats span, html[data-time="dusk"] .h-stats span{ color:var(--ink); }
+/* v8: lines that sit straight on the landscape get a soft shade, now that the land behind them has real detail */
+.pf-q{ position:relative; isolation:isolate; } .pf-q::before{ content:''; position:absolute; inset:-22px -30px; z-index:-1; pointer-events:none; border-radius:22px; background:linear-gradient(90deg, rgba(var(--veil),.8), rgba(var(--veil),.62) 60%, rgba(var(--veil),0)); }
+
+/* v8: section openings sit straight on the land too. A soft shade in the theme's own colour keeps them readable over bright sand, snow and leaves */
+div:has(> .s-h), .rec-more{ position:relative; isolation:isolate; }
+div:has(> .s-h)::before{ content:''; position:absolute; inset:-40px -60px -36px -70px; z-index:-1; pointer-events:none; background:radial-gradient(58% 62% at 34% 52%, rgba(var(--veil),.78), rgba(var(--veil),.56) 52%, rgba(var(--veil),0) 100%); }
+#summit div:has(> .s-h)::before{ display:none; }
+.rec-more a{ display:inline-block; padding:7px 14px; margin-left:-14px; border-radius:999px; background:rgba(var(--veil),.82); }
+/* v8: the eight stories are the achievements, so they sit on a solid sheet rather than on the mountain */
+.cs-rows{ position:relative; border-top:0; border-radius:20px; padding:4px 18px; background:rgba(var(--veil),.86); box-shadow:0 0 0 1px var(--line); }
+.cs-row:last-child a{ border-bottom:0; }
+@media (max-width:760px){ .cs-rows{ padding:2px 14px; margin-left:-6px; margin-right:-6px; } }
+@media print{ .film, .film-btn{ display:none !important; } }
