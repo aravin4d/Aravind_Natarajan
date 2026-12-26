@@ -222,7 +222,7 @@
       'float bkFacet(vec2 p, float g, out vec3 n){ vec2 i = floor(p / g) * g, f = (p - i) / g; float b = bkH(i + vec2(g, 0.0)), c = bkH(i + vec2(0.0, g)); if (f.x + f.y < 1.0){ float a = bkH(i); n = normalize(vec3(a - b, g, a - c)); return a + (b - a) * f.x + (c - a) * f.y; } float d = bkH(i + vec2(g)); n = normalize(vec3(c - d, g, b - d)); return d + (c - d) * (1.0 - f.x) + (b - d) * (1.0 - f.y); }',
       'float bkClock(vec2 p, out vec2 id){ id = floor(p / 80.0); vec2 cn = (id + 0.5) * 80.0; float r = bkRnd(id), z = uBk2.z;',
       '  if (uBk.x < 1.5){ float dz = max(0.0, uBk.z - max(cn.y, z)), bz = max(0.0, z - cn.y) / uBk2.x, o = abs(cn.x) / 2400.0 + r * 0.7; return max(min(uBk.y - dz / (uBk.w * 1.75) - bz * 0.8 - o, 3.15), uBk.y - dz / uBk.w - bz - o); }   /* the drawing-down runs ahead of the camera; a tile only falls just before you reach it */',
-      '  return (uBk.y - ((cn.y > z ? (cn.y - z) / uBk.w : (z - cn.y) / uBk2.x) + abs(cn.x) / 5200.0 + r * 0.10)) * 0.8; }',
+      '  return (uBk.y - ((cn.y > z ? (cn.y - z) / uBk.w : (z - cn.y) / uBk2.x) + abs(cn.x) / 5200.0 + r * 0.10)) * 0.7; }',
       /* how much colour, detail and fill are gone, and how strong the lines are */
       'vec4 bkStage(float t){ if (uBk.x < 1.5) return vec4(smoothstep(0.0, 1.2, t), smoothstep(0.5, 0.9, t), smoothstep(2.0, 2.9, t), smoothstep(1.2, 2.0, t)); return vec4(1.0 - smoothstep(1.5, 2.7, t), 1.0 - smoothstep(2.2, 2.7, t), 1.0 - smoothstep(0.75, 1.35, t), 1.0 - smoothstep(1.9, 2.9, t)); }',
       'float bkGrid(float t){ return uBk.x < 1.5 ? (t < 0.55 ? 0.0 : t < 1.15 ? 20.0 : t < 1.75 ? 40.0 : 80.0) : (t < 1.45 ? 80.0 : t < 1.95 ? 40.0 : t < 2.45 ? 20.0 : 0.0); }',
@@ -1020,7 +1020,7 @@
       stepFlag(dt, pk, from, tm);
 
       postU.uX.value = stepCross(dt); if (XR || postU.uX.value > 0){ postU.uXC.value.copy(pal.cCl).lerp(pal.cHor, 0.2); postU.uXS.value.copy(pal.cSh).lerp(pal.cHor, 0.35); } postU.uAsp.value = cam.aspect;
-      if (BK.on){ var kp = 1 - BK.pap; weaU.uOpacity.value *= 1 - BK.sk; ORB[cur].material.opacity *= kp; campL.intensity *= 1 - BK.sk; AIR.uMist.value *= 1 - BK.sk; AIR.uAirK.value *= 1 - BK.sk; postU.uWhite.value *= 1 - BK.sk; }
+      if (BK.on){ var kp = 1 - BK.pap; weaU.uOpacity.value *= 1 - BK.sk; ORB[cur].material.opacity *= kp; if (cur === 'night') AIR.uExp.value *= 1 + 1.1 * Math.max(BK.pap, BK.sk * 0.6); campL.intensity *= 1 - BK.sk; AIR.uMist.value *= 1 - BK.sk; AIR.uAirK.value *= 1 - BK.sk; postU.uWhite.value *= 1 - BK.sk; }
       stepScale(dt); cull(cam.position.z); renderer.setRenderTarget(rt); renderer.render(scene, cam); cinema(from, tm);
     }
     /* the red button's hand on the world: called every frame while the show is on, and once with null at the end */
