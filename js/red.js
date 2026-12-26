@@ -62,7 +62,7 @@
     var W = root.clientWidth, H = window.innerHeight, b = btn.getBoundingClientRect(), x = b.left + 24, y = b.top + b.height / 2, rr = rng(31 + done), far = Math.hypot(Math.max(x, W - x), Math.max(y, H - y)), s = { W: W, H: H, x: x, y: y, T: 0, y0: window.pageYOffset, ev: {}, word: -1, U: [], look: LOOK[theme()], small: W < 700 };
     s.box = el('div', 'rs' + (reduce ? ' calm' : '') + (s.small ? ' sm' : '')); s.box.setAttribute('role', 'dialog'); s.box.setAttribute('aria-modal', 'true'); s.box.setAttribute('aria-label', 'The site breaks, and Aravind fixes it');
     s.cv = el('canvas', 'rs-cv'); s.cv.setAttribute('aria-hidden', 'true'); var pr = Math.min(window.devicePixelRatio || 1, s.small ? 2 : 1.75); s.cv.width = Math.round(W * pr); s.cv.height = Math.round(H * pr); s.g = s.cv.getContext('2d'); s.pr = pr; s.box.appendChild(s.cv);
-    if (!reduce){ s.U = stock(W, H); var tags = 0;
+    if (!reduce){ root.classList.add('rs-now'); s.U = stock(W, H); root.classList.remove('rs-now'); var tags = 0;
       s.U.forEach(function(u){ var d = Math.hypot(clamp(x, u.x, u.x + u.w) - x, clamp(y, u.y, u.y + u.h) - y); u.d = d; u.me = u.el.contains(btn) || pill.contains(u.el); u.ts = u.me ? 0.15 : 0.45 + d / far * 1.7 + rr() * 0.3; u.k = rr(); u.k2 = rr(); u.L.forEach(function(l){ l.G.forEach(function(g){ g.push(rr(), rr() - 0.5, rr()); }); }); });
       s.U.slice().sort(function(a, c){ return a.d - c.d; }).forEach(function(u){ if (tags < (s.small ? 5 : 9) && u.w > 60 && u.h > 14 && u.y > 6 && u.y < H - 20){ u.tag = ERR[tags % ERR.length]; tags++; } });
       /* going back: read like a page, top to bottom, left to right */
@@ -113,7 +113,7 @@
     s.ca.classList.toggle('in', T > TT.call && T < TT.build - 0.05); s.ca.classList.toggle('ok', T > TT.pick); var ct = T > TT.pick ? '“On it.”' : 'Calling Aravind'; if (s.ct !== ct){ s.ct = ct; $('strong', s.ca).textContent = ct; }
     var w = -1; SAID.forEach(function(q, n){ if (T >= q[0]) w = n; }); if (w !== s.word){ s.word = w; if (w >= 0){ s.wd.classList.remove('in'); $('strong span', s.wd).textContent = SAID[w][1]; $('em span', s.wd).textContent = SAID[w][2]; void s.wd.offsetWidth; } s.wd.classList.toggle('in', w >= 0); s.wd.classList.toggle('live', w === SAID.length - 1); }
     s.bar.style.transform = 'scaleX(' + (T < TT.ship ? lerp(0, 0.86, ss(TT.build, TT.ship, T)) : lerp(0.86, 1, ss(TT.ship, TT.live - 0.1, T))).toFixed(4) + ')';
-    s.box.classList.toggle('bye', T > TT.end - 0.45); root.classList.toggle('rs-gone', T > 0.1 && T < TT.page + 2.2); s.sk.hidden = T > TT.live;
+    s.box.classList.toggle('bye', T > TT.end - 0.45); root.classList.toggle('rs-void', !reduce && T > 3.4 && T < TT.page); root.classList.toggle('rs-gone', T > 0.1 && T < TT.page + 2.2); s.sk.hidden = T > TT.live;
     /* sound, in time with it */
     ev('err', 0.15, T, function(){ S.sfx('rberr', { n: reduce ? 3 : 12, d: 2.6 }); if (navigator.vibrate) try { navigator.vibrate([25, 60, 25, 60, 60]); } catch (e){} }); ev('patter', 1.0, T, function(){ if (!reduce) S.sfx('rbletters'); }); ev('fall', 2.2, T, function(){ if (!reduce) S.sfx('rbfall', { d: 10.2 }); }); ev('ring', TT.call + 0.15, T, function(){ S.sfx('rbring'); }); ev('pick', TT.pick, T, function(){ S.sfx('rbpick'); });
     ev('build', TT.build + 0.3, T, function(){ S.sfx('rbbuild', { d: reduce ? 4 : 9.2 }); }); ev('text', TT.page + 0.3, T, function(){ S.sfx('rbtest', { n: 18, d: 2.4 }); }); ev('live', TT.live, T, function(){ S.sfx('rblive'); });
@@ -139,7 +139,7 @@
     document.body.appendChild(show.box); root.classList.add('rs-on'); window.addEventListener('keydown', keys, true); window.addEventListener('wheel', hold, { passive: false }); window.addEventListener('touchmove', hold, { passive: false }); show.sk.focus({ preventScroll: true });
     show.last = performance.now(); draw(0); if (!window.__redHold) requestAnimationFrame(loop); }
   function loop(now){ if (!show || show.seek) return; var dt = Math.min(0.12, Math.max(0, (now - show.last) / 1000)); show.last = now; if (!document.hidden) show.T += dt; if (window.pageYOffset !== show.y0) window.scrollTo(0, show.y0); draw(show.T); if (show.T > TT.end) end(false); else requestAnimationFrame(loop); }
-  function end(cut){ if (!show) return; var s = show, W = world(), secs = Math.round(TT.live); show = null; done++; s.U.forEach(function(u){ hide(u, false); }); if (W){ W.breakup(null); W.drive(null); } root.classList.remove('rs-on', 'rs-gone');
+  function end(cut){ if (!show) return; var s = show, W = world(), secs = Math.round(TT.live); show = null; done++; s.U.forEach(function(u){ hide(u, false); }); if (W){ W.breakup(null); W.drive(null); } root.classList.remove('rs-on', 'rs-gone', 'rs-void');
     window.removeEventListener('keydown', keys, true); window.removeEventListener('wheel', hold); window.removeEventListener('touchmove', hold); root.style.scrollBehavior = ''; s.box.classList.add('bye'); setTimeout(function(){ if (s.box.parentNode) s.box.parentNode.removeChild(s.box); }, cut ? 350 : 60);
     btn.classList.remove('down'); sign.textContent = done > 1 ? 'You like this, don’t you?' : 'Fixed. Please don’t press it again.'; more.hidden = false; if (S.remeasure) S.remeasure(0); try { btn.focus({ preventScroll: true }); } catch (e){} S.track(cut ? 'red_skip' : 'red_done', { s: secs }); }
   btn.addEventListener('click', press);
