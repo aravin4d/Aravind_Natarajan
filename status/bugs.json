@@ -1,29 +1,4 @@
 {
- "note": "Edited by hand. A report only appears here after Aravind has read it.",
- "bugs": [
-  {
-   "what": "In the fruit game, fruit on the far side of the tree couldn’t be hit.",
-   "by": "Aravind",
-   "found": "2026-12-23",
-   "fixed": "2026-12-24",
-   "took": "the next day",
-   "how": "You can walk round the tree now, and a test proves every ripe fruit can be reached."
-  },
-  {
-   "what": "Playing badminton made the whole page scroll.",
-   "by": "Aravind",
-   "found": "2026-12-23",
-   "fixed": "2026-12-24",
-   "took": "the next day",
-   "how": "The game now keeps the keyboard to itself while you play."
-  },
-  {
-   "what": "In “How I hire”, some lines ran out of their box and the score bars were missing.",
-   "by": "Aravind",
-   "found": "2026-12-27",
-   "fixed": "2026-12-27",
-   "took": "the same day",
-   "how": "Two parts of the page were sharing one style name. A nightly check now looks for text outside its box."
-  }
- ]
+ "note": "Bugs reported by visitors only, never from my own checks. Edited by hand: a report appears here after Aravind has read it. Format: what, by, found, fixed, took, how.",
+ "bugs": []
 }

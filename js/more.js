@@ -14,7 +14,7 @@
   part(function(){
     var box = document.getElementById('bf'); if (!box) return; var rg = $('input', box), x = 0, want = 0.5, k = 0, on = false, raf = 0, touched = false, t0 = 0, drag = false;
     var LOOK = { night: [[0.74, 0.86, 1], [0.018, 0.034, 0.075]], morning: [[0.10, 0.14, 0.22], [0.78, 0.80, 0.83]], dusk: [[1, 0.86, 0.70], [0.075, 0.043, 0.038]] };
-    function busy(){ return root.classList.contains('rs-on') || root.classList.contains('fr-on') || root.classList.contains('film-on') || !!document.querySelector('dialog[open]'); }
+    function busy(){ return root.classList.contains('rs-on') || root.classList.contains('film-on') || !!document.querySelector('dialog[open]'); }
     function step(now){ raf = 0; if (!on){ var W0 = world('split'); if (W0) W0.split(null); return; }
       var r = box.getBoundingClientRect(), vh = window.innerHeight, seen = clamp((Math.min(r.bottom, vh) - Math.max(r.top, 0)) / Math.min(r.height, vh), 0, 1), kk = busy() ? 0 : ss(0.30, 0.72, seen);
       if (kk > 0.98 && !touched && !t0) t0 = now; var tgt = want; if (!touched && !reduce && t0){ var a = (now - t0) / 1000; tgt = a < 3.4 ? 0.5 + 0.2 * Math.sin(clamp(a / 3.4, 0, 1) * Math.PI * 2) * (1 - a / 3.4 * 0.4) : 0.5; }
@@ -59,7 +59,7 @@
 
     /* ---------- Break my site: the wall comes from a file I edit by hand, so nothing appears before I've read it ---------- */
     var bm = document.getElementById('break'), f = $('form', bm), st = $('.bm-st', bm), opened = 0, busy = false, reg = document.getElementById('reg'), EP = reg ? (reg.getAttribute('data-endpoint') || '').trim() : '';
-    function wall(j){ if (!j || !j.bugs) return; var n = j.bugs.length, fx = j.bugs.filter(function(b){ return b.fixed; }).length; $('.ut-wall', box).textContent = n + ' found so far, ' + fx + ' fixed.'; var ul = $('.bm-w', bm); ul.textContent = '';
+    function wall(j){ if (!j || !j.bugs) return; var n = j.bugs.length, fx = j.bugs.filter(function(b){ return b.fixed; }).length; $('.ut-wall', box).textContent = n ? n + ' found so far, ' + fx + ' fixed.' : 'Nobody has yet. You could be the first name on the wall.'; $('.bm-e', bm).hidden = n > 0; var ul = $('.bm-w', bm); ul.textContent = '';
       j.bugs.slice().reverse().forEach(function(b){ var li = el('li', b.fixed ? 'ok' : ''); li.appendChild(el('p', 'bm-t', b.what)); li.appendChild(el('p', 'bm-by', 'Found by ' + b.by + ', ' + new Date(b.found + 'T00:00').toLocaleDateString([], { day: 'numeric', month: 'short', year: 'numeric' }))); li.appendChild(el('p', 'bm-f', b.fixed ? 'Fixed' + (b.took ? ' ' + b.took : '') + (b.how ? '. ' + b.how : '') : 'Being looked at')); ul.appendChild(li); }); }
     function clean(s, n){ return String(s || '').replace(/[\u0000-\u001F\u007F\u200B-\u200F\u2028-\u202E\u2066-\u2069]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n); }
     function device(){ var u = navigator.userAgent, o = /iPhone|iPad/.test(u) ? 'iOS' : /Android/.test(u) ? 'Android' : /Mac/.test(u) ? 'Mac' : /Win/.test(u) ? 'Windows' : 'other', b = /Edg\//.test(u) ? 'Edge' : /Firefox/.test(u) ? 'Firefox' : /Chrome|CriOS/.test(u) ? 'Chrome' : /Safari/.test(u) ? 'Safari' : 'browser'; return o + ' ' + b + ' ' + window.innerWidth; }
