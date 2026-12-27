@@ -118,7 +118,7 @@ test.describe('Things to play with', () => {
     });
   test('The red button breaks the page and puts all of it back', async ({ site }) => {
     await site.go({ calm: true }); await site.walk(); const h = await site.page.evaluate(() => document.querySelector('main').innerText.length); await site.page.evaluate(() => window.__red.press()); await expect(site.page.locator('html')).toHaveClass(/rs-on/);
-    await expect(site.page.locator('html')).not.toHaveClass(/rs-on/, { timeout: 60000 }); await site.page.waitForTimeout(600); expect(Math.abs(await site.page.evaluate(() => document.querySelector('main').innerText.length) - h)).toBeLessThan(200); expect(site.errors).toEqual([]);
+    await expect(site.page.locator('html')).not.toHaveClass(/rs-on/, { timeout: 60000 }); await expect.poll(async () => Math.abs(await site.page.evaluate(() => document.querySelector('main').innerText.length) - h)).toBeLessThan(200); expect(site.errors).toEqual([]);
   });
   test('Badminton, the fruit hunt and the run are all there', async ({ site }) => {
     await site.go(); await site.to('#offclock .oc'); const tabs = site.page.locator('#offclock [role=tab]');
