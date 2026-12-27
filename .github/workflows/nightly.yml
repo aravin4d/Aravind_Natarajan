@@ -7,11 +7,11 @@ permissions: { contents: write }
 concurrency: nightly
 jobs:
   check:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with: { node-version: 22 }
       - name: Find the page to check (the live one, or the preview while that is all there is)
         id: at
