@@ -103,6 +103,13 @@
     rbbuild: function(t, o){ var d = o.d || 9, sc = [196, 220, 262, 294, 330, 392, 440, 523, 587, 659]; for (var i = 0; i < 44; i++){ var a = t + i / 44 * d; tone(a, { f: sc[Math.floor(i / 44 * 7) + (i % 3)] * (i % 6 === 5 ? 2 : 1), d: 0.45, a: 0.004, g: 0.026, wet: 0.5, type: 'triangle', pan: Math.sin(i * 1.7) * 0.6 }); noise(a, { d: 0.018, a: 0.001, g: 0.035, type: 'highpass', f: 3600, pan: Math.sin(i * 1.7) * 0.6 }); }
       [98, 131, 165, 196].forEach(function(f, i){ tone(t + d * 0.25 * i, { f: f, d: d * (1 - i * 0.2), a: 1.4, g: 0.035, wet: 0.5, type: 'triangle' }); }); },
     rbtest: function(t, o){ var n = o.n || 20, d = o.d || 2.3; for (var i = 0; i < n; i++) tone(t + i / n * d, { f: 660 * Math.pow(2, i / n), d: 0.07, a: 0.002, g: 0.02, wet: 0.3, pan: Math.sin(i) * 0.6 }); },
+    frmeh: function(t){ tone(t, { f: 247, f2: 220, d: 0.35, a: 0.006, g: 0.05, type: 'triangle', wet: 0.4 }); },
+    frbad: function(t){ thud(t, 0.32, 62); tone(t, { f: 156, f2: 98, d: 0.8, a: 0.006, g: 0.07, type: 'sawtooth', lp: 620, wet: 0.5 }); noise(t, { d: 1.4, a: 0.2, g: 0.16, type: 'lowpass', f: 320, f2: 90, brown: true, wet: 0.4 }); },
+    frthunder: function(t){ noise(t + 0.12, { d: 0.25, a: 0.002, g: 0.3, type: 'lowpass', f: 2400, f2: 300, wet: 0.4 }); noise(t + 0.2, { d: 2.8, a: 0.08, g: 0.5, type: 'lowpass', f: 260, f2: 60, brown: true, wet: 0.5 }); },
+    rbscan: function(t){ for (var i = 0; i < 4; i++) tone(t + i * 0.72, { f: 880, f2: 860, d: 0.5, a: 0.003, g: 0.03 - i * 0.004, wet: 0.8 }); tone(t, { f: 73, d: 4.4, a: 1.2, g: 0.06, type: 'triangle', wet: 0.4 }); },
+    rbcause: function(t){ thud(t, 0.34, 64); tone(t, { f: 233, f2: 116, d: 0.9, a: 0.004, g: 0.06, type: 'sawtooth', lp: 900, wet: 0.5 }); },
+    rbsign: function(t){ for (var i = 0; i < 3; i++){ thud(t + i * 0.28, 0.16, 130); tone(t + i * 0.28, { f: [523, 659, 784][i], d: 0.35, a: 0.003, g: 0.045, wet: 0.4, type: 'triangle' }); } },
+    rbship: function(t){ noise(t, { d: 1.3, a: 0.7, g: 0.24, type: 'bandpass', f: 220, f2: 3600, q: 0.7, wet: 0.4 }); tone(t, { f: 98, f2: 196, d: 1.6, a: 0.7, g: 0.09, type: 'triangle', wet: 0.4 }); thud(t + 0.92, 0.42, 58); },
     rblive: function(t){ thud(t, 0.22, 80); [262, 392, 523, 659, 784].forEach(function(f, i){ tone(t + i * 0.06, { f: f, d: 2.6, a: 0.015, g: 0.05, wet: 0.7, type: 'triangle' }); }); },
     pop: function(t){ tone(t, { f: 920, f2: 240, d: 0.12, a: 0.002, g: 0.14 }); noise(t, { d: 0.025, a: 0.001, g: 0.08, type: 'highpass', f: 3000 }); },
     crack: function(t){ noise(t, { d: 0.07, a: 0.001, g: 0.19, type: 'highpass', f: 1800, q: 0.7 }); noise(t + 0.01, { d: 0.2, a: 0.003, g: 0.11, type: 'bandpass', f: 420, q: 2 }); tone(t, { f: 150, f2: 70, d: 0.14, a: 0.002, g: 0.12 }); },

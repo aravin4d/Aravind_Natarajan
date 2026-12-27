@@ -36,7 +36,7 @@
     delivery: ['Delivery and release', 'Program and delivery', 'QA leadership', 'People', 'Tools and observability', 'Testing and platforms'],
     program: ['Program and delivery', 'Delivery and release', 'People', 'QA leadership', 'Tools and observability', 'Testing and platforms']
   };
-  var lens = root.getAttribute('data-lens') || '';
+  var lens = '';   /* 27 Dec 2026: the three-way switch is gone; everybody gets the full page */
   if (LENSES.indexOf(lens) < 0) lens = '';
   var hooks = [];
 
