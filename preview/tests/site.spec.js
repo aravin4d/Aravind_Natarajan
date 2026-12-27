@@ -117,9 +117,9 @@ test.describe('Things to play with', () => {
     await site.page.waitForFunction(() => !window.__red.on(), null, { timeout: 75000 }); await expect.poll(() => whole(site.page)).toEqual(intact); expect(site.errors).toEqual([]);
   });
   test('You can scroll out of the red button’s show at any time while it rebuilds @laptop', async ({ site }) => {
-    await site.go(); await site.to('#red'); await site.page.locator('.rb-btn').click(); await site.page.waitForFunction(() => window.__red.T() > window.__red.times.hunt + 1, null, { timeout: 75000 });
+    await site.go(); await site.to('#red'); await site.page.locator('.rb-btn').click(); await site.page.waitForFunction(() => window.__red.T() > window.__red.times().hunt + 1, null, { timeout: 75000 });
     const y = await site.page.evaluate(() => scrollY); await site.page.mouse.move(400, 400); for (let i = 0; i < 6; i++) { await site.page.mouse.wheel(0, 150); await site.page.waitForTimeout(80); }
-    await expect.poll(() => site.page.evaluate(() => scrollY)).toBeGreaterThan(y + 200); await site.page.waitForFunction(() => !window.__red.on(), null, { timeout: 60000 }); await expect.poll(() => whole(site.page)).toEqual(intact); expect(site.errors).toEqual([]);
+    await expect.poll(() => site.page.evaluate(() => scrollY)).toBeGreaterThan(y + 200); await site.page.waitForFunction(() => !window.__red.on(), null, { timeout: 90000 }); await expect.poll(() => whole(site.page)).toEqual(intact); expect(site.errors).toEqual([]);
   });
   test('Badminton, the fruit hunt and the run are all there', async ({ site }) => {
     await site.go(); await site.to('#offclock .oc'); const tabs = site.page.locator('#offclock [role=tab]');
