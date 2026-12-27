@@ -1,0 +1,656 @@
+{
+ "at": 1798362725505,
+ "passed": 75,
+ "total": 75,
+ "ms": 473076,
+ "site": "https://aravin4d.github.io/Aravind_Natarajan/preview/",
+ "run": "https://github.com/aravin4d/Aravind_Natarajan/actions/runs/52085281296",
+ "checks": [
+  {
+   "group": "The page",
+   "name": "Every section is there, in order",
+   "ok": true,
+   "devices": [
+    {
+     "name": "Laptop",
+     "ok": true,
+     "ms": 6845,
+     "tries": 1
+    },
+    {
+     "name": "iPhone",
+     "ok": true,
+     "ms": 4614,
+     "tries": 1
+    },
+    {
+     "name": "Android",
+     "ok": true,
+     "ms": 4587,
+     "tries": 1
+    }
+   ]
+  },
+  {
+   "group": "The page",
+   "name": "Opens and scrolls to the bottom without one script error",
+   "ok": true,
+   "devices": [
+    {
+     "name": "Laptop",
+     "ok": true,
+     "ms": 24296,
+     "tries": 1
+    },
+    {
+     "name": "iPhone",
+     "ok": true,
+     "ms": 10932,
+     "tries": 1
+    },
+    {
+     "name": "Android",
+     "ok": true,
+     "ms": 14931,
+     "tries": 1
+    }
+   ]
+  },
+  {
+   "group": "The page",
+   "name": "Nothing makes the page slide sideways",
+   "ok": true,
+   "devices": [
+    {
+     "name": "Laptop",
+     "ok": true,
+     "ms": 26115,
+     "tries": 1
+    },
+    {
+     "name": "iPhone",
+     "ok": true,
+     "ms": 11483,
+     "tries": 1
+    },
+    {
+     "name": "Android",
+     "ok": true,
+     "ms": 14648,
+     "tries": 1
+    }
+   ]
+  },
+  {
+   "group": "The page",
+   "name": "No text runs out of its box",
+   "ok": true,
+   "devices": [
+    {
+     "name": "Laptop",
+     "ok": true,
+     "ms": 23354,
+     "tries": 1
+    },
+    {
+     "name": "iPhone",
+     "ok": true,
+     "ms": 10930,
+     "tries": 1
+    },
+    {
+     "name": "Android",
+     "ok": true,
+     "ms": 13756,
+     "tries": 1
+    }
+   ]
+  },
+  {
+   "group": "The page",
+   "name": "Every picture and button says what it is to a screen reader",
+   "ok": true,
+   "devices": [
+    {
+     "name": "Laptop",
+     "ok": true,
+     "ms": 13942,
+     "tries": 1
+    },
+    {
+     "name": "iPhone",
+     "ok": true,
+     "ms": 3739,
+     "tries": 1
+    },
+    {
+     "name": "Android",
+     "ok": true,
+     "ms": 3000,
+     "tries": 1
+    }
+   ]
+  },
+  {
+   "group": "The page",
+   "name": "Every picture loads",
+   "ok": true,
+   "devices": [
+    {
+     "name": "Laptop",
+     "ok": true,
+     "ms": 29708,
+     "tries": 1
+    },
+    {
+     "name": "iPhone",
+     "ok": true,
+     "ms": 10371,
+     "tries": 1
+    },
+    {
+     "name": "Android",
+     "ok": true,
+     "ms": 15072,
+     "tries": 1
+    }
+   ]
+  },
+  {
+   "group": "The page",
+   "name": "Morning, dusk and night all switch",
+   "ok": true,
+   "devices": [
+    {
+     "name": "Laptop",
+     "ok": true,
+     "ms": 8645,
+     "tries": 1
+    },
+    {
+     "name": "iPhone",
+     "ok": true,
+     "ms": 11731,
+     "tries": 1
+    },
+    {
+     "name": "Android",
+     "ok": true,
+     "ms": 5799,
+     "tries": 1
+    }
+   ]
+  },
+  {
+   "group": "The page",
+   "name": "The 2-minute version opens and closes",
+   "ok": true,
+   "devices": [
+    {
+     "name": "Laptop",
+     "ok": true,
+     "ms": 10758,
+     "tries": 1
+    },
+    {
+     "name": "iPhone",
+     "ok": true,
+     "ms": 3578,
+     "tries": 1
+    },
+    {
+     "name": "Android",
+     "ok": true,
+     "ms": 2457,
+     "tries": 1
+    }
+   ]
+  },
+  {
+   "group": "Links and contact",
+   "name": "Every link on the page goes somewhere",
+   "ok": true,
+   "devices": [
+    {
+     "name": "Laptop",
+     "ok": true,
+     "ms": 4555,
+     "tries": 1
+    },
+    {
+     "name": "iPhone",
+     "ok": true,
+     "ms": 3999,
+     "tries": 1
+    },
+    {
+     "name": "Android",
+     "ok": true,
+     "ms": 3029,
+     "tries": 1
+    }
+   ]
+  },
+  {
+   "group": "Links and contact",
+   "name": "The résumé downloads and is a real PDF",
+   "ok": true,
+   "devices": [
+    {
+     "name": "Laptop",
+     "ok": true,
+     "ms": 5496,
+     "tries": 1
+    },
+    {
+     "name": "iPhone",
+     "ok": true,
+     "ms": 3848,
+     "tries": 1
+    },
+    {
+     "name": "Android",
+     "ok": true,
+     "ms": 2692,
+     "tries": 1
+    }
+   ]
+  },
+  {
+   "group": "Links and contact",
+   "name": "Email, phone and LinkedIn are right",
+   "ok": true,
+   "devices": [
+    {
+     "name": "Laptop",
+     "ok": true,
+     "ms": 5736,
+     "tries": 1
+    },
+    {
+     "name": "iPhone",
+     "ok": true,
+     "ms": 3654,
+     "tries": 1
+    },
+    {
+     "name": "Android",
+     "ok": true,
+     "ms": 2240,
+     "tries": 1
+    }
+   ]
+  },
+  {
+   "group": "The page",
+   "name": "The mountain appears",
+   "ok": true,
+   "devices": [
+    {
+     "name": "Laptop",
+     "ok": true,
+     "ms": 30609,
+     "tries": 1
+    }
+   ]
+  },
+  {
+   "group": "Links and contact",
+   "name": "Old links still land on this page",
+   "ok": true,
+   "devices": [
+    {
+     "name": "Laptop",
+     "ok": true,
+     "ms": 46761,
+     "tries": 1
+    },
+    {
+     "name": "iPhone",
+     "ok": true,
+     "ms": 17666,
+     "tries": 1
+    },
+    {
+     "name": "Android",
+     "ok": true,
+     "ms": 16717,
+     "tries": 1
+    }
+   ]
+  },
+  {
+   "group": "Case studies",
+   "name": "“tracking” opens, can be read, and closes",
+   "ok": true,
+   "devices": [
+    {
+     "name": "Laptop",
+     "ok": true,
+     "ms": 12494,
+     "tries": 1
+    },
+    {
+     "name": "iPhone",
+     "ok": true,
+     "ms": 6492,
+     "tries": 1
+    },
+    {
+     "name": "Android",
+     "ok": true,
+     "ms": 4667,
+     "tries": 1
+    }
+   ]
+  },
+  {
+   "group": "Case studies",
+   "name": "“sos” opens, can be read, and closes",
+   "ok": true,
+   "devices": [
+    {
+     "name": "Laptop",
+     "ok": true,
+     "ms": 8383,
+     "tries": 1
+    },
+    {
+     "name": "iPhone",
+     "ok": true,
+     "ms": 7002,
+     "tries": 1
+    },
+    {
+     "name": "Android",
+     "ok": true,
+     "ms": 4331,
+     "tries": 1
+    }
+   ]
+  },
+  {
+   "group": "Case studies",
+   "name": "“product” opens, can be read, and closes",
+   "ok": true,
+   "devices": [
+    {
+     "name": "Laptop",
+     "ok": true,
+     "ms": 9821,
+     "tries": 1
+    },
+    {
+     "name": "iPhone",
+     "ok": true,
+     "ms": 5714,
+     "tries": 1
+    },
+    {
+     "name": "Android",
+     "ok": true,
+     "ms": 5181,
+     "tries": 1
+    }
+   ]
+  },
+  {
+   "group": "Case studies",
+   "name": "“tools” opens, can be read, and closes",
+   "ok": true,
+   "devices": [
+    {
+     "name": "Laptop",
+     "ok": true,
+     "ms": 13622,
+     "tries": 1
+    },
+    {
+     "name": "iPhone",
+     "ok": true,
+     "ms": 6614,
+     "tries": 1
+    },
+    {
+     "name": "Android",
+     "ok": true,
+     "ms": 6279,
+     "tries": 1
+    }
+   ]
+  },
+  {
+   "group": "Case studies",
+   "name": "“assign” opens, can be read, and closes",
+   "ok": true,
+   "devices": [
+    {
+     "name": "Laptop",
+     "ok": true,
+     "ms": 12607,
+     "tries": 1
+    },
+    {
+     "name": "iPhone",
+     "ok": true,
+     "ms": 6725,
+     "tries": 1
+    },
+    {
+     "name": "Android",
+     "ok": true,
+     "ms": 3935,
+     "tries": 1
+    }
+   ]
+  },
+  {
+   "group": "Case studies",
+   "name": "“governance” opens, can be read, and closes",
+   "ok": true,
+   "devices": [
+    {
+     "name": "Laptop",
+     "ok": true,
+     "ms": 94732,
+     "tries": 1
+    },
+    {
+     "name": "iPhone",
+     "ok": true,
+     "ms": 5408,
+     "tries": 1
+    },
+    {
+     "name": "Android",
+     "ok": true,
+     "ms": 4532,
+     "tries": 1
+    }
+   ]
+  },
+  {
+   "group": "Case studies",
+   "name": "“meijer” opens, can be read, and closes",
+   "ok": true,
+   "devices": [
+    {
+     "name": "Laptop",
+     "ok": true,
+     "ms": 9601,
+     "tries": 1
+    },
+    {
+     "name": "iPhone",
+     "ok": true,
+     "ms": 6963,
+     "tries": 1
+    },
+    {
+     "name": "Android",
+     "ok": true,
+     "ms": 4251,
+     "tries": 1
+    }
+   ]
+  },
+  {
+   "group": "Case studies",
+   "name": "“flow” opens, can be read, and closes",
+   "ok": true,
+   "devices": [
+    {
+     "name": "Laptop",
+     "ok": true,
+     "ms": 14280,
+     "tries": 1
+    },
+    {
+     "name": "iPhone",
+     "ok": true,
+     "ms": 5755,
+     "tries": 1
+    },
+    {
+     "name": "Android",
+     "ok": true,
+     "ms": 4317,
+     "tries": 1
+    }
+   ]
+  },
+  {
+   "group": "Things to play with",
+   "name": "Before and after: the line moves",
+   "ok": true,
+   "devices": [
+    {
+     "name": "Laptop",
+     "ok": true,
+     "ms": 11756,
+     "tries": 1
+    },
+    {
+     "name": "iPhone",
+     "ok": true,
+     "ms": 11716,
+     "tries": 1
+    },
+    {
+     "name": "Android",
+     "ok": true,
+     "ms": 3901,
+     "tries": 1
+    }
+   ]
+  },
+  {
+   "group": "Things to play with",
+   "name": "The red button breaks the page and puts all of it back",
+   "ok": true,
+   "devices": [
+    {
+     "name": "Laptop",
+     "ok": true,
+     "ms": 40167,
+     "tries": 1
+    },
+    {
+     "name": "iPhone",
+     "ok": true,
+     "ms": 25668,
+     "tries": 1
+    },
+    {
+     "name": "Android",
+     "ok": true,
+     "ms": 22520,
+     "tries": 1
+    }
+   ]
+  },
+  {
+   "group": "Things to play with",
+   "name": "Badminton, the fruit hunt and the run are all there",
+   "ok": true,
+   "devices": [
+    {
+     "name": "Laptop",
+     "ok": true,
+     "ms": 8255,
+     "tries": 1
+    },
+    {
+     "name": "iPhone",
+     "ok": true,
+     "ms": 8503,
+     "tries": 1
+    },
+    {
+     "name": "Android",
+     "ok": true,
+     "ms": 6608,
+     "tries": 1
+    }
+   ]
+  },
+  {
+   "group": "Things to play with",
+   "name": "You can scroll out of the red button’s show at any time while it rebuilds",
+   "ok": true,
+   "devices": [
+    {
+     "name": "Laptop",
+     "ok": true,
+     "ms": 47812,
+     "tries": 1
+    }
+   ]
+  },
+  {
+   "group": "Things to play with",
+   "name": "Playing badminton doesn’t move the page",
+   "ok": true,
+   "devices": [
+    {
+     "name": "Laptop",
+     "ok": true,
+     "ms": 14193,
+     "tries": 1
+    }
+   ]
+  },
+  {
+   "group": "Things to play with",
+   "name": "The bug report form works (the test never sends one)",
+   "ok": true,
+   "devices": [
+    {
+     "name": "Laptop",
+     "ok": true,
+     "ms": 14440,
+     "tries": 1
+    },
+    {
+     "name": "iPhone",
+     "ok": true,
+     "ms": 9350,
+     "tries": 1
+    },
+    {
+     "name": "Android",
+     "ok": true,
+     "ms": 4098,
+     "tries": 1
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "at": 1798362725505,
+   "passed": 75,
+   "total": 75
+  }
+ ]
+}
