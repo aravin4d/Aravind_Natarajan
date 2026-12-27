@@ -52,9 +52,12 @@ test.describe('The page', () => {
     });
     expect(out).toEqual([]);
   });
-  test('Every picture loads', async ({ site }) => {
-    await site.go(); await site.walk();
-    await expect.poll(() => site.page.$$eval('main img', L => L.filter(i => i.offsetWidth && (!i.complete || !i.naturalWidth)).map(i => i.currentSrc || i.src))).toEqual([]);
+  test('Every picture loads', async ({ site }) => {   // stops at each picture, the way a person would
+    await site.go(); await site.walk(); const bad = await site.page.evaluate(async () => {
+      const out = [], ready = i => i.complete && i.naturalWidth > 0;
+      for (const i of document.querySelectorAll('main img')) { if (!i.offsetWidth) continue; i.scrollIntoView({ block: 'center' }); for (let n = 0; n < 40 && !ready(i); n++) await new Promise(r => setTimeout(r, 150)); if (!ready(i)) out.push(i.currentSrc || i.src); }
+      return out; });
+    expect(bad).toEqual([]);
   });
   test('Every picture and button says what it is to a screen reader', async ({ site }) => {
     await site.go();
