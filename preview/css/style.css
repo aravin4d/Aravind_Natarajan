@@ -1146,7 +1146,7 @@ html[data-time="night"] .lt-cap .lc-night, html[data-time="morning"] .lt-cap .lc
 .loop b{ display:block; font:600 15px/1.35 var(--sans); color:var(--ink); }
 .loop span{ display:block; margin-top:3px; font:400 14.5px/1.55 var(--sans); color:var(--muted); }
 .hire-note{ margin:4px 0 0; color:var(--muted); }
-.hs{ list-style:none; margin:12px 0 0; padding:0; }
+.hs{ white-space:normal; list-style:none; margin:12px 0 0; padding:0; }
 .hs li{ padding:11px 0; border-top:1px solid var(--line); }
 .hs-t{ display:flex; justify-content:space-between; gap:12px; font:600 14.5px/1.35 var(--sans); color:var(--ink); }
 .hs-t em{ font:500 13px var(--mono); font-style:normal; color:var(--accent); }

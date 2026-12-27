@@ -104,7 +104,7 @@
       add(!bad.length, 'new-tab links use rel="noopener"', (bl.length - bad.length) + '/' + bl.length);
       var bt = $$('button').filter(function(b){ return !b.closest('.qa-term'); }), un = bt.filter(function(b){ return !((b.textContent || '').trim() || b.getAttribute('aria-label') || b.getAttribute('title') || b.getAttribute('aria-labelledby')); });
       add(!un.length, 'every button has a name', (bt.length - un.length) + '/' + bt.length);
-      var im = $$('img'), na = im.filter(function(i){ return !i.hasAttribute('alt'); }); add(!na.length, 'images have alt text', im.length ? (im.length - na.length) + '/' + im.length : 'no <img> tags: it’s all SVG and code');
+      var im = $$('img'), na = im.filter(function(i){ return !i.hasAttribute('alt'); }); add(!na.length, 'images have alt text', im.length ? (im.length - na.length) + '/' + im.length : 'no <img alt=""> tags: it’s all SVG and code');
       var sv = $$('main svg, header svg'), ex = sv.filter(function(s){ return !s.closest('[aria-hidden="true"]') && s.getAttribute('role') !== 'img' && !s.getAttribute('aria-label') && !s.closest('[aria-label]'); });
       add(!ex.length, 'decorative SVGs are hidden from screen readers', ex.length ? ex.length + ' exposed' : sv.length + '/' + sv.length);
       var ln = $$('.alt a[href^="#"], .trail-sheet a[href^="#"]'), dead = ln.filter(function(a){ return !document.getElementById(a.getAttribute('href').slice(1)); });
