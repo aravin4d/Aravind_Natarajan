@@ -33,11 +33,6 @@ jobs:
         working-directory: ${{ steps.at.outputs.dir }}/tests
         env: { SITE: '${{ steps.at.outputs.site }}', LOOK: '1' }
         run: npx playwright test --project=iPhone --project=Android --retries=0
-      - name: Keep the pictures on a branch for a moment
-        if: github.event_name == 'workflow_dispatch'
-        continue-on-error: true
-        run: |
-          mkdir -p /tmp/pp && cp -r ${{ steps.at.outputs.dir }}/.checks/look/. /tmp/pp && cd /tmp/pp && git init -q -b test-pictures && git add . && git -c user.name=checks -c user.email=checks@users.noreply.github.com commit -qm "Pictures" && git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" test-pictures
       - name: Write the result down, good or bad
         run: |
           git config user.name "Nightly checks"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
