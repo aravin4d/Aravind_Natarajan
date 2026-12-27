@@ -1,0 +1,38 @@
+# Opens the portfolio every night, checks that everything works, and writes the result where the page can show it.
+name: Nightly checks
+on:
+  schedule: [{ cron: '37 20 * * *' }]   # 2:07 am in India
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: nightly
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Find the page to check (the live one, or the preview while that is all there is)
+        id: at
+        run: |
+          B=https://aravin4d.github.io/Aravind_Natarajan/
+          if [ -f status/bugs.json ]; then D=.; else D=preview; B=${B}preview/; fi
+          echo "dir=$D" >> "$GITHUB_OUTPUT"; echo "site=$B" >> "$GITHUB_OUTPUT"
+      - run: npm install --no-audit --no-fund && npx playwright install --with-deps chromium webkit
+        working-directory: ${{ steps.at.outputs.dir }}/tests
+      - name: Run every check
+        id: run
+        continue-on-error: true
+        working-directory: ${{ steps.at.outputs.dir }}/tests
+        env: { SITE: '${{ steps.at.outputs.site }}', STATUS_FILE: '${{ github.workspace }}/${{ steps.at.outputs.dir }}/status/latest.json' }
+        run: npx playwright test
+      - name: Write the result down, good or bad
+        run: |
+          git config user.name "Nightly checks"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ${{ steps.at.outputs.dir }}/status/latest.json && git commit -m "Nightly checks: $(node -p "const j=require('./${{ steps.at.outputs.dir }}/status/latest.json');j.passed+' of '+j.total+' passed'")" && git pull --rebase && git push
+      - uses: actions/upload-artifact@v4
+        if: steps.run.outcome == 'failure'
+        with: { name: what-failed, path: '${{ steps.at.outputs.dir }}/.checks', include-hidden-files: true, if-no-files-found: ignore }
+      - if: steps.run.outcome == 'failure'
+        run: exit 1   # so GitHub emails me
