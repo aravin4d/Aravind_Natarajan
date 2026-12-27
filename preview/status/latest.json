@@ -1,10 +1,10 @@
 {
- "at": 1798357621271,
- "passed": 97,
+ "at": 1798358706868,
+ "passed": 98,
  "total": 98,
- "ms": 894882,
+ "ms": 869413,
  "site": "https://aravin4d.github.io/Aravind_Natarajan/preview/",
- "run": "https://github.com/aravin4d/Aravind_Natarajan/actions/runs/52075450897",
+ "run": "https://github.com/aravin4d/Aravind_Natarajan/actions/runs/52077354942",
  "checks": [
   {
    "group": "The page",
@@ -14,19 +14,19 @@
     {
      "name": "Laptop",
      "ok": true,
-     "ms": 12385,
+     "ms": 11860,
      "tries": 1
     },
     {
      "name": "iPhone",
      "ok": true,
-     "ms": 12013,
+     "ms": 7193,
      "tries": 1
     },
     {
      "name": "Android",
      "ok": true,
-     "ms": 8028,
+     "ms": 14234,
      "tries": 1
     }
    ]
@@ -39,19 +39,19 @@
     {
      "name": "Laptop",
      "ok": true,
-     "ms": 32137,
+     "ms": 29309,
      "tries": 1
     },
     {
      "name": "iPhone",
      "ok": true,
-     "ms": 17192,
+     "ms": 16700,
      "tries": 1
     },
     {
      "name": "Android",
      "ok": true,
-     "ms": 16488,
+     "ms": 15403,
      "tries": 1
     }
    ]
@@ -64,19 +64,19 @@
     {
      "name": "Laptop",
      "ok": true,
-     "ms": 36042,
+     "ms": 27543,
      "tries": 1
     },
     {
      "name": "iPhone",
      "ok": true,
-     "ms": 16768,
+     "ms": 13068,
      "tries": 1
     },
     {
      "name": "Android",
      "ok": true,
-     "ms": 17585,
+     "ms": 16982,
      "tries": 1
     }
    ]
@@ -89,19 +89,19 @@
     {
      "name": "Laptop",
      "ok": true,
-     "ms": 26167,
+     "ms": 25865,
      "tries": 1
     },
     {
      "name": "iPhone",
      "ok": true,
-     "ms": 13707,
+     "ms": 15806,
      "tries": 1
     },
     {
      "name": "Android",
      "ok": true,
-     "ms": 22983,
+     "ms": 16657,
      "tries": 1
     }
    ]
@@ -109,24 +109,24 @@
   {
    "group": "The page",
    "name": "Every picture loads",
-   "ok": false,
+   "ok": true,
    "devices": [
     {
      "name": "Laptop",
      "ok": true,
-     "ms": 30939,
+     "ms": 39451,
      "tries": 1
     },
     {
      "name": "iPhone",
-     "ok": false,
-     "ms": 25403,
-     "tries": 2
+     "ok": true,
+     "ms": 13898,
+     "tries": 1
     },
     {
      "name": "Android",
      "ok": true,
-     "ms": 22125,
+     "ms": 18583,
      "tries": 1
     }
    ]
@@ -139,19 +139,19 @@
     {
      "name": "Laptop",
      "ok": true,
-     "ms": 29535,
+     "ms": 31782,
      "tries": 1
     },
     {
      "name": "iPhone",
      "ok": true,
-     "ms": 6503,
+     "ms": 7352,
      "tries": 1
     },
     {
      "name": "Android",
      "ok": true,
-     "ms": 8426,
+     "ms": 13333,
      "tries": 1
     }
    ]
@@ -164,19 +164,19 @@
     {
      "name": "Laptop",
      "ok": true,
-     "ms": 6811,
+     "ms": 8763,
      "tries": 1
     },
     {
      "name": "iPhone",
      "ok": true,
-     "ms": 6380,
+     "ms": 6005,
      "tries": 1
     },
     {
      "name": "Android",
      "ok": true,
-     "ms": 9447,
+     "ms": 7335,
      "tries": 1
     }
    ]
@@ -189,19 +189,19 @@
     {
      "name": "Laptop",
      "ok": true,
-     "ms": 27847,
+     "ms": 27704,
      "tries": 1
     },
     {
      "name": "iPhone",
      "ok": true,
-     "ms": 18643,
+     "ms": 19642,
      "tries": 1
     },
     {
      "name": "Android",
      "ok": true,
-     "ms": 8430,
+     "ms": 11425,
      "tries": 1
     }
    ]
@@ -214,32 +214,19 @@
     {
      "name": "Laptop",
      "ok": true,
-     "ms": 20621,
+     "ms": 18673,
      "tries": 1
     },
     {
      "name": "iPhone",
      "ok": true,
-     "ms": 7355,
+     "ms": 7278,
      "tries": 1
     },
     {
      "name": "Android",
      "ok": true,
-     "ms": 7007,
-     "tries": 1
-    }
-   ]
-  },
-  {
-   "group": "The page",
-   "name": "The mountain appears",
-   "ok": true,
-   "devices": [
-    {
-     "name": "Laptop",
-     "ok": true,
-     "ms": 37349,
+     "ms": 9706,
      "tries": 1
     }
    ]
@@ -252,44 +239,32 @@
     {
      "name": "Laptop",
      "ok": true,
-     "ms": 13581,
+     "ms": 7879,
      "tries": 1
     },
     {
      "name": "iPhone",
      "ok": true,
-     "ms": 6872,
+     "ms": 7110,
      "tries": 1
     },
     {
      "name": "Android",
      "ok": true,
-     "ms": 5952,
+     "ms": 6265,
      "tries": 1
     }
    ]
   },
   {
-   "group": "Links and contact",
-   "name": "Old links still land on this page",
+   "group": "The page",
+   "name": "The mountain appears",
    "ok": true,
    "devices": [
     {
      "name": "Laptop",
      "ok": true,
-     "ms": 86725,
-     "tries": 1
-    },
-    {
-     "name": "iPhone",
-     "ok": true,
-     "ms": 29505,
-     "tries": 1
-    },
-    {
-     "name": "Android",
-     "ok": true,
-     "ms": 31167,
+     "ms": 39352,
      "tries": 1
     }
    ]
@@ -302,19 +277,19 @@
     {
      "name": "Laptop",
      "ok": true,
-     "ms": 14667,
-     "tries": 2
+     "ms": 10857,
+     "tries": 1
     },
     {
      "name": "iPhone",
      "ok": true,
-     "ms": 7106,
+     "ms": 6915,
      "tries": 1
     },
     {
      "name": "Android",
      "ok": true,
-     "ms": 5864,
+     "ms": 5448,
      "tries": 1
     }
    ]
@@ -327,19 +302,19 @@
     {
      "name": "Laptop",
      "ok": true,
-     "ms": 24509,
+     "ms": 14590,
      "tries": 1
     },
     {
      "name": "iPhone",
      "ok": true,
-     "ms": 10589,
+     "ms": 8888,
      "tries": 1
     },
     {
      "name": "Android",
      "ok": true,
-     "ms": 8572,
+     "ms": 9223,
      "tries": 1
     }
    ]
@@ -352,19 +327,19 @@
     {
      "name": "Laptop",
      "ok": true,
-     "ms": 17647,
+     "ms": 24292,
      "tries": 1
     },
     {
      "name": "iPhone",
      "ok": true,
-     "ms": 10367,
+     "ms": 9861,
      "tries": 1
     },
     {
      "name": "Android",
      "ok": true,
-     "ms": 8464,
+     "ms": 8427,
      "tries": 1
     }
    ]
@@ -377,19 +352,44 @@
     {
      "name": "Laptop",
      "ok": true,
-     "ms": 17714,
+     "ms": 28004,
      "tries": 1
     },
     {
      "name": "iPhone",
      "ok": true,
-     "ms": 10919,
+     "ms": 11139,
      "tries": 1
     },
     {
      "name": "Android",
      "ok": true,
-     "ms": 8459,
+     "ms": 11293,
+     "tries": 1
+    }
+   ]
+  },
+  {
+   "group": "Links and contact",
+   "name": "Old links still land on this page",
+   "ok": true,
+   "devices": [
+    {
+     "name": "Laptop",
+     "ok": true,
+     "ms": 82666,
+     "tries": 2
+    },
+    {
+     "name": "iPhone",
+     "ok": true,
+     "ms": 29317,
+     "tries": 1
+    },
+    {
+     "name": "Android",
+     "ok": true,
+     "ms": 17893,
      "tries": 1
     }
    ]
@@ -402,19 +402,19 @@
     {
      "name": "Laptop",
      "ok": true,
-     "ms": 22356,
+     "ms": 27656,
      "tries": 1
     },
     {
      "name": "iPhone",
      "ok": true,
-     "ms": 10311,
+     "ms": 10548,
      "tries": 1
     },
     {
      "name": "Android",
      "ok": true,
-     "ms": 9025,
+     "ms": 6933,
      "tries": 1
     }
    ]
@@ -427,19 +427,19 @@
     {
      "name": "Laptop",
      "ok": true,
-     "ms": 23176,
+     "ms": 22962,
      "tries": 1
     },
     {
      "name": "iPhone",
      "ok": true,
-     "ms": 10189,
+     "ms": 10741,
      "tries": 1
     },
     {
      "name": "Android",
      "ok": true,
-     "ms": 14151,
+     "ms": 9059,
      "tries": 1
     }
    ]
@@ -452,19 +452,19 @@
     {
      "name": "Laptop",
      "ok": true,
-     "ms": 26145,
+     "ms": 25093,
      "tries": 1
     },
     {
      "name": "iPhone",
      "ok": true,
-     "ms": 10210,
+     "ms": 10625,
      "tries": 1
     },
     {
      "name": "Android",
      "ok": true,
-     "ms": 8479,
+     "ms": 7699,
      "tries": 1
     }
    ]
@@ -477,19 +477,19 @@
     {
      "name": "Laptop",
      "ok": true,
-     "ms": 27138,
+     "ms": 13623,
      "tries": 1
     },
     {
      "name": "iPhone",
      "ok": true,
-     "ms": 10998,
+     "ms": 10302,
      "tries": 1
     },
     {
      "name": "Android",
      "ok": true,
-     "ms": 8262,
+     "ms": 8770,
      "tries": 1
     }
    ]
@@ -502,19 +502,19 @@
     {
      "name": "Laptop",
      "ok": true,
-     "ms": 24908,
+     "ms": 24935,
      "tries": 1
     },
     {
      "name": "iPhone",
      "ok": true,
-     "ms": 10933,
+     "ms": 9503,
      "tries": 1
     },
     {
      "name": "Android",
      "ok": true,
-     "ms": 8008,
+     "ms": 8128,
      "tries": 1
     }
    ]
@@ -527,19 +527,19 @@
     {
      "name": "Laptop",
      "ok": true,
-     "ms": 26158,
+     "ms": 22758,
      "tries": 1
     },
     {
      "name": "iPhone",
      "ok": true,
-     "ms": 14820,
+     "ms": 16027,
      "tries": 1
     },
     {
      "name": "Android",
      "ok": true,
-     "ms": 7092,
+     "ms": 7290,
      "tries": 1
     }
    ]
@@ -552,19 +552,19 @@
     {
      "name": "Laptop",
      "ok": true,
-     "ms": 25634,
+     "ms": 22489,
      "tries": 1
     },
     {
      "name": "iPhone",
      "ok": true,
-     "ms": 13769,
+     "ms": 14021,
      "tries": 1
     },
     {
      "name": "Android",
      "ok": true,
-     "ms": 7148,
+     "ms": 8181,
      "tries": 1
     }
    ]
@@ -577,113 +577,13 @@
     {
      "name": "Laptop",
      "ok": true,
-     "ms": 11611,
+     "ms": 12021,
      "tries": 1
     },
     {
      "name": "iPhone",
      "ok": true,
-     "ms": 12930,
-     "tries": 1
-    },
-    {
-     "name": "Android",
-     "ok": true,
-     "ms": 7614,
-     "tries": 1
-    }
-   ]
-  },
-  {
-   "group": "Things to play with",
-   "name": "Friday, 5 pm: “sos” can be played to the end",
-   "ok": true,
-   "devices": [
-    {
-     "name": "Laptop",
-     "ok": true,
-     "ms": 10434,
-     "tries": 1
-    },
-    {
-     "name": "iPhone",
-     "ok": true,
-     "ms": 11461,
-     "tries": 1
-    },
-    {
-     "name": "Android",
-     "ok": true,
-     "ms": 6692,
-     "tries": 1
-    }
-   ]
-  },
-  {
-   "group": "Things to play with",
-   "name": "Friday, 5 pm: “clock” can be played to the end",
-   "ok": true,
-   "devices": [
-    {
-     "name": "Laptop",
-     "ok": true,
-     "ms": 10785,
-     "tries": 1
-    },
-    {
-     "name": "iPhone",
-     "ok": true,
-     "ms": 11978,
-     "tries": 1
-    },
-    {
-     "name": "Android",
-     "ok": true,
-     "ms": 6228,
-     "tries": 1
-    }
-   ]
-  },
-  {
-   "group": "Things to play with",
-   "name": "Friday, 5 pm: “two” can be played to the end",
-   "ok": true,
-   "devices": [
-    {
-     "name": "Laptop",
-     "ok": true,
-     "ms": 10813,
-     "tries": 1
-    },
-    {
-     "name": "iPhone",
-     "ok": true,
-     "ms": 11675,
-     "tries": 1
-    },
-    {
-     "name": "Android",
-     "ok": true,
-     "ms": 6618,
-     "tries": 1
-    }
-   ]
-  },
-  {
-   "group": "Things to play with",
-   "name": "Friday, 5 pm: “well” can be played to the end",
-   "ok": true,
-   "devices": [
-    {
-     "name": "Laptop",
-     "ok": true,
-     "ms": 10099,
-     "tries": 1
-    },
-    {
-     "name": "iPhone",
-     "ok": true,
-     "ms": 12449,
+     "ms": 13788,
      "tries": 1
     },
     {
@@ -696,25 +596,125 @@
   },
   {
    "group": "Things to play with",
+   "name": "Friday, 5 pm: “sos” can be played to the end",
+   "ok": true,
+   "devices": [
+    {
+     "name": "Laptop",
+     "ok": true,
+     "ms": 10336,
+     "tries": 1
+    },
+    {
+     "name": "iPhone",
+     "ok": true,
+     "ms": 13668,
+     "tries": 1
+    },
+    {
+     "name": "Android",
+     "ok": true,
+     "ms": 6710,
+     "tries": 1
+    }
+   ]
+  },
+  {
+   "group": "Things to play with",
+   "name": "Friday, 5 pm: “clock” can be played to the end",
+   "ok": true,
+   "devices": [
+    {
+     "name": "Laptop",
+     "ok": true,
+     "ms": 10481,
+     "tries": 1
+    },
+    {
+     "name": "iPhone",
+     "ok": true,
+     "ms": 12898,
+     "tries": 1
+    },
+    {
+     "name": "Android",
+     "ok": true,
+     "ms": 5570,
+     "tries": 1
+    }
+   ]
+  },
+  {
+   "group": "Things to play with",
+   "name": "Friday, 5 pm: “two” can be played to the end",
+   "ok": true,
+   "devices": [
+    {
+     "name": "Laptop",
+     "ok": true,
+     "ms": 11306,
+     "tries": 1
+    },
+    {
+     "name": "iPhone",
+     "ok": true,
+     "ms": 13500,
+     "tries": 1
+    },
+    {
+     "name": "Android",
+     "ok": true,
+     "ms": 6306,
+     "tries": 1
+    }
+   ]
+  },
+  {
+   "group": "Things to play with",
+   "name": "Friday, 5 pm: “well” can be played to the end",
+   "ok": true,
+   "devices": [
+    {
+     "name": "Laptop",
+     "ok": true,
+     "ms": 10960,
+     "tries": 1
+    },
+    {
+     "name": "iPhone",
+     "ok": true,
+     "ms": 11067,
+     "tries": 1
+    },
+    {
+     "name": "Android",
+     "ok": true,
+     "ms": 7782,
+     "tries": 1
+    }
+   ]
+  },
+  {
+   "group": "Things to play with",
    "name": "Friday, 5 pm: “calls” can be played to the end",
    "ok": true,
    "devices": [
     {
      "name": "Laptop",
      "ok": true,
-     "ms": 9339,
+     "ms": 11597,
      "tries": 1
     },
     {
      "name": "iPhone",
      "ok": true,
-     "ms": 12988,
+     "ms": 13008,
      "tries": 1
     },
     {
      "name": "Android",
      "ok": true,
-     "ms": 5582,
+     "ms": 5826,
      "tries": 1
     }
    ]
@@ -727,19 +727,19 @@
     {
      "name": "Laptop",
      "ok": true,
-     "ms": 9445,
+     "ms": 10400,
      "tries": 1
     },
     {
      "name": "iPhone",
      "ok": true,
-     "ms": 11905,
+     "ms": 12810,
      "tries": 1
     },
     {
      "name": "Android",
      "ok": true,
-     "ms": 6051,
+     "ms": 8193,
      "tries": 1
     }
    ]
@@ -752,19 +752,19 @@
     {
      "name": "Laptop",
      "ok": true,
-     "ms": 14051,
+     "ms": 13107,
      "tries": 1
     },
     {
      "name": "iPhone",
      "ok": true,
-     "ms": 13938,
+     "ms": 12414,
      "tries": 1
     },
     {
      "name": "Android",
      "ok": true,
-     "ms": 12419,
+     "ms": 11567,
      "tries": 1
     }
    ]
@@ -777,32 +777,7 @@
     {
      "name": "Laptop",
      "ok": true,
-     "ms": 21079,
-     "tries": 1
-    }
-   ]
-  },
-  {
-   "group": "Things to play with",
-   "name": "The bug report form works (the test never sends one)",
-   "ok": true,
-   "devices": [
-    {
-     "name": "Laptop",
-     "ok": true,
-     "ms": 26677,
-     "tries": 1
-    },
-    {
-     "name": "iPhone",
-     "ok": true,
-     "ms": 14666,
-     "tries": 1
-    },
-    {
-     "name": "Android",
-     "ok": true,
-     "ms": 12450,
+     "ms": 28741,
      "tries": 1
     }
    ]
@@ -815,19 +790,44 @@
     {
      "name": "Laptop",
      "ok": true,
-     "ms": 78252,
+     "ms": 75830,
      "tries": 1
     },
     {
      "name": "iPhone",
      "ok": true,
-     "ms": 33793,
+     "ms": 36877,
+     "tries": 2
+    },
+    {
+     "name": "Android",
+     "ok": true,
+     "ms": 36156,
+     "tries": 1
+    }
+   ]
+  },
+  {
+   "group": "Things to play with",
+   "name": "The bug report form works (the test never sends one)",
+   "ok": true,
+   "devices": [
+    {
+     "name": "Laptop",
+     "ok": true,
+     "ms": 28973,
+     "tries": 1
+    },
+    {
+     "name": "iPhone",
+     "ok": true,
+     "ms": 14696,
      "tries": 1
     },
     {
      "name": "Android",
      "ok": true,
-     "ms": 36249,
+     "ms": 15427,
      "tries": 1
     }
    ]
@@ -837,6 +837,11 @@
   {
    "at": 1798357621271,
    "passed": 97,
+   "total": 98
+  },
+  {
+   "at": 1798358706868,
+   "passed": 98,
    "total": 98
   }
  ]
