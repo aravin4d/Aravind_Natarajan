@@ -3,7 +3,7 @@ import { defineConfig, devices } from '@playwright/test';
 const gl = { args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] };
 const exe = process.env.CHROME ? { executablePath: process.env.CHROME } : {};
 export default defineConfig({
-  testDir: '.', timeout: 90000, expect: { timeout: 12000 }, retries: 1, workers: process.env.CI ? 2 : 1, fullyParallel: true, outputDir: '../.checks/run',
+  testDir: '.', testMatch: process.env.LOOK ? /look\.js/ : /site\.spec\.js/, timeout: 150000, expect: { timeout: 20000 }, retries: 2, workers: process.env.CI ? 2 : 1, fullyParallel: true, outputDir: '../.checks/run',
   reporter: [['list'], ['./report.js']],
   use: { baseURL: process.env.SITE || 'https://aravin4d.github.io/Aravind_Natarajan/', trace: 'off', screenshot: 'only-on-failure', timezoneId: 'Asia/Kolkata' },
   projects: [

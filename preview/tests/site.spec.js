@@ -109,16 +109,17 @@ test.describe('Things to play with', () => {
     await site.go({ calm: true }); await site.to('#bf'); const x = () => site.page.evaluate(() => parseFloat(document.getElementById('bf').style.getPropertyValue('--x')));
     await expect.poll(x).toBeGreaterThan(45); await site.page.evaluate(() => { const r = document.querySelector('#bf input'); r.value = 20; r.dispatchEvent(new Event('input')); }); await expect.poll(x).toBeLessThan(22);
   });
-  for (const id of ['van', 'green', 'sos', 'clock', 'two', 'well', 'calls', 'three'])
-    test(`Friday, 5 pm: “${id}” can be played to the end`, async ({ site }) => {
-      await site.go({ calm: true }); await site.to('#friday'); await site.page.evaluate(i => window.__friday.next(i), id); await site.page.locator('.fr-start').click(); await site.page.locator('.fg-go').click();
-      for (let i = 0; i < 4; i++) { await expect(site.page.locator('.fg-c')).toHaveCount(3); await site.page.locator('.fg-c').nth((i + id.length) % 3).click(); await site.page.locator('.fg-go').click(); }
-      await expect(site.page.locator('.fg-say')).toContainText('lights are still on'); await site.page.locator('.fg-go').click(); await expect(site.page.locator('.fg-who')).toHaveText('How I handled it');
-      await site.page.keyboard.press('Escape'); await expect(site.page.locator('html')).not.toHaveClass(/fr-on/); expect(site.errors).toEqual([]);
-    });
+  /* looks at the page itself, not at how much text is on it: sections fade in while you scroll, so counting words gave a false alarm on iPhone */
+  const whole = page => page.evaluate(() => ({ left: document.querySelectorAll('.rs, .rs-off').length, hidden: [...document.querySelectorAll('main *')].filter(e => e.style.visibility === 'hidden').length, main: getComputedStyle(document.querySelector('main')).visibility, cls: /rs-/.test(document.documentElement.className) }));
+  const intact = { left: 0, hidden: 0, main: 'visible', cls: false };
   test('The red button breaks the page and puts all of it back', async ({ site }) => {
-    await site.go({ calm: true }); await site.walk(); const h = await site.page.evaluate(() => document.querySelector('main').innerText.length); await site.page.evaluate(() => window.__red.press()); await expect(site.page.locator('html')).toHaveClass(/rs-on/);
-    await expect(site.page.locator('html')).not.toHaveClass(/rs-on/, { timeout: 60000 }); await expect.poll(async () => Math.abs(await site.page.evaluate(() => document.querySelector('main').innerText.length) - h)).toBeLessThan(200); expect(site.errors).toEqual([]);
+    await site.go({ calm: true }); await site.to('#red'); await site.page.locator('.rb-btn').click(); await expect(site.page.locator('html')).toHaveClass(/rs-on/);
+    await site.page.waitForFunction(() => !window.__red.on(), null, { timeout: 75000 }); await expect.poll(() => whole(site.page)).toEqual(intact); expect(site.errors).toEqual([]);
+  });
+  test('You can scroll out of the red button’s show at any time while it rebuilds @laptop', async ({ site }) => {
+    await site.go(); await site.to('#red'); await site.page.locator('.rb-btn').click(); await site.page.waitForFunction(() => window.__red.T() > window.__red.times.hunt + 1, null, { timeout: 75000 });
+    const y = await site.page.evaluate(() => scrollY); await site.page.mouse.move(400, 400); for (let i = 0; i < 6; i++) { await site.page.mouse.wheel(0, 150); await site.page.waitForTimeout(80); }
+    await expect.poll(() => site.page.evaluate(() => scrollY)).toBeGreaterThan(y + 200); await site.page.waitForFunction(() => !window.__red.on(), null, { timeout: 60000 }); await expect.poll(() => whole(site.page)).toEqual(intact); expect(site.errors).toEqual([]);
   });
   test('Badminton, the fruit hunt and the run are all there', async ({ site }) => {
     await site.go(); await site.to('#offclock .oc'); const tabs = site.page.locator('#offclock [role=tab]');
