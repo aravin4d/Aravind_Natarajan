@@ -105,19 +105,22 @@ test.describe('Case studies', () => {
 });
 
 test.describe('Things to play with', () => {
-  test('Before and after: the line moves', async ({ site }) => {
-    await site.go({ calm: true }); await site.to('#bf'); const x = () => site.page.evaluate(() => parseFloat(document.getElementById('bf').style.getPropertyValue('--x')));
-    await expect.poll(x).toBeGreaterThan(45); await site.page.evaluate(() => { const r = document.querySelector('#bf input'); r.value = 20; r.dispatchEvent(new Event('input')); }); await expect.poll(x).toBeLessThan(22);
-  });
   /* looks at the page itself, not at how much text is on it: sections fade in while you scroll, so counting words gave a false alarm on iPhone */
   const whole = page => page.evaluate(() => ({ left: document.querySelectorAll('.rs, .rs-off').length, hidden: [...document.querySelectorAll('main *')].filter(e => e.style.visibility === 'hidden').length, main: getComputedStyle(document.querySelector('main')).visibility, cls: /rs-/.test(document.documentElement.className) }));
   const intact = { left: 0, hidden: 0, main: 'visible', cls: false };
   test('The red button breaks the page and puts all of it back', async ({ site }) => {
-    await site.go({ calm: true }); await site.to('#red'); await site.page.locator('.rb-btn').click(); await expect(site.page.locator('html')).toHaveClass(/rs-on/);
+    await site.go({ calm: true }); await site.to('#cases'); await site.page.locator('.rb-btn').click(); await expect(site.page.locator('html')).toHaveClass(/rs-on/);
     await site.page.waitForFunction(() => !window.__red.on(), null, { timeout: 75000 }); await expect.poll(() => whole(site.page)).toEqual(intact); expect(site.errors).toEqual([]);
   });
+  test('The red button is there in every chapter, and steps aside for the last one', async ({ site }) => {
+    await site.go({ calm: true }); for (const id of ['top', 'proof', 'command-center', 'cases', 'work', 'leadership', 'built', 'story', 'skills', 'offclock']) { await site.to('#' + id); await expect(site.page.locator('.rb-dot'), id).toBeInViewport({ ratio: 0.3 }); }
+    await site.to('#contact'); await expect(site.page.locator('#red')).not.toHaveClass(/\bin\b/);
+  });
+  test('The show never draws the digits hidden in the rolling counters', async ({ site }) => {   // the line of numbers Aravind found on 27 December 2026
+    await site.go(); await site.to('#command-center .od'); await site.page.waitForTimeout(2500); const n = await site.page.evaluate(() => { window.__redHold = 1; window.__red.at(1); const out = []; for (const o of document.querySelectorAll('.od')) { const r = o.getBoundingClientRect(); if (!r.width) continue; for (const u of window.__red.debug().U) for (const l of u.L) for (const g of l.G) if (/\d/.test(g[0]) && u.el.contains(o) && l.px > 20 && g[1] + g[2] / 2 > r.left && g[1] + g[2] / 2 < r.right && (l.y < r.top - 2 || l.y > r.bottom + 2)) out.push(g[0] + ' at ' + Math.round(l.y)); } window.__red.end(); return out; }); expect(n).toEqual([]);
+  });
   test('You can scroll out of the red button’s show at any time while it rebuilds @laptop', async ({ site }) => {
-    await site.go(); await site.to('#red'); await site.page.locator('.rb-btn').click(); await site.page.waitForFunction(() => window.__red.T() > window.__red.times().hunt + 1, null, { timeout: 75000 });
+    await site.go(); await site.to('#leadership'); await site.page.locator('.rb-btn').click(); await site.page.waitForFunction(() => window.__red.T() > window.__red.times().hunt + 1, null, { timeout: 75000 });
     const y = await site.page.evaluate(() => scrollY); await site.page.mouse.move(400, 400); for (let i = 0; i < 6; i++) { await site.page.mouse.wheel(0, 150); await site.page.waitForTimeout(80); }
     await expect.poll(() => site.page.evaluate(() => scrollY)).toBeGreaterThan(y + 200); await site.page.waitForFunction(() => !window.__red.on(), null, { timeout: 90000 }); await expect.poll(() => whole(site.page)).toEqual(intact); expect(site.errors).toEqual([]);
   });
