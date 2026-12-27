@@ -1,4 +1,4 @@
-/* 27 Dec 2026: before and after, live weather, the nightly checks, and Break my site.
+/* 27 Dec 2026: live weather on the night mountain, the nightly checks, and Break my site.
    Each part stands alone: if one of them fails, the others and the page carry on. */
 (function(){
   'use strict';
@@ -10,32 +10,13 @@
   function world(k){ var W = window.__world; return W && W[k] && root.classList.contains('has-3d') ? W : null; }
   function part(f){ try { f(); } catch (e){ if (window.console) console.warn('extra part off:', e); } }
 
-  /* ---------- before and after: the line belongs to the reader; the mountain on its left is the one before ---------- */
+  /* ---------- the night mountain follows the weather on Doddabetta right now. Nothing is written about it on the page ---------- */
   part(function(){
-    var box = document.getElementById('bf'); if (!box) return; var rg = $('input', box), x = 0, want = 0.5, k = 0, on = false, raf = 0, touched = false, t0 = 0, drag = false;
-    var LOOK = { night: [[0.74, 0.86, 1], [0.018, 0.034, 0.075]], morning: [[0.10, 0.14, 0.22], [0.78, 0.80, 0.83]], dusk: [[1, 0.86, 0.70], [0.075, 0.043, 0.038]] };
-    function busy(){ return root.classList.contains('rs-on') || root.classList.contains('film-on') || !!document.querySelector('dialog[open]'); }
-    function step(now){ raf = 0; if (!on){ var W0 = world('split'); if (W0) W0.split(null); return; }
-      var r = box.getBoundingClientRect(), vh = window.innerHeight, seen = clamp((Math.min(r.bottom, vh) - Math.max(r.top, 0)) / Math.min(r.height, vh), 0, 1), kk = busy() ? 0 : ss(0.30, 0.72, seen);
-      if (kk > 0.98 && !touched && !t0) t0 = now; var tgt = want; if (!touched && !reduce && t0){ var a = (now - t0) / 1000; tgt = a < 3.4 ? 0.5 + 0.2 * Math.sin(clamp(a / 3.4, 0, 1) * Math.PI * 2) * (1 - a / 3.4 * 0.4) : 0.5; }
-      k += (kk - k) * 0.16; x += (tgt * k - x) * (drag || reduce ? 0.55 : 0.12); if (Math.abs(kk - k) < 0.002) k = kk; box.style.setProperty('--x', (x * 100).toFixed(2) + '%'); box.style.setProperty('--k', k.toFixed(3)); if (!drag && document.activeElement !== rg) rg.value = Math.round(want * 100);
-      var W = world('split'), L = LOOK[theme()]; box.classList.toggle('flat', !W); if (W) W.split(busy() ? null : { x: x, k: k, ink: L[0], pap: L[1] }); raf = requestAnimationFrame(step); }
-    function set(px){ var r = box.getBoundingClientRect(); want = clamp((px - r.left) / r.width, 0.04, 0.96); if (!touched){ touched = true; S.track('before_after'); } box.classList.add('used'); }
-    rg.addEventListener('input', function(){ touched = true; want = clamp(rg.value / 100, 0.04, 0.96); box.classList.add('used'); });
-    box.addEventListener('pointerdown', function(e){ if (e.button) return; if (e.pointerType === 'touch' && !e.target.closest('.bf-h')) return; drag = true; set(e.clientX); try { box.setPointerCapture(e.pointerId); } catch (z){} S.sfx('tick'); });
-    box.addEventListener('pointermove', function(e){ if (drag) set(e.clientX); }); ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function(n){ box.addEventListener(n, function(){ drag = false; }); });
-    new IntersectionObserver(function(es){ on = es[0].isIntersecting; if (on && !raf) raf = requestAnimationFrame(step); }, { rootMargin: '10%' }).observe(box);
-    window.__bf = { set: function(v){ touched = true; want = v; }, state: function(){ return { x: x, k: k }; } };
-  });
-
-  /* ---------- the weather on Doddabetta right now. The night world only: that is the mountain it belongs to ---------- */
-  part(function(){
-    var line = document.getElementById('wxNow'); if (!line || !window.fetch) return; var data = null, KEY = 'av-wx', asked = false;
-    var W = { 0: 'clear sky', 1: 'mostly clear', 2: 'some cloud', 3: 'cloudy', 45: 'mist', 48: 'freezing mist', 51: 'light drizzle', 53: 'drizzle', 55: 'heavy drizzle', 61: 'light rain', 63: 'rain', 65: 'heavy rain', 80: 'light showers', 81: 'showers', 82: 'heavy showers', 95: 'a thunderstorm', 96: 'a thunderstorm', 99: 'a thunderstorm' };
-    function show(){ var n = theme() === 'night' && !!data; line.hidden = !n; var w = world('live'); if (w) w.live(n ? { rain: data.rain, fog: data.fog, gust: data.gust } : null); }
+    if (!window.fetch) return; var data = null, KEY = 'av-wx', asked = false;
+    function show(){ var n = theme() === 'night' && !!data, w = world('live'); if (w) w.live(n ? { rain: data.rain, fog: data.fog, gust: data.gust } : null); }
     function read(j){ var c = j && j.current; if (!c || typeof c.temperature_2m !== 'number') return; var code = c.weather_code, wet = code >= 51 && code <= 67 || code >= 80, rain = wet ? clamp(0.22 + (c.precipitation || 0) * 0.45, 0.22, 1) : 0, misty = code === 45 || code === 48 || c.relative_humidity_2m >= 97;
-      data = { t: Math.round(c.temperature_2m), w: Math.round(c.wind_speed_10m || 0), text: misty && !wet && code !== 45 ? 'mist' : W[code] || 'cloudy', rain: rain, fog: misty ? 0.42 : wet ? 0.6 : c.cloud_cover > 85 ? 0.8 : 1.1, gust: clamp((c.wind_speed_10m || 0) / 55, 0, 0.75) };
-      $('.wx-t', line).textContent = data.t + '°C, ' + data.text + (data.w >= 12 ? ', wind ' + data.w + ' km/h' : ''); show(); }
+      data = { rain: rain, fog: misty ? 0.42 : wet ? 0.6 : c.cloud_cover > 85 ? 0.8 : 1.1, gust: clamp((c.wind_speed_10m || 0) / 55, 0, 0.75) };
+      show(); }
     function ask(){ if (asked || theme() !== 'night') { show(); return; } asked = true; try { var o = JSON.parse(sessionStorage.getItem(KEY) || 'null'); if (o && Date.now() - o.at < 1200000){ read(o.j); return; } } catch (e){}
       fetch('https://api.open-meteo.com/v1/forecast?latitude=11.4013&longitude=76.7353&current=temperature_2m,relative_humidity_2m,precipitation,weather_code,cloud_cover,wind_speed_10m', { credentials: 'omit' }).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){ if (!j) return; try { sessionStorage.setItem(KEY, JSON.stringify({ at: Date.now(), j: j })); } catch (e){} read(j); }, function(){}); }
     setTimeout(ask, 2600); document.addEventListener('timechange', function(){ setTimeout(ask, 60); }); var tries = 0, iv = setInterval(function(){ if (world('live')){ show(); clearInterval(iv); } else if (++tries > 40) clearInterval(iv); }, 1000);

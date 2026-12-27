@@ -13,6 +13,7 @@
   var ctx = null, master, sfxBus, ambBus, verbIn, an = null, NB = null, BB = null, on = false, amb = null, steps = 0;
   var want = false; try { want = localStorage.getItem('av-sound') === '1'; } catch (e){}
   function R(a, b){ return a + Math.random() * (b - a); }
+  function soft(x){ return x * x * (3 - 2 * x); }
   function clamp(v, a, b){ return v < a ? a : v > b ? b : v; }
   function theme(){ var t = root.getAttribute('data-time'); return t === 'night' || t === 'morning' ? t : 'dusk'; }
 
@@ -104,10 +105,12 @@
     rbpencil: function(t, o){ var d = o.d || 3, n = Math.round(d * 6.5); for (var i = 0; i < n; i++){ var a = t + i / n * d + R(0, 0.06), l = R(0.06, 0.17); noise(a, { d: l * 0.6, a: l * 0.4, g: R(0.025, 0.06) * (o.g || 1), type: 'bandpass', f: R(2300, 3900), f2: R(1700, 2700), q: 1.3, pan: R(-0.7, 0.7), wet: 0.12 }); } },
     /* one kind of thing after another going out */
     rbout: function(t, o){ var n = o.n || 18, d = o.d || 4; for (var i = 0; i < n; i++) tone(t + i / n * d + R(0, 0.08), { f: R(1300, 2600), f2: R(500, 900), d: 0.09, a: 0.002, g: 0.016, pan: R(-0.8, 0.8), wet: 0.5, type: 'triangle' }); },
-    /* threads being pulled out, each with its own string; few, then many, then the last few */
-    rbpluck: function(t, o){ var d = o.d || 5.8, n = o.n || 40; for (var i = 0; i < n; i++){ var x = i / (n - 1), a = t + (x + 0.6 / 6.28319 * Math.sin(x * 6.28319)) * d, f = [147, 175, 196, 220, 262, 294, 349][(i * 3) % 7] * (i % 4 === 1 ? 2 : 1) * (i % 9 === 5 ? 0.5 : 1); tone(a, { f: f * 1.02, f2: f, glide: 0.05, d: 0.7, a: 0.002, g: 0.034, type: 'triangle', pan: R(-0.8, 0.8), wet: 0.5, lp: 2600 }); noise(a + 0.3, { d: 0.35, a: 0.12, g: 0.022, type: 'bandpass', f: 900, f2: 3200, q: 1.2, pan: R(-0.8, 0.8), wet: 0.3 }); } },
-    /* the last thread goes flat: one steady tone, then nothing */
-    rbflat: function(t, o){ var d = o.d || 2; tone(t, { f: 220, d: 0.06, a: d, g: 0.055, wet: 0.35 }); tone(t, { f: 440, d: 0.05, a: d, g: 0.02, wet: 0.35 }); noise(t + d - 0.1, { d: 0.4, a: 0.15, g: 0.10, type: 'bandpass', f: 700, f2: 3600, q: 1, wet: 0.3 }); },
+    /* the beat that goes out from the button before each loss */
+    rbbeat: function(t){ tone(t, { f: 62, f2: 38, d: 0.5, a: 0.004, g: 0.30 }); tone(t + 0.16, { f: 55, f2: 36, d: 0.4, a: 0.004, g: 0.14 }); noise(t, { d: 0.05, a: 0.002, g: 0.05, type: 'lowpass', f: 420, wet: 0.3 }); },
+    /* every line running into the button: one long rising draw, with strings let go inside it */
+    rbreel: function(t, o){ var d = o.d || 3.6; noise(t, { d: d * 0.35, a: d * 0.65, g: 0.12, type: 'bandpass', f: 320, f2: 2100, q: 0.9, wet: 0.4 }); tone(t, { f: 98, f2: 196, d: d * 0.3, a: d * 0.7, g: 0.05, type: 'triangle', wet: 0.4 }); for (var i = 0; i < 26; i++) tone(t + soft(i / 25) * d * 0.86, { f: [196, 220, 262, 294, 330, 392][(i * 5) % 6] * (i % 3 === 1 ? 2 : 1), d: 0.8, a: 0.03, g: 0.017, type: 'triangle', pan: R(-0.2, 0.9) * (1 - i / 26), wet: 0.6, lp: 2400 }); },
+    /* the last line, reeled in: a held note that climbs, then the button closes on it */
+    rbflat: function(t, o){ var d = o.d || 1.6; tone(t, { f: 220, f2: 440, d: 0.08, a: d, g: 0.05, wet: 0.4 }); noise(t, { d: 0.05, a: d, g: 0.05, type: 'bandpass', f: 600, f2: 2600, q: 1.3, wet: 0.3 }); thud(t + d, 0.34, 58); tone(t + d, { f: 73, f2: 41, d: 1.6, a: 0.004, g: 0.14, wet: 0.5 }); },
     /* following one thread */
     rbthread: function(t, o){ var d = o.d || 4.4; for (var i = 0; i < 5; i++) tone(t + d * [0.12, 0.26, 0.40, 0.53, 0.78][i], { f: [294, 330, 349, 392, 440][i], d: 0.9, a: 0.003, g: 0.05, wet: 0.6, type: 'triangle' }); tone(t, { f: 73, f2: 98, d: 0.4, a: d, g: 0.07, type: 'triangle', wet: 0.4 }); noise(t, { d: 0.3, a: d, g: 0.035, type: 'bandpass', f: 500, f2: 1800, q: 1.4, wet: 0.3 }); },
     rbring: function(t){ [0, 1.05].forEach(function(at){ for (var i = 0; i < 9; i++) tone(t + at + i * 0.05, { f: i % 2 ? 1175 : 988, d: 0.05, a: 0.004, g: 0.035, type: 'triangle', wet: 0.25 }); }); },
