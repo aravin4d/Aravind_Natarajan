@@ -1064,8 +1064,8 @@
     /* the net: one thread every 80 paces, both ways, laid on the real ground. Each has its own moment to be pulled out; the ones furthest
        from the summit go first and the one that runs over the top goes last. Made once per world, in a quiet moment. */
     var NET = {}, netU = { uInk: BKU.uInk, uLw: BKU.uLw, uT: { value: -1 }, uA: { value: 0 }, uNl: { value: 1 }, uRes: { value: new THREE.Vector2(1, 1) } }, netMat = null;
-    function netEase(x){ return x + 0.84 / 6.28319 * Math.sin(x * 6.28319); }
-    function netMake(){ if (NET[cur]) return NET[cur]; var pk = T[cur].peak, S = 80, ST = small ? 32 : 20, D = 5.8, x0 = pk.x - 1760, x1 = pk.x + 1760, z0 = pk.z - 860, z1 = Math.min(1120, pk.z + 2480), L = [], rn = rng(9), q, a, b;
+    function netEase(x){ return x + 0.6 / 6.28319 * Math.sin(x * 6.28319); }
+    function netMake(){ if (NET[cur]) return NET[cur]; var pk = T[cur].peak, S = 80, ST = small ? 32 : 20, D = 6.4, x0 = pk.x - 1760, x1 = pk.x + 1760, z0 = pk.z - 860, z1 = Math.min(1120, pk.z + 2480), L = [], rn = rng(9), q, a, b;
       function oct(n){ if (!n) return 9; var o = 0; while (n % 2 === 0){ n /= 2; o++; } return o; }
       for (q = Math.ceil(z0 / S); q * S <= z1; q++) L.push({ z: q * S, a: x0, b: x1, o: oct(q), d: Math.abs(q * S - pk.z) / 2480 }); for (q = Math.ceil(x0 / S); q * S <= x1; q++) L.push({ x: q * S, a: z0, b: z1, o: oct(q), d: Math.abs(q * S - pk.x) / 1760 });
       L.forEach(function(l){ l.k = l.d + (rn() - 0.5) * 0.34; }); var zl = Math.round(pk.z / S) * S, xl = Math.round(pk.x / S) * S; L.forEach(function(l){ if (l.z === zl) l.k = -9; else if (l.x === xl) l.k = -8; else if (Math.abs((l.z == null ? 1e5 : l.z) - pk.z) < S * 1.6) l.k -= 2; }); L.sort(function(m, n){ return n.k - m.k; }); L.forEach(function(l, i){ l.t = l.k === -9 ? 1e6 : netEase(i / (L.length - 1)) * D; });
