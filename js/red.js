@@ -227,7 +227,8 @@
   function end(cut){ if (!show) return; var s = show, W = world(), secs = Math.round(TT.better), stay = s.free == null; show = null; done++; s.U.forEach(function(u){ hide(u, false); }); if (W){ W.breakup(null); W.drive(null); } root.classList.remove('rs-on', 'rs-gone', 'rs-void'); unhold(); window.removeEventListener('scroll', away);
     s.box.classList.add('bye'); setTimeout(function(){ if (s.box.parentNode) s.box.parentNode.removeChild(s.box); }, cut ? 350 : 60);
     btn.classList.remove('down'); sign.textContent = done > 1 ? 'You like this, don’t you?' : 'Fixed. Please don’t press it again.'; more.hidden = false; if (S.remeasure) S.remeasure(0); if (stay) try { btn.focus({ preventScroll: true }); } catch (e){} S.track(cut ? 'red_skip' : 'red_done', { s: secs }); }
-  document.addEventListener('timechange', function(){ if (show && show.free != null) end(true); });
+  document.addEventListener('timechange', function(){ if (show && show.free != null) end(true); if (pill.classList.contains('seen')) setTimeout(ready, 5200); });
+  function ready(){ var W = world(); if (W && W.cutLand && !show) (window.requestIdleCallback || setTimeout)(W.cutLand); }
   btn.addEventListener('click', press);
   window.__red = { press: press, letGo: letGo, free: function(){ return !!show && show.free != null; }, words: function(){ return show ? show.Wd.length : 0; }, at: function(T){ if (!show) press(); show.seek = true; show.T = T; draw(T); }, end: function(){ end(true); }, times: TT, on: function(){ return !!show; }, T: function(){ return show ? show.T : -1; }, units: function(){ return show ? [show.U.length, show.U.reduce(function(a, u){ return a + u.n; }, 0)] : 0; } };
 })();
