@@ -139,7 +139,8 @@
       T[name] = { h: h, peak: { x: XS[peakI % W1], z: ZS[Math.floor(peakI / W1)], h: peakH }, a: { value: tex(pk0.a) }, b: { value: tex(pk0.b) }, s: { value: tex(pk0.s) }, hw: { value: new THREE.Vector3(0, 1, 0) }, sharp: false };
     }
     /* the full-size maps, once there is time for them */
-    function sharpen(name){ var t = T[name]; if (!t || t.sharp) return Promise.resolve(); t.sharp = true; var e = small ? 'm' : '';
+    function sharpen(name){ var t = T[name]; if (!t || t.sharp) return Promise.resolve(); return busy(sharpen0(name)); }
+    function sharpen0(name){ var t = T[name]; t.sharp = true; var e = small ? 'm' : '';
       return Promise.all([bitmap(name + '-a' + e + '.webp'), bitmap(name + '-b' + e + '.webp'), bitmap(name + '-sm.webp')]).then(function(r){ ['a', 'b', 's'].reduce(function(p, k0, n0){ return p.then(function(){ return new Promise(function(done){ setTimeout(function(){ var nt = tex(r[n0]), old = t[k0].value; if (renderer.initTexture) renderer.initTexture(nt); t[k0].value = nt; bindLand(); old.dispose(); done(); }, 60); }); }); }, Promise.resolve()); }).catch(function(){ t.sharp = false; }); }
 
     var cur = root.getAttribute('data-time'); if (THEMES.indexOf(cur) < 0) cur = 'dusk';
@@ -882,7 +883,9 @@
     var morph = null, cgx = 0, cgz = 0, INST = false, XR = null, waiting = null;
     bindLand();
     var built = {}; built[start] = Promise.resolve();
-    function ensure(name){ if (built[name]) return built[name];
+    function busy(p){ if (GOV){ GOV.busy++; var f = function(){ setTimeout(function(){ GOV.busy--; }, 900); }; p.then(f, f); } return p; }   /* while a world is being made ready, late pictures say nothing about the graphics card */
+    function ensure(name){ if (built[name]) return built[name]; return busy(ensure0(name)); }
+    function ensure0(name){
       return built[name] = load(name).then(function(pk0){ if (!T[name]) buildGround(name, pk0); if (!TH[name]) buildDeco(name); return precompile(scene, cam, rt); }).then(function(){ warm(name); isUp[name] = 1; }).catch(function(e){ built[name] = null; throw e; }); }
     var isUp = {}; isUp[start] = 1;
     /* v8: show the new world to the graphics card once, off screen, so nothing has to be uploaded in the middle of a change */
@@ -924,7 +927,7 @@
        (The graphics card's own clock was tried here too. It read 30 ms on a card that was keeping up easily, so it is not used.)
        At rest, moving and the red button's show are judged apart. What a computer settles on is remembered for its next visit. */
     var LOCK = /fxlock(?:=([\d.]+))?/.exec(location.search), PR0 = renderer.getPixelRatio(), LOW = [0.95 / PR0, 0.72 / PR0, 0.55 / PR0];   /* dots drawn for every screen dot: nobody notices, soft, last resort */
-    var GOV = { max: PR0, pr: PR0, fps: 0, late: 0, s: 1, still: 0, k: 'still', c: { still: 1, move: small ? 0.84 : 1, show: 1 }, w: {}, t: {}, cap: {}, good: {}, hold: {}, prev: 0, lean: 1, floor: 0, bad: 0, t0: performance.now() };
+    var GOV = { max: PR0, pr: PR0, fps: 0, late: 0, s: 1, still: 0, k: 'still', c: { still: 1, move: small ? 0.84 : 1, show: 1 }, w: {}, t: {}, cap: {}, good: {}, hold: {}, prev: 0, busy: 0, lean: 1, floor: 0, bad: 0, t0: performance.now() };
     ['still', 'move', 'show'].forEach(function(k){ GOV.w[k] = [0, 0, 0]; GOV.cap[k] = [1, 0, 30000]; GOV.good[k] = 0; GOV.hold[k] = 0; });
     try { var Q0 = JSON.parse(localStorage.getItem('av-q')); if (Q0 && Date.now() - Q0.at < 6048e5 && Q0.pr === PR0 && !LOCK){ ['still', 'move', 'show'].forEach(function(k){ GOV.c[k] = clamp(+Q0.c[k] || 1, LOW[2], 1); }); FX.tier = Math.min(FX.max, Q0.tier); GOV.lean = Q0.lean; GOV.floor = Q0.floor; } } catch (e){}
     function keep(){ try { if (GOV.c.still > 0.99 && GOV.c.move > 0.99 && FX.tier === FX.max) localStorage.removeItem('av-q'); else localStorage.setItem('av-q', JSON.stringify({ at: Date.now(), pr: PR0, c: GOV.c, tier: FX.tier, lean: GOV.lean, floor: GOV.floor })); } catch (e){} }
@@ -932,7 +935,7 @@
       if (c[k] <= LOW[GOV.floor] + 0.005){ FX.tier = 0; if (GOV.floor < 2) GOV.floor++; } c[k] = Math.max(LOW[GOV.floor], c[k] * 0.84); }
     function govern(ms){ var k = GOV.k, w = GOV.w[k], now = performance.now(), alone = ms > 42 && GOV.prev < 30; GOV.prev = ms; if (alone || TICK) return;
       w[0] += ms; w[1]++; if (ms > 22.5) w[2]++; if (w[0] < (k === 'move' ? 600 : 1000)) return; var avg = w[0] / w[1], late = w[2] / w[1]; w[0] = w[1] = w[2] = 0; GOV.fps = 1000 / avg; GOV.late = late;
-      if (now - GOV.t0 < 2500 || morph || XR || document.hidden || LOCK) return; var c = GOV.c, T = GOV.t[k], cap = GOV.cap[k];
+      if (now - GOV.t0 < 2500 || morph || XR || document.hidden || LOCK || GOV.busy) return; var c = GOV.c, T = GOV.t[k], cap = GOV.cap[k];
       if (late > 0.3){ GOV.good[k] = 0; if (now < GOV.hold[k]) return;
         if (!T) T = GOV.t[k] = { c: c[k], tier: FX.tier, lean: GOV.lean, floor: GOV.floor, ms: avg, n: 0 };
         else if (avg < T.ms * 0.88){ T.ms = avg; T.n = 0; }
