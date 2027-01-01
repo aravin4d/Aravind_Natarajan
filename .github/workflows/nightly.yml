@@ -43,7 +43,7 @@ jobs:
     needs: windows
     if: always()
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
       - uses: actions/download-artifact@v5
@@ -57,7 +57,8 @@ jobs:
           B=https://aravin4d.github.io/Aravind_Natarajan/
           if [ -f status/bugs.json ]; then D=.; else D=preview; B=${B}preview/; fi
           echo "dir=$D" >> "$GITHUB_OUTPUT"; echo "site=$B" >> "$GITHUB_OUTPUT"
-      - run: npm install --no-audit --no-fund && npx playwright install --with-deps chromium webkit
+      - name: Get the browsers (tries again if the download hangs)
+        run: npm install --no-audit --no-fund && for i in 1 2 3; do timeout 420 npx playwright install --with-deps chromium webkit && exit 0; echo again; done; exit 1
         working-directory: ${{ steps.at.outputs.dir }}/tests
       - name: Run every check
         id: run
