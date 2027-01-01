@@ -6,11 +6,49 @@ on:
 permissions: { contents: write }
 concurrency: nightly
 jobs:
+  windows:   # first a Windows machine, with Chrome, in a short window like most Windows laptops have
+    runs-on: windows-2025
+    timeout-minutes: 45
+    defaults: { run: { shell: bash } }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - name: Find the page to check
+        id: at
+        run: |
+          B=https://aravin4d.github.io/Aravind_Natarajan/
+          if [ -f status/bugs.json ]; then D=.; else D=preview; B=${B}preview/; fi
+          echo "dir=$D" >> "$GITHUB_OUTPUT"; echo "site=$B" >> "$GITHUB_OUTPUT"
+      - run: npm install --no-audit --no-fund
+        working-directory: ${{ steps.at.outputs.dir }}/tests
+      - name: Run every check
+        continue-on-error: true
+        working-directory: ${{ steps.at.outputs.dir }}/tests
+        env: { SITE: '${{ steps.at.outputs.site }}', STATUS_FILE: '${{ github.workspace }}/windows.json' }
+        run: npx playwright test
+      - name: Pictures, when I start a run by hand
+        if: github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        working-directory: ${{ steps.at.outputs.dir }}/tests
+        env: { SITE: '${{ steps.at.outputs.site }}', LOOK: '1' }
+        run: npx playwright test --retries=0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: windows, path: windows.json, if-no-files-found: ignore }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: windows-pictures, path: '${{ steps.at.outputs.dir }}/.checks', include-hidden-files: true, if-no-files-found: ignore }
   check:
+    needs: windows
+    if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
+        continue-on-error: true
+        with: { name: windows, path: windows-run }
       - uses: actions/setup-node@v5
         with: { node-version: 22 }
       - name: Find the page to check (the live one, or the preview while that is all there is)
@@ -25,7 +63,7 @@ jobs:
         id: run
         continue-on-error: true
         working-directory: ${{ steps.at.outputs.dir }}/tests
-        env: { SITE: '${{ steps.at.outputs.site }}', STATUS_FILE: '${{ github.workspace }}/${{ steps.at.outputs.dir }}/status/latest.json' }
+        env: { SITE: '${{ steps.at.outputs.site }}', ALSO: '${{ github.workspace }}/windows-run/windows.json', STATUS_FILE: '${{ github.workspace }}/${{ steps.at.outputs.dir }}/status/latest.json' }
         run: npx playwright test
       - name: Pictures, when I start a run by hand
         if: github.event_name == 'workflow_dispatch'
@@ -40,5 +78,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: pictures, path: '${{ steps.at.outputs.dir }}/.checks', include-hidden-files: true, if-no-files-found: ignore }
-      - if: steps.run.outcome == 'failure'
-        run: exit 1   # so GitHub emails me
+      - name: Say so if anything failed, so GitHub emails me
+        run: node -e "const j=require('./${{ steps.at.outputs.dir }}/status/latest.json');process.exit(j.passed===j.total?0:1)"
