@@ -73,11 +73,12 @@
     svg.setAttribute('viewBox', '0 0 ' + Math.round(w) + ' ' + Math.round(h));
     return true;
   }
-  function lenAt(path, x, y){
-    var L = 0, best = 0, bd = Infinity, i, n = 240, pt, d;
-    try { L = path.getTotalLength(); } catch (e){ return 0; }
-    for (i = 0; i <= n; i++){ pt = path.getPointAtLength(L * i / n); d = (pt.x - x) * (pt.x - x) + (pt.y - y) * (pt.y - y); if (d < bd){ bd = d; best = L * i / n; } }
-    return best;
+  /* how far along the path each of these points is. The path is walked once for all of them: asking the browser for a place on a path is slow */
+  function lensAt(path, pts){
+    var L = 0, n = 240, i, pt, best = pts.map(function(){ return [0, Infinity]; });
+    try { L = path.getTotalLength(); } catch (e){ return best.map(function(){ return 0; }); }
+    for (i = 0; i <= n; i++){ pt = path.getPointAtLength(L * i / n); pts.forEach(function(p, k){ var d = (pt.x - p[0]) * (pt.x - p[0]) + (pt.y - p[1]) * (pt.y - p[1]); if (d < best[k][1]) best[k] = [L * i / n, d]; }); }
+    return best.map(function(b){ return b[0]; });
   }
 
   /* ---------- the lens ---------- */
@@ -167,13 +168,11 @@
     }
     hooks.push(sortLines); sortLines();
 
+    var fitted = '';   /* only when its size has really changed: this was done again as the section came into view, and stopped the page for a sixth of a second */
     function fit(){
-      if (narrow.matches || !fitSvg(svg)) return;
-      var bb = svg.getBoundingClientRect(), w = bb.width, h = bb.height;
-      tabs.forEach(function(t, i){
-        var x = parseFloat(t.style.getPropertyValue('--x')) / 100 * w, y = parseFloat(t.style.getPropertyValue('--y')) / 100 * h;
-        lens_[i] = lenAt(prog, x, y);
-      });
+      if (narrow.matches) return; var bb = svg.getBoundingClientRect(), w = bb.width, h = bb.height, key = Math.round(w) + 'x' + Math.round(h);
+      if (key === fitted || !fitSvg(svg)) return; fitted = key;
+      lens_ = lensAt(prog, tabs.map(function(t){ return [parseFloat(t.style.getPropertyValue('--x')) / 100 * w, parseFloat(t.style.getPropertyValue('--y')) / 100 * h]; }));
       prog.style.setProperty('--len', (lens_[cur] || 0).toFixed(1));
     }
     function select(i, o){

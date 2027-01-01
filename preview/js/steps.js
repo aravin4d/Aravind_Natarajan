@@ -252,7 +252,8 @@
 
   /* rebuild only when the page's real geometry changes */
   function signature(){ var t = document.documentElement.clientWidth + ':' + document.documentElement.scrollHeight; $$('main > section, main > .vista').forEach(function(s){ t += '|' + s.offsetTop + ',' + s.offsetHeight; }); return t; }
-  var rt = 0; function later(ms){ clearTimeout(rt); rt = setTimeout(function(){ var s2 = signature(); if (s2 === sig && built) return; sig = s2; build(); setTheme(); vistas(); }, ms == null ? 220 : ms); }
+  var rt = 0; function later(ms){ clearTimeout(rt); rt = setTimeout(function(){ if (built) S.rest(again, 4000); else again(); }, ms == null ? 220 : ms); }
+  function again(){ var s2 = signature(); if (s2 === sig && built) return; sig = s2; vistas(); build(); setTheme(); }
   window.addEventListener('resize', function(){ later(); }); window.addEventListener('load', function(){ later(60); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ later(); });
   if ('ResizeObserver' in window) new ResizeObserver(function(){ later(320); }).observe(document.body);
