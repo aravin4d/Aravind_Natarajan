@@ -159,8 +159,8 @@
   /* only the stretches within a screen of what you see are there to be drawn */
   function near(){ var g = S.geo(), a = g.y - g.vh, b = g.y + g.vh * 2; for (var i = 0; i < chunks.length; i++){ var c = chunks[i], on = c.b > a && c.t < b; if (on !== c.on){ c.on = on; c.svg.style.display = on ? '' : 'none'; } } }
   /* a print is pressed in with a small movement, but only a few at a time; when you race past, they are simply there */
-  var pressing = 0;
-  function press(p){ if (p.press || pressing > 4) return; pressing++; p.press = 1; p.el.classList.add('press'); setTimeout(function(){ pressing--; p.press = 0; p.el.classList.remove('press'); }, 620); }
+  var pressing = 0, lastY = 0, rush = false;
+  function press(p){ if (p.press || pressing > 4 || (rush && p.y < campY)) return; pressing++; p.press = 1; p.el.classList.add('press'); setTimeout(function(){ pressing--; p.press = 0; p.el.classList.remove('press'); }, 620); }
 
   /* ---------- walking: the prints follow the scroll, a little below the middle of the screen ---------- */
   function targetIdx(){ if (!N) return -1; var g = S.geo(), y = g.y, vh = g.vh, max = g.max; if (y >= max - 6) return N - 1;
@@ -180,7 +180,7 @@
     var done = N > 0 && n >= N - 1; if (done !== met){ met = done; meetT = performance.now(); if (!done) leaveMeet(); kick(); }
   }
   function frame(now){
-    raf = 0; if (!built) return; near();
+    raf = 0; if (!built) return; near(); var yy = S.geo().y; rush = Math.abs(yy - lastY) > 12; lastY = yy;
     var dt = Math.min(0.25, Math.max(0.008, (now - (lastT || now)) / 1000)); lastT = now;
     target = started ? targetIdx() : -1;
     /* a long jump (the nav, the cable car): everything well above the screen is simply there already, and only the stretch you can see is walked */
