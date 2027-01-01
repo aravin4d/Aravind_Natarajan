@@ -23,7 +23,8 @@
   var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var small = window.__phone != null ? !!window.__phone : Math.min(window.innerWidth, window.innerHeight) < 720;
   var conn = navigator.connection || {};
-  if (!canvas || typeof THREE === 'undefined' || conn.saveData){ root.classList.add('no-3d'); return; }
+  var flat = 0; try { flat = +localStorage.getItem('av-flat') || 0; } catch (e){}
+  if (!canvas || typeof THREE === 'undefined' || conn.saveData || Date.now() - flat < 1728e5){ root.classList.add('no-3d'); return; }
   var renderer;
   try { renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: false, alpha: false, powerPreference: 'high-performance' }); }
   catch (e){ root.classList.add('no-3d'); return; }
@@ -925,33 +926,42 @@
        the page loading something. Then it gives up what shows least first: light shafts and the farthest grass, a little sharpness, bloom,
        and only then more sharpness. If three steps buy nothing the mountains are not the reason, and everything is put back.
        (The graphics card's own clock was tried here too. It read 30 ms on a card that was keeping up easily, so it is not used.)
-       At rest, moving and the red button's show are judged apart. What a computer settles on is remembered for its next visit. */
+       At rest, moving and the red button's show are judged apart. A few seconds after things are smooth again it tries the sharp picture once
+       more, so a computer that was only busy (a browser just starting) is sharp again at once; each time that fails it waits twice as long.
+       What a computer settles on is remembered for its next visit only after the sharp picture has failed there three times. */
     var LOCK = /fxlock(?:=([\d.]+))?/.exec(location.search), PR0 = renderer.getPixelRatio(), LOW = [0.95 / PR0, 0.72 / PR0, 0.55 / PR0];   /* dots drawn for every screen dot: nobody notices, soft, last resort */
-    var GOV = { max: PR0, pr: PR0, fps: 0, late: 0, s: 1, still: 0, k: 'still', c: { still: 1, move: small ? 0.84 : 1, show: 1 }, w: {}, t: {}, cap: {}, good: {}, hold: {}, hit: {}, prev: 0, busy: 0, lean: 1, floor: 0, bad: 0, t0: performance.now() };
-    ['still', 'move', 'show'].forEach(function(k){ GOV.w[k] = [0, 0, 0]; GOV.cap[k] = [1, 0, 30000]; GOV.good[k] = GOV.hold[k] = GOV.hit[k] = 0; });
-    try { var Q0 = JSON.parse(localStorage.getItem('av-q')); if (Q0 && Date.now() - Q0.at < 6048e5 && Q0.pr === PR0 && !LOCK){ ['still', 'move', 'show'].forEach(function(k){ GOV.c[k] = clamp(+Q0.c[k] || 1, LOW[2], 1); }); FX.tier = Math.min(FX.max, Q0.tier); GOV.lean = Q0.lean; GOV.floor = Q0.floor; } } catch (e){}
-    function keep(){ try { if (GOV.c.still > 0.99 && GOV.c.move > 0.99 && FX.tier === FX.max) localStorage.removeItem('av-q'); else localStorage.setItem('av-q', JSON.stringify({ at: Date.now(), pr: PR0, c: GOV.c, tier: FX.tier, lean: GOV.lean, floor: GOV.floor })); } catch (e){} }
+    var GOV = { max: PR0, pr: PR0, fps: 0, late: 0, s: 1, still: 0, k: 'still', c: { still: 1, move: small ? 0.84 : 1, show: 1 }, w: {}, t: {}, cap: {}, good: {}, hold: {}, hit: {}, dead: 0, prev: 0, busy: 0, lean: 1, floor: 0, bad: 0, t0: performance.now() };
+    ['still', 'move', 'show'].forEach(function(k){ GOV.w[k] = [0, 0, 0]; GOV.cap[k] = [1, 0, 3000, 0]; GOV.good[k] = GOV.hold[k] = GOV.hit[k] = 0; });
+    try { var Q0 = JSON.parse(localStorage.getItem('av-q')); if (Q0 && Date.now() - Q0.at < 6048e5 && Q0.pr === PR0 && !LOCK){ ['still', 'move', 'show'].forEach(function(k){ GOV.c[k] = clamp(+Q0.c[k] || 1, LOW[2], 1); }); FX.tier = Math.min(FX.max, Q0.tier); GOV.lean = Q0.lean; GOV.floor = Q0.floor; ['still', 'move', 'show'].forEach(function(k){ if (GOV.c[k] < 0.99) GOV.cap[k] = [GOV.c[k], performance.now() + 48000, 48000, 3]; }); } } catch (e){}
+    function keep(){ if (Math.max(GOV.cap.still[3], GOV.cap.move[3], GOV.cap.show[3]) < 3) return; try { if (GOV.c.still > 0.99 && GOV.c.move > 0.99 && FX.tier === FX.max) localStorage.removeItem('av-q'); else localStorage.setItem('av-q', JSON.stringify({ at: Date.now(), pr: PR0, c: GOV.c, tier: FX.tier, lean: GOV.lean, floor: GOV.floor })); } catch (e){} }
+    /* when the computer draws the full picture easily at rest, late pictures in a scroll are mostly the page's own doing: then sharpness goes no
+       lower than one dot for every screen dot */
+    function deepest(k){ return k === 'move' && GOV.c.still > 0.99 && GOV.cap.still[3] === 0 ? 0 : 2; }
     function lower(k){ var c = GOV.c; if (FX.tier > 1 || (GOV.lean === 1 && !small)){ FX.tier = Math.min(FX.tier, 1); GOV.lean = 0.62; c[k] = Math.max(LOW[GOV.floor], c[k] - 0.08); return; }
-      if (c[k] <= LOW[GOV.floor] + 0.005){ FX.tier = 0; if (GOV.floor < 2) GOV.floor++; } c[k] = Math.max(LOW[GOV.floor], c[k] * 0.84); }
-    function govern(ms){ var k = GOV.k, w = GOV.w[k], now = performance.now(), alone = ms > 42 && GOV.prev < 30; GOV.prev = ms; if (alone || TICK) return;
+      if (c[k] <= LOW[GOV.floor] + 0.005 && GOV.floor < deepest(k)){ FX.tier = 0; GOV.floor++; } c[k] = Math.min(c[k], Math.max(LOW[Math.min(GOV.floor, deepest(k))], c[k] * 0.72)); }
+    /* a computer that can't draw the mountains at all gets the painted ones instead of a page that stands still */
+    function giveUp(){ if (navigator.webdriver || BK.on || DR || paused) return; paused = true; try { localStorage.setItem('av-flat', String(Date.now())); } catch (e){} [].forEach.call(document.querySelectorAll('.film-btn, [data-film]'), function(b){ b.hidden = true; }); fail('this computer is too slow for the 3D world'); }
+    function govern(ms){ var k = GOV.k, w = GOV.w[k], now = performance.now(), alone = ms > 42 && GOV.prev < 30 || ms > 300 && GOV.prev < 120; GOV.prev = ms; if (ms > 900){ GOV.w[k] = [0, 0, 0]; GOV.t0 = Math.max(GOV.t0, now - 2500); if (document.hasFocus() && ms > 1100) { if (++GOV.dead > 5) giveUp(); } else GOV.dead = 0; return; }   /* a tab in the background draws once a second. Slower than that in front of a person: there is no graphics card here at all */
+      GOV.dead = 0;
+      if (alone || TICK) return;
       w[0] += ms; w[1]++; if (ms > 22.5) w[2]++; if (w[0] < (k === 'move' ? 600 : 1000)) return; var avg = w[0] / w[1], late = w[2] / w[1]; w[0] = w[1] = w[2] = 0; GOV.fps = 1000 / avg; GOV.late = late;
-      if (now - GOV.t0 < 2500 || morph || XR || document.hidden || LOCK || GOV.busy) return; var c = GOV.c, T = GOV.t[k], cap = GOV.cap[k];
-      if (late > 0.3){ GOV.good[k] = 0; if (now < GOV.hold[k] || ++GOV.hit[k] < 2) return;   /* twice running, or it was only a busy moment */
-        if (!T) T = GOV.t[k] = { c: c[k], tier: FX.tier, lean: GOV.lean, floor: GOV.floor, ms: avg, n: 0 };
+      if (now - GOV.t0 < 4000 || morph || XR || document.hidden || LOCK || GOV.busy) return; var c = GOV.c, T = GOV.t[k], cap = GOV.cap[k];
+      if (late > 0.3){ GOV.good[k] = 0; if (now < GOV.hold[k] && !(k === 'move' && c.still < 0.99) || ++GOV.hit[k] < 2) return;   /* twice running, or it was only a busy moment */
+        if (!T){ T = GOV.t[k] = { c: c[k], tier: FX.tier, lean: GOV.lean, floor: GOV.floor, ms: avg, n: 0 }; cap[2] = Math.min(240000, cap[2] * 2); cap[3]++; }
         else if (avg < T.ms * 0.88){ T.ms = avg; T.n = 0; }
-        else if (T.n >= 3){ c[k] = T.c; FX.tier = T.tier; GOV.lean = T.lean; GOV.floor = T.floor; GOV.hold[k] = now + 60000; GOV.t[k] = null; return; }
-        if (c[k] <= LOW[2] + 0.005){ if (++GOV.bad > 6 && avg > 36 && !navigator.webdriver) try { localStorage.setItem('av-low', String(Date.now())); } catch (e){} return; }   /* next time this computer gets the light version */
-        T.n++; cap[0] = c[k] - 0.02; cap[2] = Math.min(240000, cap[2] * 1.5); cap[1] = now + cap[2]; lower(k); }
+        else if (T.n >= 4){ c[k] = T.c; if (k === 'still' || c.still > 0.99){ FX.tier = T.tier; GOV.lean = T.lean; GOV.floor = T.floor; } GOV.rest = Math.min(600000, (GOV.rest || 30000) * 2); GOV.hold[k] = now + GOV.rest; GOV.t[k] = null; if (k === 'still'){ c.move = 1; GOV.t.move = null; GOV.hold.move = now + GOV.rest; } return; }
+        if (c[k] <= LOW[2] + 0.005){ if (++GOV.bad > 6 && avg > 36 && !navigator.webdriver) try { localStorage.setItem('av-low', String(Date.now())); } catch (e){} if (GOV.bad > 8 && avg > 150) giveUp(); return; }   /* next time this computer gets the light version */
+        T.n++; cap[0] = c[k] - 0.02; cap[1] = now + cap[2]; lower(k); }
       else { GOV.bad = GOV.hit[k] = 0; if (T){ GOV.t[k] = null; keep(); }
-        if (late < 0.1 && ++GOV.good[k] >= 6){ GOV.good[k] = 0; if (now > cap[1]) cap[0] = 1; var up = Math.min(cap[0], c[k] + 0.08); if (up > c[k] + 0.01){ c[k] = up; keep(); } else if (c[k] > 0.99 && now > cap[1] && !small && (GOV.lean < 1 || FX.tier < FX.max)){ if (FX.tier < FX.max) FX.tier++; else GOV.lean = 1; GOV.floor = 0; keep(); } } } }
-    function stepScale(dt){ var mv = Math.abs(vel) > 40 || (DR && DR.go && !BK.on); GOV.still = mv ? 0 : GOV.still + dt; GOV.k = BK.on ? 'show' : GOV.still > 0.35 ? 'still' : 'move'; var to = LOCK ? +(LOCK[1] || 1) : GOV.c[GOV.k]; GOV.s += (to - GOV.s) * (1 - Math.exp(-dt * (to < GOV.s ? 9 : 4))); if (Math.abs(GOV.s - to) < 0.004) GOV.s = to; postU.uTx.value.set(1 / rt.width, 1 / rt.height, GOV.s < 0.995 ? Math.min(1.25, 0.35 + (1 - GOV.s) * 2.6) : 0);
+        if (late < 0.1 && ++GOV.good[k] >= (now > cap[1] ? 2 : 6)){ GOV.good[k] = 0; if (now > cap[1]) cap[0] = 1; var up = Math.min(cap[0], c[k] + (now > cap[1] ? 0.3 : 0.08)); if (up > c[k] + 0.01){ c[k] = up; keep(); } else if (Math.min(c.still, c.move, c.show) > 0.99 && now > cap[1] && !small && (GOV.lean < 1 || FX.tier < FX.max)){ if (FX.tier < FX.max) FX.tier++; else GOV.lean = 1; GOV.floor = 0; keep(); } } } }
+    function stepScale(dt){ var mv = Math.abs(vel) > 40 || (DR && DR.go && !BK.on); GOV.still = mv ? 0 : GOV.still + dt; GOV.k = BK.on ? 'show' : GOV.still > 0.35 ? 'still' : 'move'; var to = LOCK ? +(LOCK[1] || 1) : GOV.k === 'move' ? Math.min(GOV.c.move, GOV.c.still) : GOV.c[GOV.k]; GOV.s += (to - GOV.s) * (1 - Math.exp(-dt * (to < GOV.s ? 9 : 4))); if (Math.abs(GOV.s - to) < 0.004) GOV.s = to; postU.uTx.value.set(1 / rt.width, 1 / rt.height, GOV.s < 0.995 ? Math.min(1.25, 0.35 + (1 - GOV.s) * 2.6) : 0);
       var w = Math.max(16, Math.round(rt.width * GOV.s)), h = Math.max(16, Math.round(rt.height * GOV.s)); rt.viewport.set(0, 0, w, h); rt.scissor.set(0, 0, w, h); rt.scissorTest = true; postU0.set(w / rt.width, h / rt.height, (w - 0.5) / rt.width, (h - 0.5) / rt.height); var pr = renderer.getPixelRatio() * GOV.s; starU.uPR.value = weaU.uPR.value = pr; THEMES.forEach(function(nm){ if (TH[nm] && TH[nm].flyU) TH[nm].flyU.uPR.value = pr; }); }
     var YUP = new THREE.Vector3(0, 1, 0), paused = false, SH = { k: '', n: 0 }, DR = null;   /* v7 film: while set, the film and not the page decides where the camera is */
     var TICK = false;   /* filming: time moves only when told to */
     function frame(now){
       if (!TICK) requestAnimationFrame(frame);
       if (document.hidden || paused){ last = now; return; }
-      var raw = now - last, dt = Math.min(0.05, Math.max(0.001, raw / 1000)); last = now; var wd = dt * BK.flow; time += wd; govern(Math.min(250, raw));
+      var raw = now - last, dt = Math.min(0.05, Math.max(0.001, raw / 1000)); last = now; var wd = dt * BK.flow; time += wd; govern(raw);
       if (intro < 1) intro = Math.min(1, intro + dt / 2.6);
       if (DR){ u = DR.u; if (DR.wind) wind = Math.max(wind, DR.wind); } else u += (uT - u) * (reduce && Math.abs(uT - u) > 0.04 ? 1 : 1 - Math.exp(-dt * 5.5));
       var p = SY() / maxS, v = (p - lastP) * maxS / dt; lastP = p; vel = lerp(vel, v, 0.2);
