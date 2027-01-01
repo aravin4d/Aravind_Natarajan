@@ -8,8 +8,6 @@
 .zz .cc-pin::after, .zz .rt-camp i::before, .zz .rt-camp i::after, .zz .ai-list a::before, .zz .cc-flow.live li, .zz .h-seek i, .zz .h-seek i::after,
 .zz .env, .zz .an-high.in, .zz .smf-c, .zz .dv-al.hot em, .zz .nudge i::after, .zz .rc-sw, .zz .camp-no{ animation:none !important; }
 .zz .tool-vis > *, .zz .af-face{ visibility:hidden; }
-/* footprints: the long fade kept dozens of prints on their own layers while scrolling */
-.stp.on.old{ transition:opacity .5s ease, transform .55s cubic-bezier(.3,1.35,.5,1); }
 /* buttons in the page no longer blur the moving 3D scene behind them (29 small blurs, redone every frame);
    a slightly denser fill reads the same. The fixed header chips keep their blur. */
 main .btn, #summit .btn, footer .btn{ -webkit-backdrop-filter:none; backdrop-filter:none; background:rgba(var(--veil),.86); }

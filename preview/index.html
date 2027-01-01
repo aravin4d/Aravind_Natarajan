@@ -9,9 +9,18 @@ if(t!=='morning'&&t!=='dusk'&&t!=='night')t='night';d.setAttribute('data-time',t
 setTimeout(function(){d.classList.add('intro-done');if(!window.__mainReady)d.classList.remove('js')},3600);})();</script>
 <title>Aravind Natarajan · Quality and delivery leader</title>
 <meta name="description" content="Quality and delivery leader since 2017 at Amazon, Brightcove and a Series A startup. I build QA and release governance from zero and make delivery predictable. Open to QA Manager roles; also delivery operations and program delivery.">
+<script>/* what this computer gets. The phone version goes to phones only, never to a laptop because its window is short.
+   A computer with animations switched off gets the calm page, and can ask for the full one with one button. */
+(function(){var mm=window.matchMedia,d=document.documentElement,w=innerWidth,h=innerHeight,low=0,on=/[?&]motion=on/.test(location.search);function q(s){return !!(mm&&mm.call(window,s).matches);}
+try{low=+localStorage.getItem('av-low')||0;on=on||localStorage.getItem('av-motion')==='on';}catch(e){}
+window.__phone=Math.min(w,h)<720&&(w<900||(h<500&&navigator.maxTouchPoints>0)||(q('(pointer:coarse)')&&!q('(any-pointer:fine)')))||Date.now()-low<12096e5;
+if(!q('(prefers-reduced-motion: reduce)'))return;d.classList.add('os-calm');if(!on)return;d.classList.add('os-go');
+function swap(t){return t.replace(/\(\s*prefers-reduced-motion\s*:\s*reduce\s*\)/g,'(max-width:0px)').replace(/\(\s*prefers-reduced-motion\s*:\s*no-preference\s*\)/g,'(min-width:0px)');}
+window.matchMedia=function(s){return mm.call(window,swap(s));};
+window.__free=function(){[].forEach.call(document.styleSheets,function(f){(function walk(o){var R;try{R=o.cssRules;}catch(e){}if(R)[].forEach.call(R,function(x){if(x.media&&/reduced-motion/.test(x.media.mediaText))x.media.mediaText=swap(x.media.mediaText);if(x.cssRules)walk(x);});})(f);});};})();</script>
 <script>/* v8: ask for this visitor's mountain straight away, before any other script has loaded */
-(function(){if(!window.fetch||!window.DecompressionStream||(navigator.connection||{}).saveData)return;var t=document.documentElement.getAttribute('data-time')||'dusk',m=Math.min(innerWidth,innerHeight)<720?'m':'d',w=window.__wp={};
-[t+'-'+m+'.bin',t+'-as.webp',t+'-bs.webp',t+'-ss.webp','c.webp','ds.webp','t.webp'].forEach(function(f){w[f]=fetch('assets/world/'+f+'?v=20261227t',{priority:'high'}).then(function(r){if(!r.ok)throw new Error(f);return r.blob()});w[f].catch(function(){});});})();</script>
+(function(){if(!window.fetch||!window.DecompressionStream||(navigator.connection||{}).saveData)return;var t=document.documentElement.getAttribute('data-time')||'dusk',m=window.__phone?'m':'d',w=window.__wp={};
+[t+'-'+m+'.bin',t+'-as.webp',t+'-bs.webp',t+'-ss.webp','c.webp','ds.webp','t.webp'].forEach(function(f){w[f]=fetch('assets/world/'+f+'?v=20270101a',{priority:'high'}).then(function(r){if(!r.ok)throw new Error(f);return r.blob()});w[f].catch(function(){});});})();</script>
 <link rel="canonical" href="https://aravin4d.github.io/Aravind_Natarajan/">
 <meta name="theme-color" content="#17110F">
 <meta name="author" content="Aravind Natarajan">
@@ -38,15 +47,15 @@ setTimeout(function(){d.classList.add('intro-done');if(!window.__mainReady)d.cla
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Libre+Franklin:ital,wght@0,400..700;1,400..600&family=Caveat:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@600&text=%E0%A4%AD%E0%A4%BE%E0%A4%B0%E0%A4%A4&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261227t">
-<link rel="stylesheet" href="css/v3.css?v=20261227t">
-<link rel="stylesheet" href="css/v3fx.css?v=20261227t">
-<link rel="stylesheet" href="css/v4.css?v=20261227t">
-<link rel="stylesheet" href="css/v7.css?v=20261227t">
-<link rel="stylesheet" href="css/v9.css?v=20261227t">
-<link rel="stylesheet" href="css/v10.css?v=20261227t">
-<link rel="stylesheet" href="css/red.css?v=20261227t">
-<link rel="stylesheet" href="css/more.css?v=20261227t">
+<link rel="stylesheet" href="css/style.css?v=20270101a">
+<link rel="stylesheet" href="css/v3.css?v=20270101a">
+<link rel="stylesheet" href="css/v3fx.css?v=20270101a">
+<link rel="stylesheet" href="css/v4.css?v=20270101a">
+<link rel="stylesheet" href="css/v7.css?v=20270101a">
+<link rel="stylesheet" href="css/v9.css?v=20270101a">
+<link rel="stylesheet" href="css/v10.css?v=20270101a">
+<link rel="stylesheet" href="css/red.css?v=20270101a">
+<link rel="stylesheet" href="css/more.css?v=20270101a">
 <script>(function(){var d=document.documentElement,done=false;function ok(){if(done)return;done=true;d.classList.add('fonts-ok');}
 try{Promise.all([document.fonts.load('600 80px "Zilla Slab"'),document.fonts.load('400 16px "Libre Franklin"'),document.fonts.load('600 16px "Libre Franklin"')]).then(ok,ok);}catch(e){ok();}
 setTimeout(ok,1800);})();</script>
@@ -59,6 +68,7 @@ setTimeout(ok,1800);})();</script>
 </head>
 <body>
 <div class="open" id="open" aria-hidden="true"><div class="open-in"><p class="open-k" id="openK">Base camp</p><p class="open-m"><b id="openM">0</b><i>m</i></p><div class="open-bar"><i id="openBar"></i></div></div></div>
+<script>if(window.__free)window.__free();</script>
 <script>/* v4 opening: an altimeter settles on base-camp height while the fonts and the 3D world load behind a plain veil;
    the veil lifts only once the mountain is really there, so nothing is ever seen half-drawn. Once per visit, 3.6 s at most. */
 (function(){var o=document.getElementById('open'),d=document.documentElement,t0=Date.now(),done=false,ready=0;
@@ -111,7 +121,7 @@ requestAnimationFrame(tick);})();</script>
     <p class="h-role h-fade" style="--i:1">I turn reactive QA and delivery into a system the business can plan around.</p>
     <p class="h-seek h-fade" style="--i:2"><i aria-hidden="true"></i>QA Manager · Immediate joiner <span class="h-also">Also open to delivery operations and program delivery roles</span></p>
     <div class="h-body"><p class="h-proof h-fade" style="--i:3">Nearly a decade at Amazon, Brightcove and Buncha. I built QA and release governance from zero at a Series A startup, led QA for Brightcove’s whole APAC region, and was a founding member of Alexa Identity QA.</p><ul class="h-stats h-fade" id="hStats" style="--i:4" aria-label="Results at a glance"><li><b>150+</b><span>releases on a planned cadence</span></li><li><b>Under 20%</b><span>defect leakage, from 75%+</span></li><li><b>~80%</b><span>fewer SOS escalations</span></li><li><b>$69K+</b><span>in annual savings</span></li></ul></div>
-    <div class="h-cta h-fade" style="--i:5"><a class="btn primary" href="assets/Aravind_Natarajan_QA_Manager.pdf?v=20261223b" target="_blank" rel="noopener" data-cv="hero"><svg class="doc" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>View résumé</a><button type="button" class="btn film-btn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5l12.5 7.5L7 19.5z"/></svg>Watch my story <small>45 sec</small></button><a class="btn" href="assets/Aravind_Natarajan_QA_Manager.pdf?v=20261223b" download="Aravind_Natarajan_QA_Manager.pdf" data-cv="hero" data-dl="hero"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download</a><a class="btn" href="#command-center">See the Command Center <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <div class="h-cta h-fade" style="--i:5"><a class="btn primary" href="assets/Aravind_Natarajan_QA_Manager.pdf?v=20261223b" target="_blank" rel="noopener" data-cv="hero"><svg class="doc" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>View résumé</a><button type="button" class="btn film-btn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5l12.5 7.5L7 19.5z"/></svg>Watch my story <small>45 sec</small></button><button type="button" class="btn mo-on" data-motion="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 8c3-3 5-3 8 0s5 3 8 0M3 15c3-3 5-3 8 0s5 3 8 0"/></svg>Turn on animations <small>off on this device</small></button><a class="btn" href="assets/Aravind_Natarajan_QA_Manager.pdf?v=20261223b" download="Aravind_Natarajan_QA_Manager.pdf" data-cv="hero" data-dl="hero"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download</a><a class="btn" href="#command-center">See the Command Center <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
   <a class="h-peek" href="#letter-sec" aria-label="A letter is waiting for you. Go to the sealed letter.">
     <span class="hp-card" aria-hidden="true"><svg viewBox="0 0 150 96"><defs><linearGradient id="hpP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EFE3C8"/><stop offset=".6" stop-color="#E4D4B0"/><stop offset="1" stop-color="#D4BF95"/></linearGradient></defs>
@@ -414,7 +424,7 @@ requestAnimationFrame(tick);})();</script>
 <article class="tool" data-reveal><div class="tool-copy"><span class="tool-no">04</span><h3>FlowForge</h3><span class="tool-tag">Android app · ready to publish</span><p>Records a user flow on an Android phone and generates pytest and Appium 2 scripts in the Page Object pattern, with GitHub PR export and an AI review that flags flaky locators and missing assertions. Hours of writing automation by hand became the time it takes to record the flow once.</p><p>Together, these tools give back 1,300+ engineering hours and $14,800 a year.</p></div><div class="tool-vis" aria-hidden="true"><div class="bv-float"><div class="bv-rig"><div class="dv-phone bv-phone"><div class="dv-pscreen"><div class="dv-rec"><i style="background:#FF5A6E"></i>FlowForge</div><div class="dv-step">Tap “Add to cart”</div><div class="dv-step">Open checkout</div><div class="dv-step">Pay with card</div><div class="dv-step dv-done">Test script ready</div></div></div></div></div></div></article> <article class="tool" data-reveal><div class="tool-copy"><span class="tool-no">05</span><h3>Unified alerting</h3><span class="tool-tag">New Relic, Datadog, Redis and RabbitMQ</span><p>One page for every alert and error, co-built with SRE: first New Relic and Datadog, then Redis and RabbitMQ, across every environment.</p><p>With everything in one place, two runaway services stood out, along with about 100,000 redundant calls a day, which we then fixed.</p></div><div class="tool-vis" aria-hidden="true"><div class="bv-float"><div class="bv-rig bv-laptop-rig"><div class="dv-laptop"><div class="dv-screen"><div class="dv-ui"><div class="dv-bar"><i></i><i></i><i></i><span>All alerts, one page</span></div><div class="dv-al"><em></em>checkout<span>Datadog</span><b>quiet</b></div><div class="dv-al"><em></em>payments<span>New Relic</span><b>quiet</b></div><div class="dv-al hot"><em></em>orders<span>runaway calls</span><b>100K a day</b></div><div class="dv-al"><em></em>queue<span>RabbitMQ</span><b>quiet</b></div><div class="dv-al"><em></em>cache<span>Redis</span><b>quiet</b></div><div class="dv-ticket">Redundant calls found and fixed</div></div></div><div class="dv-base"></div></div></div></div></div></article>
 </div>
     <p class="tools-note" data-reveal><b>Where it started.</b> At Amazon I wrote a one-click bug-filing script that freed 800+ hours across my team over two years, and a reporting script that took daily reporting from 2 hours to 20 minutes.</p>
-    <div class="ut" id="under-test" data-reveal><div><h3>This site is tested every night</h3><p>While I sleep, a machine opens this page the way a laptop, an iPhone and an Android phone would, and checks that everything works.</p><p class="ut-sum">The first results will show here after tonight’s run.</p><div class="ut-bars" hidden aria-hidden="true"></div><button type="button" class="btn ut-all" data-open="checks" hidden>See every check</button></div><div><h3>I’m a QA manager. Break my site.</h3><p>Find something wrong on this page and tell me. If it’s real, it goes on the wall with your name on it, and I fix it.</p><p class="ut-wall"></p><button type="button" class="btn" data-open="break">Report a bug</button></div></div>
+    <div class="ut" id="under-test" data-reveal><div><h3>This site is tested every night</h3><p>While I sleep, machines open this page the way a laptop, a Windows laptop, an iPhone and an Android phone would, and check that everything works.</p><p class="ut-sum">The first results will show here after tonight’s run.</p><div class="ut-bars" hidden aria-hidden="true"></div><button type="button" class="btn ut-all" data-open="checks" hidden>See every check</button></div><div><h3>I’m a QA manager. Break my site.</h3><p>Find something wrong on this page and tell me. If it’s real, it goes on the wall with your name on it, and I fix it.</p><p class="ut-wall"></p><button type="button" class="btn" data-open="break">Report a bug</button></div></div>
   </div>
 </section>
 
@@ -499,7 +509,7 @@ requestAnimationFrame(tick);})();</script>
     <p class="s-sub">Open to QA Manager roles first, and to delivery operations and program delivery roles where quality and release are the core. Available now, based in Coimbatore, India, and open to remote roles and relocation.</p>
     <span class="wk-alias" id="routes" aria-hidden="true"></span>
     <div class="row ct-row"><a class="btn primary" href="assets/Aravind_Natarajan_QA_Manager.pdf?v=20261223b" target="_blank" rel="noopener" data-cv="contact"><svg class="doc" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Résumé</a><a class="btn" href="tel:+917708866113">+91 77088 66113</a><a class="btn" href="mailto:Aravin4d@gmail.com"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Aravin4d@gmail.com</a><a class="btn" href="https://www.linkedin.com/in/natarajan-aravind" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg>LinkedIn</a></div>
-    <p class="fine">Aravind Natarajan · Coimbatore, India · Built and tested by me</p>
+    <p class="fine">Aravind Natarajan · Coimbatore, India · Built and tested by me<button type="button" class="mo-off" data-motion="off">Turn animations off</button></p>
   </div>
 </section>
 </main>
@@ -529,27 +539,27 @@ requestAnimationFrame(tick);})();</script>
   <div class="wb"><div class="wb-k">Write back</div><div class="wb-row"><a class="btn wb-b" data-wb="mail" href="mailto:Aravin4d@gmail.com?subject=Re%3A%20your%20letter"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>By email</a><a class="btn wb-b" data-wb="li" href="https://www.linkedin.com/in/natarajan-aravind" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4v11H3zM9.5 9.5h3.8v1.6h.1c.5-.9 1.8-1.9 3.7-1.9 4 0 4.7 2.6 4.7 6v5.3h-4v-4.7c0-1.1 0-2.6-1.6-2.6s-1.8 1.2-1.8 2.5v4.8h-4z"/></svg>On LinkedIn</a></div><div class="wb-note" aria-live="polite"></div></div>
 </div></div></dialog>
 
-<script defer src="js/main.js?v=20261227t"></script>
-<script defer src="js/steps.js?v=20261227t"></script>
-<script defer src="js/play.js?v=20261227t"></script>
-<script defer src="js/motion.js?v=20261227t"></script>
-<script defer src="js/sections.js?v=20261227t"></script>
-<script defer src="js/reveal.js?v=20261227t"></script>
-<script defer src="js/v3fx.js?v=20261227t"></script>
-<script defer src="js/v3.js?v=20261227t"></script>
-<script defer src="js/letter.js?v=20261227t"></script>
-<script defer src="js/v4.js?v=20261227t"></script>
-<script defer src="js/sound.js?v=20261227t"></script>
-<script defer src="js/sparkle.js?v=20261227t"></script>
-<script defer src="js/eggs.js?v=20261227t"></script>
-<script defer src="js/register.js?v=20261227t"></script>
-<script defer src="js/v7.js?v=20261227t"></script>
-<script defer src="js/games.js?v=20261227t"></script>
-<script defer src="js/hunt.js?v=20261227t"></script>
-<script defer src="js/bughunt.js?v=20261227t"></script>
-<script defer src="js/red.js?v=20261227t"></script>
-<script defer src="js/more.js?v=20261227t"></script>
+<script defer src="js/main.js?v=20270101a"></script>
+<script defer src="js/steps.js?v=20270101a"></script>
+<script defer src="js/play.js?v=20270101a"></script>
+<script defer src="js/motion.js?v=20270101a"></script>
+<script defer src="js/sections.js?v=20270101a"></script>
+<script defer src="js/reveal.js?v=20270101a"></script>
+<script defer src="js/v3fx.js?v=20270101a"></script>
+<script defer src="js/v3.js?v=20270101a"></script>
+<script defer src="js/letter.js?v=20270101a"></script>
+<script defer src="js/v4.js?v=20270101a"></script>
+<script defer src="js/sound.js?v=20270101a"></script>
+<script defer src="js/sparkle.js?v=20270101a"></script>
+<script defer src="js/eggs.js?v=20270101a"></script>
+<script defer src="js/register.js?v=20270101a"></script>
+<script defer src="js/v7.js?v=20270101a"></script>
+<script defer src="js/games.js?v=20270101a"></script>
+<script defer src="js/hunt.js?v=20270101a"></script>
+<script defer src="js/bughunt.js?v=20270101a"></script>
+<script defer src="js/red.js?v=20270101a"></script>
+<script defer src="js/more.js?v=20270101a"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script defer src="js/world.js?v=20261227t"></script>
+<script defer src="js/world.js?v=20270101a"></script>
 </body>
 </html>
