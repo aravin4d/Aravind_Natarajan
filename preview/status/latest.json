@@ -1,10 +1,10 @@
 {
- "at": 1798680772542,
+ "at": 1798769316142,
  "passed": 78,
  "total": 78,
- "ms": 834625,
+ "ms": 512726,
  "site": "https://aravin4d.github.io/Aravind_Natarajan/preview/",
- "run": "https://github.com/aravin4d/Aravind_Natarajan/actions/runs/52877439634",
+ "run": "https://github.com/aravin4d/Aravind_Natarajan/actions/runs/53070357408",
  "checks": [
   {
    "group": "The page",
@@ -14,19 +14,19 @@
     {
      "name": "Laptop",
      "ok": true,
-     "ms": 11184,
+     "ms": 7145,
      "tries": 1
     },
     {
      "name": "iPhone",
      "ok": true,
-     "ms": 6996,
+     "ms": 4293,
      "tries": 1
     },
     {
      "name": "Android",
      "ok": true,
-     "ms": 6458,
+     "ms": 4665,
      "tries": 1
     }
    ]
@@ -39,19 +39,19 @@
     {
      "name": "Laptop",
      "ok": true,
-     "ms": 29876,
+     "ms": 22174,
      "tries": 1
     },
     {
      "name": "iPhone",
      "ok": true,
-     "ms": 18237,
+     "ms": 13058,
      "tries": 1
     },
     {
      "name": "Android",
      "ok": true,
-     "ms": 16023,
+     "ms": 15080,
      "tries": 1
     }
    ]
@@ -64,19 +64,19 @@
     {
      "name": "Laptop",
      "ok": true,
-     "ms": 25036,
+     "ms": 26328,
      "tries": 1
     },
     {
      "name": "iPhone",
      "ok": true,
-     "ms": 16113,
+     "ms": 10733,
      "tries": 1
     },
     {
      "name": "Android",
      "ok": true,
-     "ms": 22357,
+     "ms": 16186,
      "tries": 1
     }
    ]
@@ -89,19 +89,19 @@
     {
      "name": "Laptop",
      "ok": true,
-     "ms": 26307,
+     "ms": 25589,
      "tries": 1
     },
     {
      "name": "iPhone",
      "ok": true,
-     "ms": 14890,
+     "ms": 10957,
      "tries": 1
     },
     {
      "name": "Android",
      "ok": true,
-     "ms": 15248,
+     "ms": 13338,
      "tries": 1
     }
    ]
@@ -114,19 +114,19 @@
     {
      "name": "Laptop",
      "ok": true,
-     "ms": 42929,
+     "ms": 21701,
      "tries": 1
     },
     {
      "name": "iPhone",
      "ok": true,
-     "ms": 14181,
+     "ms": 10288,
      "tries": 1
     },
     {
      "name": "Android",
      "ok": true,
-     "ms": 21694,
+     "ms": 14328,
      "tries": 1
     }
    ]
@@ -139,19 +139,19 @@
     {
      "name": "Laptop",
      "ok": true,
-     "ms": 33337,
+     "ms": 13875,
      "tries": 1
     },
     {
      "name": "iPhone",
      "ok": true,
-     "ms": 6232,
+     "ms": 4177,
      "tries": 1
     },
     {
      "name": "Android",
      "ok": true,
-     "ms": 9373,
+     "ms": 4680,
      "tries": 1
     }
    ]
@@ -164,19 +164,19 @@
     {
      "name": "Laptop",
      "ok": true,
-     "ms": 8936,
+     "ms": 5207,
      "tries": 1
     },
     {
      "name": "iPhone",
      "ok": true,
-     "ms": 6858,
+     "ms": 3668,
      "tries": 1
     },
     {
      "name": "Android",
      "ok": true,
-     "ms": 5032,
+     "ms": 3207,
      "tries": 1
     }
    ]
@@ -189,19 +189,19 @@
     {
      "name": "Laptop",
      "ok": true,
-     "ms": 27957,
+     "ms": 18330,
      "tries": 1
     },
     {
      "name": "iPhone",
      "ok": true,
-     "ms": 18660,
+     "ms": 11725,
      "tries": 1
     },
     {
      "name": "Android",
      "ok": true,
-     "ms": 9315,
+     "ms": 5502,
      "tries": 1
     }
    ]
@@ -214,32 +214,19 @@
     {
      "name": "Laptop",
      "ok": true,
-     "ms": 19610,
+     "ms": 11056,
      "tries": 1
     },
     {
      "name": "iPhone",
      "ok": true,
-     "ms": 6918,
+     "ms": 4152,
      "tries": 1
     },
     {
      "name": "Android",
      "ok": true,
-     "ms": 10800,
-     "tries": 1
-    }
-   ]
-  },
-  {
-   "group": "The page",
-   "name": "The mountain appears",
-   "ok": true,
-   "devices": [
-    {
-     "name": "Laptop",
-     "ok": true,
-     "ms": 37922,
+     "ms": 2855,
      "tries": 1
     }
    ]
@@ -252,94 +239,32 @@
     {
      "name": "Laptop",
      "ok": true,
-     "ms": 10400,
+     "ms": 5990,
      "tries": 1
     },
     {
      "name": "iPhone",
      "ok": true,
-     "ms": 6567,
+     "ms": 3470,
      "tries": 1
     },
     {
      "name": "Android",
      "ok": true,
-     "ms": 6162,
+     "ms": 2505,
      "tries": 1
     }
    ]
   },
   {
-   "group": "Links and contact",
-   "name": "Old links still land on this page",
+   "group": "The page",
+   "name": "The mountain appears",
    "ok": true,
    "devices": [
     {
      "name": "Laptop",
      "ok": true,
-     "ms": 85730,
-     "tries": 1
-    },
-    {
-     "name": "iPhone",
-     "ok": true,
-     "ms": 35679,
-     "tries": 1
-    },
-    {
-     "name": "Android",
-     "ok": true,
-     "ms": 28729,
-     "tries": 1
-    }
-   ]
-  },
-  {
-   "group": "Case studies",
-   "name": "“governance” opens, can be read, and closes",
-   "ok": true,
-   "devices": [
-    {
-     "name": "Laptop",
-     "ok": true,
-     "ms": 23095,
-     "tries": 1
-    },
-    {
-     "name": "iPhone",
-     "ok": true,
-     "ms": 9350,
-     "tries": 1
-    },
-    {
-     "name": "Android",
-     "ok": true,
-     "ms": 7949,
-     "tries": 1
-    }
-   ]
-  },
-  {
-   "group": "Case studies",
-   "name": "“tracking” opens, can be read, and closes",
-   "ok": true,
-   "devices": [
-    {
-     "name": "Laptop",
-     "ok": true,
-     "ms": 20803,
-     "tries": 1
-    },
-    {
-     "name": "iPhone",
-     "ok": true,
-     "ms": 12096,
-     "tries": 1
-    },
-    {
-     "name": "Android",
-     "ok": true,
-     "ms": 8530,
+     "ms": 24912,
      "tries": 1
     }
    ]
@@ -352,19 +277,69 @@
     {
      "name": "Laptop",
      "ok": true,
-     "ms": 11641,
-     "tries": 2
+     "ms": 6688,
+     "tries": 1
     },
     {
      "name": "iPhone",
      "ok": true,
-     "ms": 7893,
+     "ms": 3472,
      "tries": 1
     },
     {
      "name": "Android",
      "ok": true,
-     "ms": 6086,
+     "ms": 2939,
+     "tries": 1
+    }
+   ]
+  },
+  {
+   "group": "Case studies",
+   "name": "“governance” opens, can be read, and closes",
+   "ok": true,
+   "devices": [
+    {
+     "name": "Laptop",
+     "ok": true,
+     "ms": 11761,
+     "tries": 1
+    },
+    {
+     "name": "iPhone",
+     "ok": true,
+     "ms": 6252,
+     "tries": 1
+    },
+    {
+     "name": "Android",
+     "ok": true,
+     "ms": 5074,
+     "tries": 1
+    }
+   ]
+  },
+  {
+   "group": "Case studies",
+   "name": "“tracking” opens, can be read, and closes",
+   "ok": true,
+   "devices": [
+    {
+     "name": "Laptop",
+     "ok": true,
+     "ms": 12866,
+     "tries": 1
+    },
+    {
+     "name": "iPhone",
+     "ok": true,
+     "ms": 6625,
+     "tries": 1
+    },
+    {
+     "name": "Android",
+     "ok": true,
+     "ms": 4344,
      "tries": 1
     }
    ]
@@ -377,19 +352,19 @@
     {
      "name": "Laptop",
      "ok": true,
-     "ms": 29004,
+     "ms": 14000,
      "tries": 1
     },
     {
      "name": "iPhone",
      "ok": true,
-     "ms": 10349,
+     "ms": 7294,
      "tries": 1
     },
     {
      "name": "Android",
      "ok": true,
-     "ms": 9166,
+     "ms": 4532,
      "tries": 1
     }
    ]
@@ -402,44 +377,19 @@
     {
      "name": "Laptop",
      "ok": true,
-     "ms": 11945,
+     "ms": 12004,
      "tries": 1
     },
     {
      "name": "iPhone",
      "ok": true,
-     "ms": 9886,
+     "ms": 6778,
      "tries": 1
     },
     {
      "name": "Android",
      "ok": true,
-     "ms": 10721,
-     "tries": 1
-    }
-   ]
-  },
-  {
-   "group": "Case studies",
-   "name": "“assign” opens, can be read, and closes",
-   "ok": true,
-   "devices": [
-    {
-     "name": "Laptop",
-     "ok": true,
-     "ms": 12309,
-     "tries": 1
-    },
-    {
-     "name": "iPhone",
-     "ok": true,
-     "ms": 10527,
-     "tries": 1
-    },
-    {
-     "name": "Android",
-     "ok": true,
-     "ms": 8367,
+     "ms": 5026,
      "tries": 1
     }
    ]
@@ -452,19 +402,44 @@
     {
      "name": "Laptop",
      "ok": true,
-     "ms": 14146,
+     "ms": 15725,
      "tries": 1
     },
     {
      "name": "iPhone",
      "ok": true,
-     "ms": 10350,
+     "ms": 6428,
      "tries": 1
     },
     {
      "name": "Android",
      "ok": true,
-     "ms": 8075,
+     "ms": 4808,
+     "tries": 1
+    }
+   ]
+  },
+  {
+   "group": "Case studies",
+   "name": "“assign” opens, can be read, and closes",
+   "ok": true,
+   "devices": [
+    {
+     "name": "Laptop",
+     "ok": true,
+     "ms": 10322,
+     "tries": 1
+    },
+    {
+     "name": "iPhone",
+     "ok": true,
+     "ms": 5924,
+     "tries": 1
+    },
+    {
+     "name": "Android",
+     "ok": true,
+     "ms": 4360,
      "tries": 1
     }
    ]
@@ -477,19 +452,19 @@
     {
      "name": "Laptop",
      "ok": true,
-     "ms": 14827,
+     "ms": 10708,
      "tries": 1
     },
     {
      "name": "iPhone",
      "ok": true,
-     "ms": 9883,
+     "ms": 6708,
      "tries": 1
     },
     {
      "name": "Android",
      "ok": true,
-     "ms": 9157,
+     "ms": 3974,
      "tries": 1
     }
    ]
@@ -502,44 +477,44 @@
     {
      "name": "Laptop",
      "ok": true,
-     "ms": 23522,
+     "ms": 13821,
      "tries": 1
     },
     {
      "name": "iPhone",
      "ok": true,
-     "ms": 9930,
+     "ms": 6276,
      "tries": 1
     },
     {
      "name": "Android",
      "ok": true,
-     "ms": 7679,
+     "ms": 4736,
      "tries": 1
     }
    ]
   },
   {
-   "group": "Things to play with",
-   "name": "The red button is there in every chapter, and steps aside for the last one",
+   "group": "Links and contact",
+   "name": "Old links still land on this page",
    "ok": true,
    "devices": [
     {
      "name": "Laptop",
      "ok": true,
-     "ms": 31473,
+     "ms": 132122,
      "tries": 1
     },
     {
      "name": "iPhone",
      "ok": true,
-     "ms": 21718,
+     "ms": 15728,
      "tries": 1
     },
     {
      "name": "Android",
      "ok": true,
-     "ms": 11000,
+     "ms": 17013,
      "tries": 1
     }
    ]
@@ -552,19 +527,44 @@
     {
      "name": "Laptop",
      "ok": true,
-     "ms": 64659,
+     "ms": 39593,
      "tries": 1
     },
     {
      "name": "iPhone",
      "ok": true,
-     "ms": 31110,
+     "ms": 26170,
      "tries": 1
     },
     {
      "name": "Android",
      "ok": true,
-     "ms": 33332,
+     "ms": 25081,
+     "tries": 1
+    }
+   ]
+  },
+  {
+   "group": "Things to play with",
+   "name": "The red button is there in every chapter, and steps aside for the last one",
+   "ok": true,
+   "devices": [
+    {
+     "name": "Laptop",
+     "ok": true,
+     "ms": 18532,
+     "tries": 1
+    },
+    {
+     "name": "iPhone",
+     "ok": true,
+     "ms": 14271,
+     "tries": 1
+    },
+    {
+     "name": "Android",
+     "ok": true,
+     "ms": 10349,
      "tries": 1
     }
    ]
@@ -577,19 +577,19 @@
     {
      "name": "Laptop",
      "ok": true,
-     "ms": 34715,
+     "ms": 8627,
      "tries": 1
     },
     {
      "name": "iPhone",
      "ok": true,
-     "ms": 13883,
+     "ms": 9590,
      "tries": 1
     },
     {
      "name": "Android",
      "ok": true,
-     "ms": 12144,
+     "ms": 7257,
      "tries": 1
     }
    ]
@@ -602,19 +602,19 @@
     {
      "name": "Laptop",
      "ok": true,
-     "ms": 17124,
+     "ms": 12745,
      "tries": 1
     },
     {
      "name": "iPhone",
      "ok": true,
-     "ms": 13252,
+     "ms": 9055,
      "tries": 1
     },
     {
      "name": "Android",
      "ok": true,
-     "ms": 11553,
+     "ms": 8371,
      "tries": 1
     }
    ]
@@ -627,7 +627,7 @@
     {
      "name": "Laptop",
      "ok": true,
-     "ms": 33161,
+     "ms": 17480,
      "tries": 1
     }
    ]
@@ -640,19 +640,19 @@
     {
      "name": "Laptop",
      "ok": true,
-     "ms": 25839,
+     "ms": 13166,
      "tries": 1
     },
     {
      "name": "iPhone",
      "ok": true,
-     "ms": 14022,
+     "ms": 9414,
      "tries": 1
     },
     {
      "name": "Android",
      "ok": true,
-     "ms": 8173,
+     "ms": 6204,
      "tries": 1
     }
    ]
@@ -665,7 +665,7 @@
     {
      "name": "Laptop",
      "ok": true,
-     "ms": 117762,
+     "ms": 69644,
      "tries": 1
     }
    ]
@@ -719,6 +719,11 @@
   },
   {
    "at": 1798680772542,
+   "passed": 78,
+   "total": 78
+  },
+  {
+   "at": 1798769316142,
    "passed": 78,
    "total": 78
   }
