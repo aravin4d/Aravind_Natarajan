@@ -123,7 +123,7 @@
     var d = document.createElement('dialog'), im = document.createElement('img'), x = document.createElement('button');
     if (typeof d.showModal !== 'function') return;
     d.className = 'zm'; d.setAttribute('aria-label', 'Screenshot, full size'); x.type = 'button'; x.className = 'dlg-x zm-x'; x.setAttribute('aria-label', 'Close'); x.textContent = '×';
-    d.appendChild(x); d.appendChild(im); document.body.appendChild(d);
+    im.alt = ''; d.appendChild(x); d.appendChild(im); document.body.appendChild(d);
     function shut(){ if (d.open) d.close(); }
     x.addEventListener('click', shut); d.addEventListener('click', function(e){ if (e.target !== im) shut(); });
     imgs.forEach(function(i){ i.addEventListener('click', function(){ im.src = i.currentSrc || i.src; im.alt = i.alt; d.showModal(); d.scrollTop = 0; d.scrollLeft = 0; S.track('cc_zoom'); }); });

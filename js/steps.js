@@ -36,7 +36,7 @@
   var mainEl = $('main') || document.body; mainEl.appendChild(lay); var OY = 0;
   var note = document.createElement('p'); note.className = 'st-note'; note.textContent = 'This is where our paths meet.'; lay.appendChild(note);
 
-  var PR = [], N = 0, CMY = null, chunks = [], his = [], built = false, mob = false, W0 = 0, H0 = 0, wF = -1, shown = -1, target = -1, raf = 0, lastT = 0;
+  var campY = Infinity, PR = [], N = 0, CMY = null, chunks = [], his = [], built = false, mob = false, W0 = 0, H0 = 0, wF = -1, shown = -1, target = -1, raf = 0, lastT = 0;
   var builds = 0, started = reduce, startT = 0, met = false, meetT = 0, hisShown = 0, sig = '', lastFreshT = 0;
 
   /* ---------- geometry ---------- */
@@ -140,20 +140,27 @@
     his.__foot = -1; walk(his, pts, m ? 22 : 31, 99, 10, m ? 26 : 30); stand(his, xm + (m ? 19 : 22), ym, 270, 'him');
     note.style.left = f1(xm) + 'px'; note.style.top = f1(ym - (m ? 16 : 18) - OY) + 'px'; }
 
-  /* ---------- drawing: one small svg per stretch of the page, so a new print only repaints its stretch ---------- */
+  /* ---------- drawing. Each stretch of the page has its own small drawing, cut to the prints that are on it, and only the stretches near
+     the screen exist for the browser. It was one tall, page-wide drawing per stretch before, with a fade running on every print at once:
+     on Windows that alone made scrolling stutter (measured on Aravind's laptop, 1 January 2027). ---------- */
   function mk(t){ return document.createElementNS(NS, t); }
   function render(){
     chunks.forEach(function(c){ if (c.svg.parentNode) c.svg.parentNode.removeChild(c.svg); }); chunks = [];
-    var all = PR.concat(his.map(function(p){ p.him = true; return p; })), sym = '#pf-' + theme(), CH = 1400;
-    all.forEach(function(p){ var ci = Math.floor(p.y / CH), c = chunks[ci];
-      if (!c){ c = chunks[ci] = { svg: mk('svg'), top: ci * CH }; c.svg.setAttribute('class', 'st-c'); c.svg.setAttribute('width', W0); c.svg.setAttribute('height', CH + 40);
-        c.svg.setAttribute('viewBox', '0 ' + (ci * CH - 20) + ' ' + W0 + ' ' + (CH + 40)); c.svg.style.top = (ci * CH - 20 - OY) + 'px'; lay.appendChild(c.svg); }
-      var g = mk('g'); g.setAttribute('transform', 'translate(' + f1(p.x) + ' ' + f1(p.y) + ') rotate(' + Math.round(p.a) + ')' + (p.f < 0 ? ' scale(-1 1)' : '') + (mob ? ' scale(.86)' : '') + (p.him ? ' scale(1.08)' : ''));
-      var u = mk('use'); u.setAttribute('href', sym); u.setAttribute('class', 'stp' + (p.k === 's' ? ' st-s' : '') + (p.him ? ' st-him' : '')); g.appendChild(u); c.svg.appendChild(g); p.el = u; p.g = g; });
-    chunks = chunks.filter(Boolean);
+    var all = PR.concat(his.map(function(p){ p.him = true; return p; })), sym = '#pf-' + theme(), CH = 480, PAD = 34, by = {}; campY = Infinity; PR.forEach(function(p){ if (p.tag === 'meet') campY = p.y - 700; });
+    all.forEach(function(p){ var ci = Math.floor(p.y / CH) + (p.him ? 'h' : Math.floor(p.x / 360)), c = by[ci]; if (!c){ c = by[ci] = { ps: [], l: 1e9, t: 1e9, r: -1e9, b: -1e9 }; chunks.push(c); } c.ps.push(p); p.press = 0; c.l = Math.min(c.l, p.x - PAD); c.r = Math.max(c.r, p.x + PAD); c.t = Math.min(c.t, p.y - PAD); c.b = Math.max(c.b, p.y + PAD); });
+    chunks.forEach(function(c){ c.l = Math.floor(c.l); c.t = Math.floor(c.t); var w = Math.ceil(c.r - c.l), h = Math.ceil(c.b - c.t), v = c.svg = mk('svg'); c.on = null; v.setAttribute('class', 'st-c'); v.setAttribute('width', w); v.setAttribute('height', h); v.setAttribute('viewBox', c.l + ' ' + c.t + ' ' + w + ' ' + h); v.style.left = c.l + 'px'; v.style.top = (c.t - OY) + 'px';
+      c.ps.forEach(function(p){ var g = mk('g'); g.setAttribute('transform', 'translate(' + f1(p.x) + ' ' + f1(p.y) + ') rotate(' + Math.round(p.a) + ')' + (p.f < 0 ? ' scale(-1 1)' : '') + (mob ? ' scale(.86)' : '') + (p.him ? ' scale(1.08)' : ''));
+        var u = mk('use'); u.setAttribute('href', sym); u.setAttribute('class', 'stp' + (p.k === 's' ? ' st-s' : '') + (p.him ? ' st-him' : p.y > campY ? ' st-camp' : '')); g.appendChild(u); v.appendChild(g); p.el = u; p.g = g; }); lay.appendChild(v); });
+    near();
     shown = -1; hisShown = 0; met = false; root.classList.remove('trail-done'); note.classList.remove('on');
     lay.classList.add('inst'); sync(Math.floor(wF), true); requestAnimationFrame(function(){ requestAnimationFrame(function(){ lay.classList.remove('inst'); }); });
   }
+
+  /* only the stretches within a screen of what you see are there to be drawn */
+  function near(){ var g = S.geo(), a = g.y - g.vh, b = g.y + g.vh * 2; for (var i = 0; i < chunks.length; i++){ var c = chunks[i], on = c.b > a && c.t < b; if (on !== c.on){ c.on = on; c.svg.style.display = on ? '' : 'none'; } } }
+  /* a print is pressed in with a small movement, but only a few at a time; when you race past, they are simply there */
+  var pressing = 0, lastY = 0, rush = false;
+  function press(p){ if (p.press || pressing > 4 || (rush && p.y < campY)) return; pressing++; p.press = 1; p.el.classList.add('press'); setTimeout(function(){ pressing--; p.press = 0; p.el.classList.remove('press'); }, 620); }
 
   /* ---------- walking: the prints follow the scroll, a little below the middle of the screen ---------- */
   function targetIdx(){ if (!N) return -1; var g = S.geo(), y = g.y, vh = g.vh, max = g.max; if (y >= max - 6) return N - 1;
@@ -164,14 +171,16 @@
   function sync(n, inst){
     if (n === shown) return;
     var fresh = !inst && !reduce && Math.abs(n - shown) <= 3 && performance.now() - lastFreshT > 60;
-    if (n > shown){ for (var i = Math.max(0, shown + 1); i <= n && i < N; i++){ var p = PR[i]; p.el.classList.add('on'); if (fresh && onScreen(p)) { puff(p); lastFreshT = performance.now(); } } }
-    else { for (var j = Math.min(N - 1, shown); j > n && j >= 0; j--) PR[j].el.classList.remove('on', 'old'); }
-    var old = n - 22; for (var k = Math.max(0, Math.min(shown, n) - 26); k <= n && k < N; k++){ if (k >= 0) PR[k].el.classList.toggle('old', k < old); }
+    var calm = inst || reduce;
+    if (n > shown){ for (var i = Math.max(0, shown + 1); i <= n && i < N; i++){ var p = PR[i]; if (!calm && onScreen(p)) press(p); p.el.classList.add('on'); if (fresh && onScreen(p)) { puff(p); lastFreshT = performance.now(); } } }
+    else { for (var j = Math.min(N - 1, shown); j > n && j >= 0; j--){ if (!calm && onScreen(PR[j])) press(PR[j]); PR[j].el.classList.remove('on', 'o1', 'o2', 'o3', 'old'); PR[j].age = ''; } }
+    /* the snow and sand fill the older prints in, a little with every step */
+    for (var k = Math.max(0, Math.min(shown, n) - 30); k <= n && k < N; k++){ var ag = n - k, L = PR[k].el.classList, st = ag > 22 ? 'old' : ag > 19 ? 'o3' : ag > 16 ? 'o2' : ag > 13 ? 'o1' : ''; if (PR[k].age !== st || inst){ if (PR[k].age) L.remove(PR[k].age); if (st) L.add(st); PR[k].age = st; } }
     shown = n;
     var done = N > 0 && n >= N - 1; if (done !== met){ met = done; meetT = performance.now(); if (!done) leaveMeet(); kick(); }
   }
   function frame(now){
-    raf = 0; if (!built) return;
+    raf = 0; if (!built) return; near(); var yy = S.geo().y; rush = Math.abs(yy - lastY) > 12; lastY = yy;
     var dt = Math.min(0.25, Math.max(0.008, (now - (lastT || now)) / 1000)); lastT = now;
     target = started ? targetIdx() : -1;
     /* a long jump (the nav, the cable car): everything well above the screen is simply there already, and only the stretch you can see is walked */
@@ -243,7 +252,8 @@
 
   /* rebuild only when the page's real geometry changes */
   function signature(){ var t = document.documentElement.clientWidth + ':' + document.documentElement.scrollHeight; $$('main > section, main > .vista').forEach(function(s){ t += '|' + s.offsetTop + ',' + s.offsetHeight; }); return t; }
-  var rt = 0; function later(ms){ clearTimeout(rt); rt = setTimeout(function(){ var s2 = signature(); if (s2 === sig && built) return; sig = s2; build(); setTheme(); vistas(); }, ms == null ? 220 : ms); }
+  var rt = 0; function later(ms){ clearTimeout(rt); rt = setTimeout(function(){ if (built) S.rest(again, 4000); else again(); }, ms == null ? 220 : ms); }
+  function again(){ var s2 = signature(); if (s2 === sig && built) return; sig = s2; vistas(); build(); setTheme(); }
   window.addEventListener('resize', function(){ later(); }); window.addEventListener('load', function(){ later(60); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ later(); });
   if ('ResizeObserver' in window) new ResizeObserver(function(){ later(320); }).observe(document.body);

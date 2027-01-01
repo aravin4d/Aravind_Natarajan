@@ -997,14 +997,15 @@ main{ position:relative; }
 .steps[data-t="morning"]{ --st-d:rgba(84,118,172,.36); --st-r:rgba(255,255,255,.95); --st-l:rgba(66,100,158,.32); --st-old:.52; --st-fx:rgba(255,255,255,.95); }
 .steps[data-t="night"]{ --st-d:rgba(0,3,10,.58); --st-r:rgba(176,202,250,.4); --st-l:rgba(186,210,252,.2); --st-old:.46; --st-fx:rgba(210,228,255,.6); }
 .st-defs{ position:absolute; left:0; top:0; width:0; height:0; overflow:hidden; }
-.st-c{ position:absolute; left:0; display:block; overflow:visible; }
+.st-c{ position:absolute; display:block; overflow:visible; max-width:none; }
 .pf-d, .pf-t{ fill:var(--st-d); }
 .pf-r{ fill:none; stroke:var(--st-r); stroke-width:1.2; }
 g.pf-r{ fill:var(--st-r); stroke:none; }
 .pf-l{ fill:none; stroke:var(--st-l); stroke-width:.8; stroke-linecap:round; }
-.stp{ opacity:0; transform:scale(1.32); transform-box:fill-box; transform-origin:50% 55%; transition:opacity .4s ease, transform .55s cubic-bezier(.3,1.35,.5,1); }
+.stp{ opacity:0; transform:scale(1.32); transform-box:fill-box; transform-origin:50% 55%; }
 .stp.on{ opacity:var(--st-o); transform:none; }
-.stp.on.old{ opacity:var(--st-old); transition:opacity 2.6s ease, transform .55s cubic-bezier(.3,1.35,.5,1); }
+.stp.press, .stp.st-him, .stp.st-camp{ transition:opacity .4s ease, transform .55s cubic-bezier(.3,1.35,.5,1); }
+.stp.on.o1{ opacity:calc(var(--st-o) * .75 + var(--st-old) * .25); } .stp.on.o2{ opacity:calc(var(--st-o) * .5 + var(--st-old) * .5); } .stp.on.o3{ opacity:calc(var(--st-o) * .25 + var(--st-old) * .75); } .stp.on.old{ opacity:var(--st-old); }
 .steps.inst .stp{ transition:none !important; }
 .stp.shuf{ animation:stShuf 1.05s var(--e); }
 @keyframes stShuf{ 0%{ transform:none; } 28%{ transform:translateY(-2.5px) scale(1.14); opacity:.3; } 62%{ transform:scale(.97); opacity:var(--st-o); } 100%{ transform:none; } }
@@ -1146,7 +1147,7 @@ html[data-time="night"] .lt-cap .lc-night, html[data-time="morning"] .lt-cap .lc
 .loop b{ display:block; font:600 15px/1.35 var(--sans); color:var(--ink); }
 .loop span{ display:block; margin-top:3px; font:400 14.5px/1.55 var(--sans); color:var(--muted); }
 .hire-note{ margin:4px 0 0; color:var(--muted); }
-.hs{ list-style:none; margin:12px 0 0; padding:0; }
+.hs{ white-space:normal; list-style:none; margin:12px 0 0; padding:0; }
 .hs li{ padding:11px 0; border-top:1px solid var(--line); }
 .hs-t{ display:flex; justify-content:space-between; gap:12px; font:600 14.5px/1.35 var(--sans); color:var(--ink); }
 .hs-t em{ font:500 13px var(--mono); font-style:normal; color:var(--accent); }

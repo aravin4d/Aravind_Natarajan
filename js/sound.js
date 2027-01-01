@@ -13,6 +13,7 @@
   var ctx = null, master, sfxBus, ambBus, verbIn, an = null, NB = null, BB = null, on = false, amb = null, steps = 0;
   var want = false; try { want = localStorage.getItem('av-sound') === '1'; } catch (e){}
   function R(a, b){ return a + Math.random() * (b - a); }
+  function soft(x){ return x * x * (3 - 2 * x); }
   function clamp(v, a, b){ return v < a ? a : v > b ? b : v; }
   function theme(){ var t = root.getAttribute('data-time'); return t === 'night' || t === 'morning' ? t : 'dusk'; }
 
@@ -92,6 +93,35 @@
     jingle: function(t, o){ var p = pan01(o.x) * 0.8, r = R(0.94, 1.08); for (var i = 0; i < 3; i++) ring(t + i * 0.06 + R(0, 0.02), [2150 * r, 3390 * r, 5240 * r, 6900 * r], 0.022, 0.4, p, 0.2); },
     bell: function(t){ bell(t, 392, 0.09, 0.55); },
     run: function(t, o){ if (o.on) startSteps(); else stopSteps(); },
+    /* the red button */
+    rbpress: function(t){ thud(t, 0.2, 110); noise(t, { d: 0.02, a: 0.001, g: 0.12, type: 'highpass', f: 2600 }); },
+    /* colour running out: a long falling breath */
+    rbdrain: function(t, o){ var d = o.d || 4; noise(t, { d: d * 0.6, a: d * 0.4, g: 0.16, type: 'bandpass', f: 2600, f2: 260, q: 0.8, wet: 0.5 }); [784, 659, 523, 440, 392, 330, 262].forEach(function(f, i){ tone(t + i / 7 * d, { f: f, f2: f * 0.94, d: 1.5, a: 0.3, g: 0.02, wet: 0.8, type: 'triangle', pan: Math.sin(i * 2) * 0.5 }); }); },
+    /* the light going: a heavy switch, and the hum behind it dying */
+    rblight: function(t){ thud(t, 0.3, 70); noise(t, { d: 0.03, a: 0.001, g: 0.10, type: 'highpass', f: 1800, wet: 0.4 }); tone(t, { f: 110, f2: 41, d: 2.2, a: 0.01, g: 0.11, wet: 0.5, type: 'triangle' }); },
+    /* time slowing down until nothing moves */
+    rbstill: function(t){ tone(t, { f: 294, f2: 49, d: 1.5, a: 0.05, g: 0.08, type: 'sawtooth', lp: 700, wet: 0.5 }); noise(t, { d: 1.3, a: 0.2, g: 0.14, type: 'lowpass', f: 1200, f2: 80, wet: 0.4 }); thud(t + 1.4, 0.22, 52); },
+    /* pencil on paper */
+    rbpencil: function(t, o){ var d = o.d || 3, n = Math.round(d * 6.5); for (var i = 0; i < n; i++){ var a = t + i / n * d + R(0, 0.06), l = R(0.06, 0.17); noise(a, { d: l * 0.6, a: l * 0.4, g: R(0.025, 0.06) * (o.g || 1), type: 'bandpass', f: R(2300, 3900), f2: R(1700, 2700), q: 1.3, pan: R(-0.7, 0.7), wet: 0.12 }); } },
+    /* one kind of thing after another going out */
+    rbout: function(t, o){ var n = o.n || 18, d = o.d || 4; for (var i = 0; i < n; i++) tone(t + i / n * d + R(0, 0.08), { f: R(1300, 2600), f2: R(500, 900), d: 0.09, a: 0.002, g: 0.016, pan: R(-0.8, 0.8), wet: 0.5, type: 'triangle' }); },
+    /* the beat that goes out from the button before each loss */
+    rbbeat: function(t){ tone(t, { f: 62, f2: 38, d: 0.5, a: 0.004, g: 0.30 }); tone(t + 0.16, { f: 55, f2: 36, d: 0.4, a: 0.004, g: 0.14 }); noise(t, { d: 0.05, a: 0.002, g: 0.05, type: 'lowpass', f: 420, wet: 0.3 }); },
+    /* every line running into the button: one long rising draw, with strings let go inside it */
+    rbreel: function(t, o){ var d = o.d || 3.6; noise(t, { d: d * 0.35, a: d * 0.65, g: 0.12, type: 'bandpass', f: 320, f2: 2100, q: 0.9, wet: 0.4 }); tone(t, { f: 98, f2: 196, d: d * 0.3, a: d * 0.7, g: 0.05, type: 'triangle', wet: 0.4 }); for (var i = 0; i < 26; i++) tone(t + soft(i / 25) * d * 0.86, { f: [196, 220, 262, 294, 330, 392][(i * 5) % 6] * (i % 3 === 1 ? 2 : 1), d: 0.8, a: 0.03, g: 0.017, type: 'triangle', pan: R(-0.2, 0.9) * (1 - i / 26), wet: 0.6, lp: 2400 }); },
+    /* the last line, reeled in: a held note that climbs, then the button closes on it */
+    rbflat: function(t, o){ var d = o.d || 1.6; tone(t, { f: 220, f2: 440, d: 0.08, a: d, g: 0.05, wet: 0.4 }); noise(t, { d: 0.05, a: d, g: 0.05, type: 'bandpass', f: 600, f2: 2600, q: 1.3, wet: 0.3 }); thud(t + d, 0.34, 58); tone(t + d, { f: 73, f2: 41, d: 1.6, a: 0.004, g: 0.14, wet: 0.5 }); },
+    /* following one thread */
+    rbthread: function(t, o){ var d = o.d || 4.4; for (var i = 0; i < 5; i++) tone(t + d * [0.12, 0.26, 0.40, 0.53, 0.78][i], { f: [294, 330, 349, 392, 440][i], d: 0.9, a: 0.003, g: 0.05, wet: 0.6, type: 'triangle' }); tone(t, { f: 73, f2: 98, d: 0.4, a: d, g: 0.07, type: 'triangle', wet: 0.4 }); noise(t, { d: 0.3, a: d, g: 0.035, type: 'bandpass', f: 500, f2: 1800, q: 1.4, wet: 0.3 }); },
+    rbring: function(t){ [0, 1.05].forEach(function(at){ for (var i = 0; i < 9; i++) tone(t + at + i * 0.05, { f: i % 2 ? 1175 : 988, d: 0.05, a: 0.004, g: 0.035, type: 'triangle', wet: 0.25 }); }); },
+    rbpick: function(t){ tone(t, { f: 523, d: 0.12, a: 0.004, g: 0.06, type: 'triangle' }); tone(t + 0.1, { f: 784, d: 0.4, a: 0.004, g: 0.06, wet: 0.4, type: 'triangle' }); },
+    rbbuild: function(t, o){ var d = o.d || 9, sc = [196, 220, 262, 294, 330, 392, 440, 523, 587, 659]; for (var i = 0; i < 44; i++){ var a = t + i / 44 * d; tone(a, { f: sc[Math.floor(i / 44 * 7) + (i % 3)] * (i % 6 === 5 ? 2 : 1), d: 0.45, a: 0.004, g: 0.026, wet: 0.5, type: 'triangle', pan: Math.sin(i * 1.7) * 0.6 }); noise(a, { d: 0.018, a: 0.001, g: 0.035, type: 'highpass', f: 3600, pan: Math.sin(i * 1.7) * 0.6 }); }
+      [98, 131, 165, 196].forEach(function(f, i){ tone(t + d * 0.25 * i, { f: f, d: d * (1 - i * 0.2), a: 1.4, g: 0.035, wet: 0.5, type: 'triangle' }); }); },
+    rbtest: function(t, o){ var n = o.n || 20, d = o.d || 2.3; for (var i = 0; i < n; i++) tone(t + i / n * d, { f: 660 * Math.pow(2, i / n), d: 0.07, a: 0.002, g: 0.02, wet: 0.3, pan: Math.sin(i) * 0.6 }); },
+    rbcause: function(t){ thud(t, 0.34, 64); tone(t, { f: 233, f2: 116, d: 0.9, a: 0.004, g: 0.06, type: 'sawtooth', lp: 900, wet: 0.5 }); },
+    rbsign: function(t){ for (var i = 0; i < 3; i++){ thud(t + i * 0.28, 0.16, 130); tone(t + i * 0.28, { f: [523, 659, 784][i], d: 0.35, a: 0.003, g: 0.045, wet: 0.4, type: 'triangle' }); } },
+    rbship: function(t){ noise(t, { d: 1.3, a: 0.7, g: 0.24, type: 'bandpass', f: 220, f2: 3600, q: 0.7, wet: 0.4 }); tone(t, { f: 98, f2: 196, d: 1.6, a: 0.7, g: 0.09, type: 'triangle', wet: 0.4 }); thud(t + 0.92, 0.42, 58); },
+    rblive: function(t){ thud(t, 0.22, 80); [262, 392, 523, 659, 784].forEach(function(f, i){ tone(t + i * 0.06, { f: f, d: 2.6, a: 0.015, g: 0.05, wet: 0.7, type: 'triangle' }); }); },
     pop: function(t){ tone(t, { f: 920, f2: 240, d: 0.12, a: 0.002, g: 0.14 }); noise(t, { d: 0.025, a: 0.001, g: 0.08, type: 'highpass', f: 3000 }); },
     crack: function(t){ noise(t, { d: 0.07, a: 0.001, g: 0.19, type: 'highpass', f: 1800, q: 0.7 }); noise(t + 0.01, { d: 0.2, a: 0.003, g: 0.11, type: 'bandpass', f: 420, q: 2 }); tone(t, { f: 150, f2: 70, d: 0.14, a: 0.002, g: 0.12 }); },
     pen: function(t, o){ (o.plan || []).forEach(function(p){ scratch(t + p[0] / 1000, Math.max(0.05, p[1] / 1000), 0.05); }); },
@@ -144,23 +174,25 @@
     var t = ctx.currentTime; amb.next = { cricket: t, owl: t + R(12, 30), cow: t + R(3, 8), camel: t + R(20, 40), crackle: t };
     setInterval(schedule, 120);
   }
+  var hush = { life: 1, wind: 1 }; S.hush = function(o){ hush = o || { life: 1, wind: 1 }; };   /* the red button takes the sound of the place away in layers */
   function schedule(){
     if (!on || !ctx || ctx.state !== 'running' || !amb) return;
     var t = ctx.currentTime, th = theme(), w = where(), lit = root.classList.contains('trail-done'), ahead = t + 0.25, N = amb.next, i;
     speed *= 0.82;
-    var wind = (0.03 + 0.09 * w.alt + Math.min(0.12, speed / 30000)) * (th === 'dusk' ? 0.8 : 1);
+    var wind = (0.03 + 0.09 * w.alt + Math.min(0.12, speed / 30000)) * (th === 'dusk' ? 0.8 : 1) * hush.wind + 0.0001;
     amb.wind.g.gain.setTargetAtTime(wind, t, 0.4); amb.wind.lp.frequency.setTargetAtTime(380 + 700 * w.alt + Math.min(900, speed / 6), t, 0.5);
     if (amb.wind.p) amb.wind.p.pan.setTargetAtTime(Math.sin(t * 0.13) * 0.4, t, 1);
-    amb.hiss.gain.setTargetAtTime(th === 'dusk' ? 0.012 + 0.02 * w.alt : 0.0001, t, 0.6);
+    amb.hiss.gain.setTargetAtTime(th === 'dusk' ? 0.0001 + (0.012 + 0.02 * w.alt) * hush.wind : 0.0001, t, 0.6);
     amb.fire.gain.setTargetAtTime(0.0001 + w.fire * (lit ? 0.05 : 0.025), t, 0.5);
-    if (th === 'night'){
+    if (hush.life < 0.5){ N.cricket = t; N.owl = Math.max(N.owl, t + 9); N.cow = Math.max(N.cow, t + 2); N.camel = Math.max(N.camel, t + 6); }
+    else if (th === 'night'){
       while (N.cricket < ahead){ var ct = Math.max(t, N.cricket), cp = Math.random() < 0.5 ? -0.55 : 0.5, cf = cp < 0 ? 4400 : 4750;
         for (i = 0; i < 3; i++) tone(ct + i * 0.045, { f: cf, d: 0.018, a: 0.004, g: 0.006 * (1 - w.alt * 0.7), pan: cp, bus: ambBus }); N.cricket = ct + R(0.32, 0.6); }
       if (N.owl < ahead){ hoot(Math.max(t, N.owl)); N.owl = t + R(28, 60); }
     } else N.cricket = t;
-    if (th === 'morning' && N.cow < ahead){ var n = 1 + (Math.random() * 3 | 0), bt = Math.max(t, N.cow), f0 = R(560, 760), p = R(-0.7, 0.7);
+    if (hush.life >= 0.5 && th === 'morning' && N.cow < ahead){ var n = 1 + (Math.random() * 3 | 0), bt = Math.max(t, N.cow), f0 = R(560, 760), p = R(-0.7, 0.7);
       for (i = 0; i < n; i++) ring(bt + i * R(0.28, 0.55), [f0, f0 * 1.5, f0 * 2.35, f0 * 3.9], 0.012 * (1 - w.alt * 0.5), 0.8, p, 0.5, ambBus, 2600); N.cow = bt + R(5, 13); }
-    if (th === 'dusk' && N.camel < ahead){ ring(Math.max(t, N.camel), [340, 512, 800, 1260], 0.01, 1.4, R(-0.6, 0.6), 0.6, ambBus, 2200); N.camel = t + R(25, 50); }
+    if (hush.life >= 0.5 && th === 'dusk' && N.camel < ahead){ ring(Math.max(t, N.camel), [340, 512, 800, 1260], 0.01, 1.4, R(-0.6, 0.6), 0.6, ambBus, 2200); N.camel = t + R(25, 50); }
     if (w.fire > 0.02){ var rate = w.fire * (lit ? 9 : 4);
       while (N.crackle < ahead){ var cr = Math.max(t, N.crackle); noise(cr, { d: R(0.004, 0.02), a: 0.001, g: R(0.02, 0.09) * w.fire, type: 'highpass', f: R(1500, 4500), q: 0.7, pan: R(-0.3, 0.3), bus: ambBus }); N.crackle = cr - Math.log(1 - Math.random()) / rate; } }
     else N.crackle = t;

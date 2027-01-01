@@ -3,6 +3,10 @@
 /* ---------- 1 · the film ---------- */
 .film-btn svg{ width:15px; height:15px; }
 .film-btn small{ font:500 13px var(--sans); color:var(--muted); }
+/* animations are switched off on this device (Windows: Settings, Accessibility, Visual effects): one button turns them on here, one turns them off again */
+.mo-on, .mo-off{ display:none; }
+.os-calm:not(.os-go).js .mo-on{ display:inline-flex; } .mo-on svg{ width:17px; height:17px; } .mo-on small{ font:500 13px var(--sans); color:var(--muted); }
+.os-go.js .mo-off{ display:inline-block; margin-left:14px; padding:6px 0; border:0; background:none; font:inherit; color:var(--muted); text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
 html.film-on{ overflow:hidden; }
 html.film-on body > *:not(#world):not(.film):not(.env-paint):not(script):not(style){ opacity:0 !important; visibility:hidden !important; pointer-events:none !important; transition:opacity .7s ease, visibility 0s linear .7s !important; }
 .film{ position:fixed; inset:0; z-index:190; color:#FBF6EC; opacity:0; visibility:hidden; transition:opacity .6s ease, visibility 0s linear .6s; outline:none; --f-ink:#FBF6EC; }
@@ -112,4 +116,4 @@ div:has(> .s-h)::before{ content:''; position:absolute; inset:-40px -60px -36px 
 .cs-rows{ position:relative; border-top:0; border-radius:20px; padding:4px 18px; background:rgba(var(--veil),.86); box-shadow:0 0 0 1px var(--line); }
 .cs-row:last-child a{ border-bottom:0; }
 @media (max-width:760px){ .cs-rows{ padding:2px 14px; margin-left:-6px; margin-right:-6px; } }
-@media print{ .film, .film-btn{ display:none !important; } }
+@media print{ .film, .film-btn, .mo-on, .mo-off{ display:none !important; } }
