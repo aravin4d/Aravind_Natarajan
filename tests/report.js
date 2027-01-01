@@ -12,6 +12,10 @@ export default class Report {
       if (!by.has(key)) by.set(key, { group, name, ok: true, devices: [] });
       const c = by.get(key); c.devices.push({ name: device, ok, ms, tries }); c.ok = c.ok && ok; total++; if (ok) passed++;
     }
+    /* the Windows machine writes its own file first; its results are added here. If it never finished, that counts as a failure */
+    if (process.env.ALSO){ let w = null; try { w = JSON.parse(fs.readFileSync(process.env.ALSO, 'utf8')); } catch {}
+      if (w) for (const c of w.checks){ const key = c.group + '|' + c.name, h = by.get(key); if (h){ h.devices.push(...c.devices); h.ok = h.ok && c.ok; } else by.set(key, c); total += c.devices.length; passed += c.devices.filter(d => d.ok).length; }
+      else { by.set('windows', { group: 'The page', name: 'The Windows machine finished its checks', ok: false, devices: [{ name: 'Windows', ok: false, ms: 0, tries: 1 }] }); total++; } }
     const at = Date.now(), run = process.env.GITHUB_RUN_ID ? `https://github.com/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}` : null;
     const history = (old.history || []).concat({ at, passed, total }).slice(-30);
     fs.mkdirSync(path.dirname(out), { recursive: true });

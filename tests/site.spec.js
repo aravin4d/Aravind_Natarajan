@@ -71,6 +71,16 @@ test.describe('The page', () => {
     await site.go(); const b = () => site.page.evaluate(() => document.querySelector('.brief-hdr').click()), h = () => site.page.evaluate(() => [...document.querySelectorAll('main > section')].filter(e => e.offsetHeight).length);
     const full = await h(); await b(); await expect.poll(h).toBeLessThan(full); await b(); await expect.poll(h).toBe(full);
   });
+  test('Phones get the light mountains, and a short laptop window still gets the full ones', async ({ site }, info) => {   // why my Windows laptop looked worse than my Mac, 1 January 2027
+    const phone = /iPhone|Android/.test(info.project.name), got = []; site.page.on('request', r => { const m = /world\/\w+-([dm])\.bin/.exec(r.url()); if (m) got.push(m[1]); });
+    if (!phone) await site.page.setViewportSize({ width: 1422, height: 639 }); await site.go(); await expect.poll(() => got[0], { timeout: 30000 }).toBe(phone ? 'm' : 'd'); expect(await site.page.evaluate(() => window.__phone)).toBe(phone);
+  });
+  test('With animations switched off the page is calm, and one button turns them on', async ({ site }) => {
+    const on = site.page.locator('.mo-on'), off = site.page.locator('.mo-off'), calm = () => site.page.evaluate(() => document.readyState === 'complete' && window.__site ? window.__site.reduce : null).catch(() => null);
+    await site.go({ calm: true }); await expect(on).toBeVisible(); await expect(off).toBeHidden(); expect(await calm()).toBe(true);
+    await on.click(); await expect.poll(calm).toBe(false); await expect(on).toBeHidden(); expect(await site.page.evaluate(() => [...document.styleSheets].some(f => { try { return [...f.cssRules].some(r => r.media && /reduced-motion/.test(r.media.mediaText)); } catch (e) { return false; } }))).toBe(false);
+    await off.scrollIntoViewIfNeeded(); await off.click(); await expect.poll(calm).toBe(true); await expect(on).toBeVisible();
+  });
   test('The mountain appears @laptop', async ({ site }) => {
     test.setTimeout(240000); await site.go({ mountain: true }); await site.page.waitForFunction(() => window.__world && document.documentElement.classList.contains('has-3d'), null, { timeout: 200000 }); expect(site.errors).toEqual([]);
   });

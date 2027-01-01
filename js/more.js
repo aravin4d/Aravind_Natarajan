@@ -7,6 +7,9 @@
   function clamp(v, a, b){ return v < a ? a : v > b ? b : v; }
   function ss(a, b, x){ x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); }
   function theme(){ var t = root.getAttribute('data-time'); return t === 'night' || t === 'morning' ? t : 'dusk'; }
+  /* animations on or off for a visitor whose device has them switched off. The page starts again, so everything is set up the right way */
+  $$('[data-motion]').forEach(function(b){ b.addEventListener('click', function(){ var on = b.getAttribute('data-motion') === 'on', kept = false; try { localStorage.setItem('av-motion', on ? 'on' : 'off'); kept = true; sessionStorage.removeItem('opened'); } catch (e){} S.track('motion_' + (on ? 'on' : 'off'));
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; if (kept && !/[?&]motion=on/.test(location.search)) location.reload(); else location.href = location.pathname + (on ? '?motion=on' : ''); }); });
   function world(k){ var W = window.__world; return W && W[k] && root.classList.contains('has-3d') ? W : null; }
   function part(f){ try { f(); } catch (e){ if (window.console) console.warn('extra part off:', e); } }
 
