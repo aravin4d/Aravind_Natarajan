@@ -12,6 +12,8 @@
   window.__track = track;
   /* shared with motion.js, sections.js and letter.js */
   window.__site = { $: $, $$: $$, reduce: reduce, fine: fine, safe: safe, track: function(n, d){ if (window.__track) window.__track(n, d); }, onScroll: function(f){ onScroll.push(f); }, onView: function(el, cb, th){ onView(el, cb, th); } };
+  /* heavier jobs wait until the page has stood still for a moment (or for ms at most), so they never land in the middle of a scroll */
+  window.__site.rest = function(fn, ms){ var t0 = Date.now(), y = -1; (function w(){ var n = window.pageYOffset; if (n === y || Date.now() - t0 > (ms || 1500)) return fn(); y = n; setTimeout(w, 140); })(); };
   window.__site.sfx = function(n, o){ try { if (window.__sound) window.__sound.play(n, o); } catch (e){} };
 
   /* one scroll loop for everything that follows the scroll */
